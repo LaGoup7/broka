@@ -1,6 +1,6 @@
 import Stripe from 'stripe';
 import { Redis } from '@upstash/redis';
-import { randomUUID } from 'node:crypto';
+import { acquireOrderLock } from '../order-lock.js';
 import nodemailer from 'nodemailer';
 
 // Vercel : désactive le body parser pour lire le raw body (requis pour la signature Stripe)
@@ -39,7 +39,7 @@ function makeTransporter() {
 }
 
 // ── Email fermier ──────────────────────────────────────────────────────────────
-async function sendFarmerEmail(session, lineItems) {
+async function sendFarmerEmail(session, lineItems, testRecipient) {
   const ref            = session.id.slice(-8).toUpperCase();
   const meta           = session.metadata ?? {};
   const customer       = session.customer_details ?? {};
@@ -134,7 +134,7 @@ async function sendFarmerEmail(session, lineItems) {
     </table>
   </td></tr>
   <tr><td style="background:#112015;padding:20px 40px;text-align:center;">
-    <a href="https://dashboard.stripe.com/payments" style="color:rgba(255,255,255,.6);font-size:11px;letter-spacing:1px;">Voir dans le Dashboard Stripe →</a>
+    <a href="https://dashboard.stripe.com/${testRecipient ? 'test/' : ''}payments" style="color:rgba(255,255,255,.6);font-size:11px;letter-spacing:1px;">Voir dans le Dashboard Stripe →</a>
   </td></tr>
 </table>
 </td></tr></table>
@@ -142,9 +142,9 @@ async function sendFarmerEmail(session, lineItems) {
 
   const sent = await makeTransporter().sendMail({
     from:    `"BroKa Commandes" <${process.env.GMAIL_USER}>`,
-    to:      'contact@ferme-broka.fr',
+    to:      testRecipient || 'contact@ferme-broka.fr',
     replyTo: customer.email ?? 'contact@ferme-broka.fr',
-    subject: `🛒 Commande #${ref} — ${customer.name ?? 'Client'} — ${fmt(orderTotal)}`,
+    subject: `${testRecipient ? '[Test ferme] ' : ''}Commande #${ref} · ${customer.name ?? 'Client'} · ${fmt(orderTotal)}`,
     html,
   });
   if (!sent.accepted?.length) throw new Error('Adresse e-mail refusée');
@@ -376,11 +376,10 @@ export default async function handler(req, res) {
   const kv = new Redis({ url: KV_REST_API_URL, token: KV_REST_API_TOKEN });
   const orderKey = `broka:order-notifications:${event.data.object.id}`;
   const lockKey = `${orderKey}:lock`;
-  const lockToken = randomUUID();
-  let locked = false;
+  let releaseLock;
   try {
-    locked = !!await kv.set(lockKey, lockToken, { nx: true, ex: 600 });
-    if (!locked) return res.status(503).json({ error: 'Commande en cours de traitement.' });
+    releaseLock = await acquireOrderLock(kv, lockKey);
+    if (!releaseLock) return res.status(503).json({ error: 'Commande en cours de traitement.' });
 
     const session = await stripe.checkout.sessions.retrieve(event.data.object.id, {
       expand: ['line_items', 'invoice'],
@@ -390,11 +389,11 @@ export default async function handler(req, res) {
     }
 
     const items = session.line_items?.data ?? [];
-    const tasks = { client: () => sendCustomerEmail(session, items, testRecipient) };
-    if (!preview) {
-      tasks.ferme = () => sendFarmerEmail(session, items);
-      if (process.env.APPS_SCRIPT_URL) tasks.export = () => appendToGoogleSheets(session, items);
-    }
+    const tasks = {
+      client: () => sendCustomerEmail(session, items, testRecipient),
+      ferme: () => sendFarmerEmail(session, items, testRecipient),
+    };
+    if (!preview && process.env.APPS_SCRIPT_URL) tasks.export = () => appendToGoogleSheets(session, items);
 
     const completed = await kv.hgetall(orderKey) ?? {};
     const outcomes = await Promise.allSettled(Object.entries(tasks).map(async ([name, send]) => {
@@ -411,11 +410,6 @@ export default async function handler(req, res) {
     console.error('Traitement Stripe indisponible:', error.code ?? error.name);
     return res.status(503).json({ error: 'Commande à réessayer.' });
   } finally {
-    if (locked) {
-      await kv.eval(
-        "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0",
-        [lockKey], [lockToken],
-      ).catch(error => console.error('Verrou de commande non libéré:', error.name));
-    }
+    if (releaseLock) await releaseLock();
   }
 }
