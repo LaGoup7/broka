@@ -38,6 +38,32 @@ function checkoutEnvironment() {
   return { key, base };
 }
 
+async function verifyCheckout(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  const id = req.query?.session_id;
+  if (typeof id !== 'string' || !/^cs_(?:test|live)_[A-Za-z0-9]{10,180}$/.test(id)) {
+    return res.status(400).json({ error: 'Référence de paiement invalide.' });
+  }
+
+  try {
+    const { key } = checkoutEnvironment();
+    const stripe = new Stripe(key);
+    const session = await stripe.checkout.sessions.retrieve(id);
+    if (session.status !== 'complete' || session.payment_status !== 'paid' || session.mode !== 'payment') {
+      return res.status(200).json({ paid: false });
+    }
+    return res.status(200).json({
+      paid: true,
+      reference: session.id.slice(-8).toUpperCase(),
+      test: !session.livemode,
+    });
+  } catch (error) {
+    if (error.code === 'resource_missing') return res.status(404).json({ paid: false });
+    console.error('Stripe checkout verification failed:', error.code ?? error.name);
+    return res.status(503).json({ error: 'Vérification du paiement temporairement indisponible.' });
+  }
+}
+
 export default async function handler(req, res) {
   const ALLOWED = ['https://ferme-broka.fr', 'https://www.ferme-broka.fr'];
   const origin  = req.headers.origin ?? '';
@@ -45,9 +71,10 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method === 'GET') return verifyCheckout(req, res);
   if (req.method !== 'POST') return res.status(405).end();
 
   const { items, deliveryMethod, relayPoint, homeAddress, email, phone } = req.body ?? {};
@@ -162,13 +189,13 @@ export default async function handler(req, res) {
         shipping_cost_est_cts: shippingCostEstimate !== null ? String(shippingCostEstimate) : 'n/a',
         margin_shipping_cts:   shippingCostEstimate !== null ? String(shipping - shippingCostEstimate) : 'n/a',
       },
-      success_url: `${base}/?paiement=ok`,
+      success_url: `${base}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${base}/`,
       locale: 'fr',
       customer_email: customerEmail,
     };
     const session = await stripe.checkout.sessions.create(sessionParams);
-    return res.status(200).json({ url: session.url });
+    return res.status(200).json({ url: session.url, sessionId: session.id });
   } catch (err) {
     console.error('Stripe error:', err.message);
     return res.status(503).json({ error: 'Le paiement est temporairement indisponible. Réessayez.' });

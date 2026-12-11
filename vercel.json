@@ -20,8 +20,5 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/((?!api/|mr-widget\\.html|shipping\\.js).*)", "destination": "/index.html" }
   ]
 }
