@@ -242,45 +242,6 @@
     .qty-val { font-weight: 700; font-size: .95rem; min-width: 16px; text-align: center; }
     .cart-foot { padding: 20px 24px; border-top: 1.5px solid var(--cream-bd); }
 
-    /* ── UPSELL STRIP ── */
-    #cart-upsell { padding: 12px 0 4px; }
-    .upsell-head {
-      display: flex; align-items: center; gap: 6px;
-      font-size: .76rem; color: var(--brown); font-weight: 700;
-      background: rgba(201,164,90,.1); border: 1px solid rgba(201,164,90,.3);
-      border-radius: var(--r-sm); padding: 7px 10px; margin-bottom: 10px;
-    }
-    .upsell-icon { font-size: .9rem; flex-shrink: 0; }
-    .upsell-cards {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .upsell-cards::-webkit-scrollbar { display: none; }
-    .upsell-card {
-      flex: 0 0 108px; border: 1px solid var(--cream-bd); border-radius: var(--r-sm);
-      overflow: hidden; background: #fff; display: flex; flex-direction: column;
-      transition: box-shadow .15s;
-    }
-    .upsell-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-    .upsell-img { width: 100%; height: 64px; object-fit: cover; display: block; }
-    .upsell-name {
-      font-size: .70rem; color: var(--txt-dk); padding: 5px 6px 2px;
-      line-height: 1.3; flex: 1;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .upsell-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 6px 6px;
-    }
-    .upsell-price { font-size: .74rem; font-weight: 700; color: var(--green-deep); }
-    .upsell-add {
-      width: 26px; height: 26px; border-radius: 50%;
-      background: var(--green-deep); color: #fff; border: none;
-      font-size: 1.1rem; line-height: 1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: background .15s;
-    }
-    .upsell-add:hover { background: var(--green-mid); }
     .cart-row { display: flex; justify-content: space-between; font-size: .88rem; color: var(--txt-md); margin-bottom: 6px; }
     .cart-row.total { font-weight: 700; font-size: 1.05rem; color: var(--green-deep); margin-bottom: 16px; }
 
@@ -298,31 +259,12 @@
     .checkout-field input { width: 100%; }
     .checkout-address-row { display: grid; grid-template-columns: minmax(85px, 120px) minmax(0, 1fr); gap: 8px; }
     .checkout-error { margin-top: 12px; color: #a12020; font-size: .84rem; }
-    .dlv-opt {
-      width: 100%; text-align: left; background: var(--cream);
-      border: 2px solid transparent; border-radius: var(--r-md);
-      padding: 16px 20px; margin-bottom: 10px;
-      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--ff-body); transition: var(--tr);
+    .checkout-carrier {
+      background: var(--cream); border-radius: var(--r-md); padding: 14px 16px;
+      color: var(--green-deep); margin-bottom: 16px;
     }
-    .dlv-opt:hover { border-color: var(--brown); background: #fdf5eb; }
-    .dlv-opt.selected { border-color: var(--green-deep); background: #f0f7ed; }
-    .dlv-opt-label { font-weight: 700; color: var(--green-deep); font-size: .95rem; display: block; }
-    .dlv-opt-sub { font-size: .76rem; color: var(--txt-lt); margin-top: 2px; display: block; }
-    .dlv-opt-price { font-weight: 700; color: var(--brown); font-size: 1.05rem; flex-shrink: 0; margin-left: 16px; }
-    .dlv-relay-section {
-      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cream-bd);
-    }
-    .dlv-relay-section label {
-      font-size: .82rem; font-weight: 700; color: var(--green-deep);
-      display: block; margin-bottom: 8px;
-    }
-    .dlv-relay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .dlv-relay-row button { padding: 10px 16px; }
-    .dlv-relay-note { font-size: .82rem; color: var(--txt-lt); line-height: 1.5; }
-    .mr-frame { display: block; width: 100%; height: 330px; border: 0; border-radius: var(--r-sm); }
-    .mr-selected-box { background: #f0f7ed; border: 1px solid var(--green-light); border-radius: var(--r-sm);
-      padding: 8px 12px; font-size: .86rem; color: var(--green-mid); margin: 8px 0; }
+    .checkout-carrier small { display: block; color: var(--txt-md); margin-top: 3px; }
+    .checkout-note { font-size: .82rem; color: var(--txt-lt); line-height: 1.5; }
     .dlv-actions { display: flex; gap: 10px; margin-top: 24px; }
     .dlv-cancel {
       flex: 1; background: none; border: 1.5px solid var(--cream-bd);
@@ -1318,17 +1260,17 @@
           {
             "@type": "Question",
             "name": "Quel délai pour recevoir ma commande ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison prend ensuite 3 à 5 jours ouvrés — en Point Relais comme à domicile. Vous recevez un numéro de suivi dès l'expédition." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison à domicile par Colissimo prend ensuite 3 à 5 jours ouvrés à titre indicatif. Vous recevez un numéro de suivi dès l'expédition." }
           },
           {
             "@type": "Question",
-            "name": "Pourquoi privilégier la livraison en Point Relais ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Le Point Relais / Locker nous permet de vous proposer les meilleurs tarifs de port. C'est aussi plus flexible : vous retirez votre colis quand vous voulez, sans risquer de manquer le livreur." }
+            "name": "Combien coûte la livraison ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Les frais Colissimo sont calculés selon le poids du colis et affichés dans le panier. Pour une bouteille de 50 cl, la livraison coûte 9,50 € en France métropolitaine." }
           },
           {
             "@type": "Question",
             "name": "Comment suivre ma commande ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Dès l'expédition, vous recevez un second email ou SMS de Mondial Relay (Point Relais) ou Colissimo (domicile) avec votre numéro de suivi." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Une fois la commande expédiée, nous vous envoyons un e-mail avec les informations de suivi Colissimo." }
           },
           {
             "@type": "Question",
@@ -1464,41 +1406,15 @@
     <button class="cart-close" onclick="closeCart()">×</button>
   </div>
   <section class="checkout-step" id="checkout-step" aria-labelledby="checkout-title" hidden>
-    <h3 id="checkout-title" tabindex="-1">Mode de livraison</h3>
-
-    <button type="button" class="dlv-opt" id="dlv-opt-relay" aria-pressed="false" onclick="selectDeliveryOption('relay')">
-      <span>
-        <span class="dlv-opt-label">Point Relais® Mondial Relay</span>
-        <span class="dlv-opt-sub">3 à 5 jours ouvrés · Relais ou Locker</span>
-      </span>
-      <span class="dlv-opt-price" id="dlv-relay-price"></span>
-    </button>
-    <button type="button" class="dlv-opt" id="dlv-opt-home" aria-pressed="false" onclick="selectDeliveryOption('home')">
-      <span>
-        <span class="dlv-opt-label">Livraison à domicile</span>
-        <span class="dlv-opt-sub">3 à 5 jours ouvrés · Colissimo</span>
-      </span>
-      <span class="dlv-opt-price" id="dlv-home-price"></span>
-    </button>
-
-    <div class="dlv-relay-section" id="dlv-relay-section" hidden>
-      <form id="mr-search-form">
-        <label for="dlv-cp-input">Code postal pour trouver un relais</label>
-        <div class="dlv-relay-row">
-          <input type="text" id="dlv-cp-input" class="dlv-cp-input" placeholder="Ex. 64100"
-            maxlength="5" inputmode="numeric" autocomplete="postal-code" oninput="clearRelaySearch()">
-          <button type="submit" class="btn btn-brown">Rechercher</button>
-        </div>
-      </form>
-      <p class="dlv-relay-note" id="mr-status" role="status"></p>
-      <p class="mr-selected-box" id="mr-selection" role="status" hidden></p>
-      <div id="mr-widget-zone"></div>
-    </div>
-
-    <div id="dlv-home-section" style="margin-top:14px" hidden>
+    <h3 id="checkout-title" tabindex="-1">Adresse de livraison</h3>
+    <p class="checkout-carrier">
+      <strong>Colissimo à domicile</strong>
+      <small>France métropolitaine · 3 à 5 jours ouvrés après expédition</small>
+    </p>
+    <div>
       <div style="display:grid;gap:8px">
         <div class="checkout-field">
-          <label for="home-name">Nom complet ou raison sociale</label>
+          <label for="home-name">Nom complet ou raison sociale *</label>
           <input type="text" id="home-name" class="dlv-cp-input" maxlength="100" autocomplete="shipping name" oninput="updateDeliveryConfirmBtn()">
         </div>
         <div class="checkout-field">
@@ -1527,11 +1443,11 @@
         <label for="dlv-phone">Téléphone *</label>
         <input type="tel" id="dlv-phone" class="dlv-cp-input" maxlength="25" autocomplete="tel" oninput="updateDeliveryConfirmBtn()">
       </div>
-      <p class="dlv-relay-note">Ces coordonnées servent au suivi de votre commande.</p>
+      <p class="checkout-note">Ces coordonnées servent au suivi de votre commande.</p>
     </div>
 
     <div class="checkout-summary" aria-live="polite">
-      <div class="cart-row"><span>Livraison</span><strong id="checkout-shipping">—</strong></div>
+      <div class="cart-row"><span>Livraison Colissimo</span><strong id="checkout-shipping">—</strong></div>
       <div class="cart-row total"><span>Total à payer</span><strong id="checkout-total">—</strong></div>
     </div>
     <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
@@ -1541,20 +1457,17 @@
     </div>
   </section>
   <div class="cart-body" id="cart-body">
-    <div id="cart-launch-note" style="display:none;background:rgba(201,164,90,.12);border:1px solid rgba(201,164,90,.35);border-radius:var(--r-sm);padding:10px 14px;font-size:.78rem;color:var(--brown);font-weight:700;margin:8px 0 4px;"></div>
     <div class="cart-empty" id="cart-empty">Votre panier est vide</div>
     <div id="cart-items"></div>
-    <div id="cart-upsell"></div>
   </div>
   <div class="cart-foot" id="cart-foot" style="display:none">
     <div class="cart-row"><span>Sous-total</span><span id="cart-subtotal">0 €</span></div>
     <div class="cart-row">
-      <span>Port <small style="color:var(--txt-lt);font-weight:400">(Point Relais®)</small></span>
-      <span id="cart-relay">—</span>
+      <span>Livraison Colissimo</span>
+      <span id="cart-shipping">—</span>
     </div>
-    <div style="font-size:.75rem;color:var(--txt-lt);text-align:right;margin:-2px 0 2px" id="cart-home-note"></div>
-    <div style="font-size:.73rem;color:var(--brown);font-weight:700;margin-bottom:12px" id="cart-franco-note"></div>
-    <div class="cart-row total"><span>Total estimé</span><span id="cart-total">0 €</span></div>
+    <p id="cart-minimum" class="checkout-error" hidden>Les produits complémentaires sont disponibles à partir de 39 € hors livraison. Ajoutez un produit ou retirez le complément pour continuer.</p>
+    <div class="cart-row total"><span>Total avec livraison</span><span id="cart-total">0 €</span></div>
     <button class="btn btn-brown btn-full btn-lg btn-arrow" id="cart-checkout-btn" onclick="checkoutCart()">
       Commander <span class="arw">→</span>
     </button>
@@ -1579,7 +1492,7 @@
         <button type="button" class="btn btn-basque btn-lg" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
         <a href="#formats" class="hero-formats">Formats 1,5 L et 3 L</a>
       </div>
-      <p class="hero-shipping"><strong>21,50 € livré en Point Relais</strong> pour une bouteille en France métropolitaine.</p>
+      <p class="hero-shipping"><strong>26,50 € livré à domicile avec Colissimo</strong> pour une bouteille en France métropolitaine.</p>
     </div>
     <figure class="hero-photo">
       <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de vinaigre de cidre Sagar Ozpina entourée des pommes du verger" width="900" height="1188" fetchpriority="high">
@@ -1606,7 +1519,7 @@
             <div class="prod-price">17 €<small> · 34 €/L</small></div>
             <button class="btn-add" onclick="addToCart('vinaigre_500')">+ Panier</button>
           </div>
-          <p class="prod-note">Une bouteille revient à <strong>21,50 € en Point Relais</strong>.</p>
+          <p class="prod-note">Une bouteille revient à <strong>26,50 € livré avec Colissimo</strong>.</p>
         </div>
       </article>
 
@@ -2055,17 +1968,17 @@
 
       <details class="faq-item fi">
         <summary>Quel délai pour recevoir ma commande ?</summary>
-        <div class="faq-body">Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison prend ensuite 3 à 5 jours ouvrés — en Point Relais comme à domicile. Vous recevez un numéro de suivi dès l'expédition.</div>
+        <div class="faq-body">Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison à domicile par Colissimo prend ensuite 3 à 5 jours ouvrés à titre indicatif. Vous recevez un numéro de suivi dès l'expédition.</div>
       </details>
 
       <details class="faq-item fi">
-        <summary>Pourquoi privilégier la livraison en Point Relais ?</summary>
-        <div class="faq-body">Le Point Relais / Locker nous permet de vous proposer les meilleurs tarifs de port. C'est aussi plus flexible : vous retirez votre colis quand vous voulez, sans risquer de manquer le livreur.</div>
+        <summary>Combien coûte la livraison ?</summary>
+        <div class="faq-body">Les frais Colissimo sont calculés selon le poids du colis et affichés dans le panier. Pour une bouteille de 50 cl, la livraison coûte 9,50 € en France métropolitaine.</div>
       </details>
 
       <details class="faq-item fi">
         <summary>Comment suivre ma commande ?</summary>
-        <div class="faq-body">Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Dès l'expédition, vous recevez un second email ou SMS de Mondial Relay (Point Relais) ou Colissimo (domicile) avec votre numéro de suivi.</div>
+        <div class="faq-body">Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Une fois la commande expédiée, nous vous envoyons un e-mail avec les informations de suivi Colissimo.</div>
       </details>
 
       <details class="faq-item fi">
@@ -2259,26 +2172,11 @@
 </footer>
 
 <script type="module">
-  import { isMainlandPostalCode, normalizeRelayPoint, PARCEL_WEIGHTS_GRAMS, RELAY_FREE_FROM_CENTS, shippingCents } from '/shipping.js';
+  import { isMainlandPostalCode, PARCEL_WEIGHTS_GRAMS, colissimoShippingCents } from '/shipping.js';
 
   const formatPrice = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
-  const formatShipping = cents => cents === 0 ? 'Offert' : formatPrice(cents);
 
   // ── Catalogue ──
-  // ── Images produits (upsell) ──
-  const PRODUCT_IMAGES = {
-    vinaigre_500:        'images/broka_bouteille_pommes.jpg',
-    vinaigre_vrac_1_5l:  'images/vinaigre_refill_3L_seul.jpg',
-    vinaigre_vrac_3l:    'images/vinaigre_cidre_3L.webp',
-    xipister:            'images/broka_bouteille_verger.webp',
-    poudre_guindillas:   'images/poudre_de_guindillas.webp',
-    noisettes_250g:      'images/noisettes.webp',
-    noisettes_500g:      'images/noisettes.webp',
-    duo_recharge_1_5l:   'images/Duo_Recharge_1_5L_bouteille_500ml.webp',
-    pack_famille:        'images/Pack_famille_vinaigre.webp',
-    pack_prestige:       'images/pack_prestige.webp',
-  };
-
   const CATALOG = {
     // ── Produits individuels ──
     vinaigre_500:         { name: 'Vinaigre de cidre BIO 500 ml',          price: 17 },
@@ -2303,82 +2201,12 @@
   let cart = JSON.parse(localStorage.getItem('broka_cart') || '[]')
     .filter(item => CATALOG[item.key]);
 
-  let cartTotals;
-  let selectedDelivery = null;
-  let selectedRelay = null;
   let checkoutPending = false;
-  let relayFrame = null;
-  let relayTimeout;
-
   const checkoutStep = document.getElementById('checkout-step');
   const cartDrawer = document.getElementById('cart-drawer');
   const cartBody = document.getElementById('cart-body');
-  const relayZone = document.getElementById('mr-widget-zone');
-  const relayStatus = document.getElementById('mr-status');
-  const relaySelection = document.getElementById('mr-selection');
   const checkoutError = document.getElementById('checkout-error');
   const payButton = document.getElementById('dlv-confirm-btn');
-
-  function clearRelaySearch() {
-    clearTimeout(relayTimeout);
-    relayFrame = null;
-    selectedRelay = null;
-    relayZone.replaceChildren();
-    relayStatus.textContent = '';
-    relaySelection.hidden = true;
-    updateDeliveryConfirmBtn();
-  }
-
-  document.getElementById('mr-search-form').addEventListener('submit', event => {
-    event.preventDefault();
-    clearRelaySearch();
-    const postal = document.getElementById('dlv-cp-input').value.trim();
-    if (!isMainlandPostalCode(postal)) {
-      relayStatus.textContent = 'Saisissez un code postal à cinq chiffres en France métropolitaine.';
-      return;
-    }
-
-    relayStatus.textContent = 'Recherche des points relais…';
-    relayFrame = document.createElement('iframe');
-    relayFrame.title = 'Sélection du point relais Mondial Relay';
-    relayFrame.className = 'mr-frame';
-    relayFrame.src = '/api/mr-widget?' + new URLSearchParams({ cp: postal, weight: cartTotals.weightGrams });
-    relayZone.replaceChildren(relayFrame);
-    relayTimeout = setTimeout(() => {
-      clearRelaySearch();
-      relayStatus.textContent = 'Les points relais sont indisponibles. Relancez la recherche ou choisissez la livraison à domicile.';
-    }, 14000);
-  });
-
-  window.addEventListener('message', event => {
-    const message = event.data;
-    if (!relayFrame || event.origin !== location.origin || event.source !== relayFrame.contentWindow ||
-        message?.source !== 'broka-mondial-relay') return;
-
-    if (message.type === 'resize' && Number.isFinite(message.data)) {
-      relayFrame.style.height = Math.min(1200, Math.max(100, Math.ceil(message.data))) + 'px';
-    } else if (message.type === 'ready') {
-      clearTimeout(relayTimeout);
-      relayStatus.textContent = 'Choisissez un point relais dans la liste.';
-    } else if (message.type === 'empty' || message.type === 'unavailable') {
-      clearRelaySearch();
-      relayStatus.textContent = message.type === 'empty'
-        ? 'Aucun point relais disponible pour ce code postal et ce colis. Essayez un autre code postal ou la livraison à domicile.'
-        : 'Les points relais sont indisponibles. Relancez la recherche ou choisissez la livraison à domicile.';
-    } else if (message.type === 'selected') {
-      selectedRelay = normalizeRelayPoint(message.data);
-      if (!selectedRelay) {
-        relayStatus.textContent = 'Ce point relais est incomplet. Choisissez un autre point.';
-        relaySelection.hidden = true;
-      } else {
-        const { name, street, postal, city } = selectedRelay;
-        relaySelection.textContent = `Relais sélectionné · ${name} — ${street}, ${postal} ${city}`;
-        relaySelection.hidden = false;
-        relayStatus.textContent = '';
-      }
-      updateDeliveryConfirmBtn();
-    }
-  });
 
   function addToCart(key) {
     const prod = CATALOG[key];
@@ -2482,15 +2310,7 @@
     const totalQty = cart.reduce((sum, item) => sum + Number(item.qty), 0);
     const subtotalCents = cart.reduce((sum, item) => sum + Math.round(CATALOG[item.key].price * 100) * Number(item.qty), 0);
     const weightGrams = cart.reduce((sum, item) => sum + PARCEL_WEIGHTS_GRAMS[item.key] * Number(item.qty), 0);
-    const relay = shippingCents('relay', subtotalCents, weightGrams);
-    const home = shippingCents('home', subtotalCents, weightGrams);
-    const subtotal = subtotalCents / 100;
-    cartTotals = { subtotalCents, weightGrams, relay, home };
-
-    // ── Avertissement produits complémentaires sous le seuil ──
-    // (cas rare : article ajouté avant la règle ou via localStorage ancien)
-    const hasComplement = cart.some(i => COMPLEMENT_KEYS.includes(i.key));
-    const complementWarning = hasComplement && subtotal < COMPLEMENT_MIN;
+    const shipping = colissimoShippingCents(weightGrams);
 
     const badge = document.getElementById('cart-badge');
     badge.textContent = totalQty;
@@ -2526,89 +2346,15 @@
     }).join('');
 
     document.getElementById('cart-subtotal').textContent = formatPrice(subtotalCents);
-    document.getElementById('cart-total').textContent = formatPrice(subtotalCents + relay);
-    document.getElementById('cart-relay').textContent = formatShipping(relay);
-    document.getElementById('cart-home-note').textContent = `Domicile · ${formatPrice(home)}`;
-    document.getElementById('dlv-relay-price').textContent = formatShipping(relay);
-    document.getElementById('dlv-home-price').textContent = formatShipping(home);
+    document.getElementById('cart-total').textContent = formatPrice(subtotalCents + shipping);
+    document.getElementById('cart-shipping').textContent = formatPrice(shipping);
+    document.getElementById('checkout-shipping').textContent = formatPrice(shipping);
+    document.getElementById('checkout-total').textContent = formatPrice(subtotalCents + shipping);
 
-    // ── Note livraison Point Relais (seuil progressif) ──
-    const francoEl     = document.getElementById('cart-franco-note');
-    const launchNoteEl = document.getElementById('cart-launch-note');
-    launchNoteEl.style.display = 'none'; // offre de lancement désactivée
-
-    if (cart.length === 0) {
-      francoEl.textContent = '';
-    } else if (complementWarning) {
-      francoEl.innerHTML =
-        '<span style="color:#f59e0b;font-weight:700">⚠️ Votre panier contient des produits disponibles à partir de 39 €. Ajoutez d\'autres produits pour valider votre commande.</span>';
-    } else if (subtotalCents >= RELAY_FREE_FROM_CENTS) {
-      francoEl.innerHTML = '<span style="color:#4ADE80;font-weight:700">✓ Livraison offerte en Point Relais !</span>';
-    } else {
-      const remaining = formatPrice(RELAY_FREE_FROM_CENTS - subtotalCents);
-      francoEl.textContent = `Plus que ${remaining} pour la livraison offerte en Point Relais.`;
-    }
-
-    // ── Suggestions upsell ──
-    renderUpsell(subtotal);
-  }
-
-  // ── Upsell — suggestions pour atteindre 170 € (livraison offerte Point Relais) ──
-  function renderUpsell(subtotal) {
-    const el        = document.getElementById('cart-upsell');
-    const remaining = (RELAY_FREE_FROM_CENTS - Math.round(subtotal * 100)) / 100;
-
-    // N'afficher que si le seuil est atteignable (entre 1 ct et 70 €)
-    if (cart.length === 0 || remaining <= 0 || remaining > 70) {
-      el.innerHTML = ''; return;
-    }
-
-    const inCart = new Set(cart.map(i => i.key));
-
-    const candidates = Object.entries(CATALOG)
-      .filter(([key, p]) => {
-        if (inCart.has(key)) return false;
-        if (COMPLEMENT_KEYS.includes(key) && subtotal < COMPLEMENT_MIN) return false; // règle 39 €
-        if (key === 'poudre_guindillas') {                                 // règle max 3 pots
-          const ex = cart.find(i => i.key === 'poudre_guindillas');
-          if (ex && ex.qty >= GUINDILLAS_MAX) return false;
-        }
-        return true;
-      })
-      .map(([key, p]) => ({ key, ...p }))
-      .sort((a, b) => {
-        const aFranc = a.price >= remaining;  // ce produit passe directement la barre
-        const bFranc = b.price >= remaining;
-        if (aFranc && !bFranc) return -1;     // priorité aux produits qui franchissent le seuil
-        if (!aFranc && bFranc) return 1;
-        if (aFranc && bFranc)  return a.price - b.price;  // parmi eux, du moins cher
-        return b.price - a.price;             // sinon : celui qui rapproche le plus
-      })
-      .slice(0, 3);
-
-    if (candidates.length === 0) { el.innerHTML = ''; return; }
-
-    const fmtP  = n => n % 1 === 0 ? n + ' €' : n.toFixed(2).replace('.', ',') + ' €';
-    const remFmt = remaining.toFixed(2).replace('.', ',') + ' €';
-
-    el.innerHTML = `
-      <div class="upsell-head">
-        <span class="upsell-icon">🎯</span>
-        <span>Plus que <strong>${remFmt}</strong> pour la livraison offerte en Point Relais</span>
-      </div>
-      <div class="upsell-cards">
-        ${candidates.map(p => `
-          <div class="upsell-card">
-            <img class="upsell-img" src="${PRODUCT_IMAGES[p.key] || ''}" alt="${p.name}" onerror="this.style.display='none'">
-            <div class="upsell-name">${p.name}</div>
-            <div class="upsell-footer">
-              <span class="upsell-price">${fmtP(p.price)}</span>
-              <button class="upsell-add" onclick="addToCart('${p.key}')" title="Ajouter ${p.name}">+</button>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+    const blocked = cart.some(item => COMPLEMENT_KEYS.includes(item.key)) && subtotalCents < COMPLEMENT_MIN * 100;
+    const warning = document.getElementById('cart-minimum');
+    warning.hidden = !blocked;
+    document.getElementById('cart-checkout-btn').disabled = blocked;
   }
 
   function openCart() {
@@ -2626,19 +2372,19 @@
   }
 
   function checkoutCart() {
-    if (cart.length === 0) return;
+    if (cart.length === 0 || document.getElementById('cart-checkout-btn').disabled) return;
 
     openCart();
     cartBody.hidden = true;
     checkoutStep.hidden = false;
     cartDrawer.classList.add('delivery-open');
-    selectDeliveryOption('relay');
+    checkoutError.hidden = true;
+    updateDeliveryConfirmBtn();
     document.getElementById('checkout-title').focus();
   }
 
   function closeDeliveryStep(focus = true) {
     if (checkoutStep.hidden || checkoutPending) return;
-    clearRelaySearch();
     checkoutError.hidden = true;
     checkoutStep.hidden = true;
     cartBody.hidden = false;
@@ -2646,31 +2392,13 @@
     if (focus) document.getElementById('cart-checkout-btn').focus();
   }
 
-  function selectDeliveryOption(method) {
-    if (checkoutPending) return;
-    selectedDelivery = method;
-    for (const option of ['relay', 'home']) {
-      const active = method === option;
-      const button = document.getElementById('dlv-opt-' + option);
-      button.classList.toggle('selected', active);
-      button.setAttribute('aria-pressed', String(active));
-      document.getElementById('dlv-' + option + '-section').hidden = !active;
-    }
-    const shipping = cartTotals[method];
-    document.getElementById('checkout-shipping').textContent = formatShipping(shipping);
-    document.getElementById('checkout-total').textContent = formatPrice(cartTotals.subtotalCents + shipping);
-    checkoutError.hidden = true;
-    updateDeliveryConfirmBtn();
-  }
-
   function updateDeliveryConfirmBtn() {
     const value = id => document.getElementById(id).value.trim();
-    const addressOk = selectedDelivery === 'relay'
-      ? selectedRelay !== null
-      : value('home-street').length >= 3 && isMainlandPostalCode(value('home-postal')) && value('home-city').length >= 2;
+    const addressOk = value('home-name').length >= 2 && value('home-street').length >= 3
+      && isMainlandPostalCode(value('home-postal')) && value('home-city').length >= 2;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('dlv-email'));
     const phoneOk = /^\d{9,15}$/.test(value('dlv-phone').replace(/\D/g, ''));
-    payButton.disabled = checkoutPending || !selectedDelivery || !addressOk || !emailOk || !phoneOk;
+    payButton.disabled = checkoutPending || !addressOk || !emailOk || !phoneOk;
   }
 
   async function confirmDelivery() {
@@ -2680,16 +2408,15 @@
     payButton.textContent = 'Redirection…';
     checkoutError.hidden = true;
     const value = id => document.getElementById(id).value.trim();
-    const homeAddress = selectedDelivery === 'home' ? {
+    const homeAddress = {
       name: value('home-name'), street: value('home-street'), postal: value('home-postal'), city: value('home-city'),
-    } : null;
+    };
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: cart, deliveryMethod: selectedDelivery,
-          relayPoint: selectedDelivery === 'relay' ? selectedRelay : null,
+          items: cart, deliveryMethod: 'home',
           homeAddress, email: value('dlv-email'), phone: value('dlv-phone'),
         }),
       });
@@ -3041,9 +2768,9 @@
   }
 
   Object.assign(window, {
-    addNoisettes, addToCart, addVrac, changeQty, checkoutCart, clearRelaySearch,
+    addNoisettes, addToCart, addVrac, changeQty, checkoutCart,
     closeAvisModal, closeCart, closeDeliveryStep, confirmDelivery,
-    openAvisModal, openCart, removeFromCart, selectDeliveryOption, selectNoisettes,
+    openAvisModal, openCart, removeFromCart, selectNoisettes,
     selectStar, selectVrac, submitAvis, updateDeliveryConfirmBtn, updateStarDisplay,
   });
 

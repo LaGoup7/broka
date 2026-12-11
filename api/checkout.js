@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { isMainlandPostalCode, normalizeRelayPoint, PARCEL_WEIGHTS_GRAMS, relayShippingCostCents, shippingCents } from '../shipping.js';
+import { isMainlandPostalCode, PARCEL_WEIGHTS_GRAMS, colissimoShippingCents } from '../shipping.js';
 
 // ── Produits individuels + Packs ──
 // Les packs sont des sélections pratiques. Prix = somme des produits arrondie. Aucune remise affichée.
@@ -77,12 +77,12 @@ export default async function handler(req, res) {
   if (req.method === 'GET') return verifyCheckout(req, res);
   if (req.method !== 'POST') return res.status(405).end();
 
-  const { items, deliveryMethod, relayPoint, homeAddress, email, phone } = req.body ?? {};
+  const { items, deliveryMethod, homeAddress, email, phone } = req.body ?? {};
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Panier vide' });
   }
-  if (!['relay', 'home'].includes(deliveryMethod)) {
-    return res.status(400).json({ error: 'Mode de livraison manquant' });
+  if (deliveryMethod !== 'home') {
+    return res.status(400).json({ error: 'La livraison est proposée à domicile avec Colissimo.' });
   }
 
   const customerEmail = typeof email === 'string' ? email.trim() : '';
@@ -91,22 +91,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Vérifiez votre e-mail et votre numéro de téléphone.' });
   }
 
-  const relay = deliveryMethod === 'relay' ? normalizeRelayPoint(relayPoint) : null;
-  if (deliveryMethod === 'relay' && !relay) {
-    return res.status(400).json({ error: 'Sélectionnez un point relais dans la liste.' });
+  const name = typeof homeAddress?.name === 'string' ? homeAddress.name.trim().slice(0, 100) : '';
+  const street = typeof homeAddress?.street === 'string' ? homeAddress.street.trim().slice(0, 150) : '';
+  const postal = typeof homeAddress?.postal === 'string' ? homeAddress.postal.trim() : '';
+  const city = typeof homeAddress?.city === 'string' ? homeAddress.city.trim().slice(0, 100) : '';
+  if (name.length < 2 || street.length < 3 || city.length < 2 || !isMainlandPostalCode(postal)) {
+    return res.status(400).json({ error: 'Vérifiez votre nom et votre adresse de livraison en France métropolitaine.' });
   }
-
-  let home = '';
-  if (deliveryMethod === 'home') {
-    const name = typeof homeAddress?.name === 'string' ? homeAddress.name.trim().slice(0, 100) : '';
-    const street = typeof homeAddress?.street === 'string' ? homeAddress.street.trim().slice(0, 150) : '';
-    const postal = typeof homeAddress?.postal === 'string' ? homeAddress.postal.trim() : '';
-    const city = typeof homeAddress?.city === 'string' ? homeAddress.city.trim().slice(0, 100) : '';
-    if (street.length < 3 || city.length < 2 || !isMainlandPostalCode(postal)) {
-      return res.status(400).json({ error: 'Vérifiez votre adresse de livraison en France métropolitaine.' });
-    }
-    home = [name, street, `${postal} ${city}`].filter(Boolean).join(', ');
-  }
+  const home = `${name}, ${street}, ${postal} ${city}`;
 
   const lineItems = [];
   let subtotalCents = 0;
@@ -149,9 +141,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const shipping = shippingCents(deliveryMethod, subtotalCents, weightGrams);
-  const shippingName = relay ? 'Point Relais® / Locker — Mondial Relay' : 'Livraison à domicile — Colissimo';
-  const shippingCostEstimate = relay ? relayShippingCostCents(weightGrams) : null;
+  const shipping = colissimoShippingCents(weightGrams);
 
   try {
     const { key, base } = checkoutEnvironment();
@@ -167,7 +157,7 @@ export default async function handler(req, res) {
           shipping_rate_data: {
             type: 'fixed_amount',
             fixed_amount: { amount: shipping, currency: 'eur' },
-            display_name: shippingName,
+            display_name: 'Livraison à domicile — Colissimo',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 3 },
               maximum: { unit: 'business_day', value: 5 },
@@ -179,15 +169,10 @@ export default async function handler(req, res) {
         total_weight_kg:       (weightGrams / 1000).toFixed(2),
         oversized:             oversized ? 'true' : 'false',
         delivery_method:       deliveryMethod,
-        relay_point:           relay ? `${relay.name} — ${relay.street}, ${relay.postal} ${relay.city} (n° ${relay.id})` : '',
-        relay_point_id:        relay?.id ?? '',
-        relay_point_address:   relay ? `${relay.street}, ${relay.postal} ${relay.city}` : '',
         home_address:          home,
         customer_phone:        customerPhone,
         customer_email:        customerEmail,
         shipping_charged_cts:  String(shipping),
-        shipping_cost_est_cts: shippingCostEstimate !== null ? String(shippingCostEstimate) : 'n/a',
-        margin_shipping_cts:   shippingCostEstimate !== null ? String(shipping - shippingCostEstimate) : 'n/a',
       },
       success_url: `${base}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${base}/`,
