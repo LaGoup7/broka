@@ -23,6 +23,10 @@ function verifySessionCookie(req, secret) {
   } catch { return null; }
 }
 
+function esc(value) {
+  return String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
 function makeTransporter() {
   return nodemailer.createTransport({
     service: 'gmail',
@@ -40,8 +44,8 @@ async function sendShippingEmail(session, trackingNumber) {
   const relayPoint = meta.relay_point || null;
   const homeAddress = meta.home_address || null;
   const addrBlock = isRelay && relayPoint
-    ? '<strong>Point Relais® Mondial Relay</strong><br>' + relayPoint
-    : (homeAddress || '—');
+    ? '<strong>Point Relais® Mondial Relay</strong><br>' + esc(relayPoint)
+    : esc(homeAddress || '—');
   const delivMode = isRelay ? 'Point Relais® Mondial Relay' : 'Domicile — Colissimo';
   const base      = 'https://ferme-broka.fr';
 
@@ -326,9 +330,6 @@ export default async function handler(req, res) {
     .filter(s => s.payment_status === 'paid' && !isRefunded(s))
     .sort((a, b) => b.created - a.created);
 
-  function esc(s) {
-    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  }
   function fmt(cents) { return (cents / 100).toFixed(2).replace('.', ',') + ' €'; }
   function fmtDate(ts) {
     return new Date(ts * 1000).toLocaleString('fr-FR', {

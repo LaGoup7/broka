@@ -17,6 +17,10 @@ function fmt(cents) {
   return (cents / 100).toFixed(2).replace('.', ',') + ' €';
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function formatDate(ts) {
   return new Date(ts * 1000).toLocaleString('fr-FR', {
     timeZone: 'Europe/Paris',
@@ -42,7 +46,7 @@ async function sendFarmerEmail(session, lineItems) {
   const deliveryMethod = meta.delivery_method === 'relay' ? 'Point Relais® Mondial Relay' : 'Domicile — Colissimo';
   const relayPoint     = meta.relay_point || null;
   const homeAddress    = meta.home_address || null;
-  const addressDisplay = homeAddress || [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim(), addr.country].filter(Boolean).join('<br>') || '—';
+  const addressDisplay = homeAddress ? escapeHtml(homeAddress) : [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim(), addr.country].filter(Boolean).map(escapeHtml).join('<br>') || '—';
   const isOversized    = meta.oversized === 'true';
   const weightKg       = meta.total_weight_kg ?? '—';
   const shippingTotal  = session.shipping_cost?.amount_total ?? 0;
@@ -59,7 +63,7 @@ async function sendFarmerEmail(session, lineItems) {
   const relayRow = relayPoint ? `
     <tr>
       <td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">Point relais</td>
-      <td style="color:#c05000;font-weight:700;font-size:13px;">${relayPoint}</td>
+      <td style="color:#c05000;font-weight:700;font-size:13px;">${escapeHtml(relayPoint)}</td>
     </tr>` : '';
 
   const oversizedBanner = isOversized ? `
@@ -171,10 +175,10 @@ async function sendCustomerEmail(session, lineItems) {
     </tr>`).join('');
 
   const homeAddress = meta.home_address || null;
-  const addrFallback = [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim()].filter(Boolean).join('<br>') || '—';
+  const addrFallback = [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim()].filter(Boolean).map(escapeHtml).join('<br>') || '—';
   const addrBlock = isRelay && relayPoint
-    ? '<strong>Point Relais® Mondial Relay</strong><br>' + relayPoint
-    : (homeAddress || addrFallback);
+    ? '<strong>Point Relais® Mondial Relay</strong><br>' + escapeHtml(relayPoint)
+    : (homeAddress ? escapeHtml(homeAddress) : addrFallback);
 
   const invoiceBtn = invoiceUrl ? `
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;"><tr><td align="center">
