@@ -13,9 +13,9 @@
   <!-- Open Graph — aperçu des liens (WhatsApp, iMessage, réseaux sociaux) -->
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://ferme-broka.fr/">
-  <meta property="og:title"       content="BroKa – Vinaigre de cidre BIO & Xipister · Pays Basque">
+  <meta property="og:title"       content="Sagar Ozpina · Vinaigre de cidre bio du Pays Basque | BroKa">
   <meta property="og:description" content="Produits artisanaux de la ferme Goyhenetxea en Soule. Vinaigre de cidre BIO Sagar Ozpina, Xipister Xü-Beroa, Noisettes BIO. Commande en ligne, livraison en France.">
-  <meta property="og:image"       content="https://ferme-broka.fr/images/header.jpg">
+  <meta property="og:image"       content="https://ferme-broka.fr/images/sagar-ozpina-partage.jpg">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt"    content="BroKa – Vinaigre de cidre BIO artisanal Sagar Ozpina, Pays Basque">
@@ -23,24 +23,12 @@
 
   <!-- Twitter / X card -->
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="BroKa – Vinaigre de cidre BIO & Xipister · Pays Basque">
+  <meta name="twitter:title"       content="Sagar Ozpina · Vinaigre de cidre bio du Pays Basque | BroKa">
   <meta name="twitter:description" content="Produits artisanaux de la ferme Goyhenetxea en Soule. Commande en ligne, livraison en France.">
-  <meta name="twitter:image"       content="https://ferme-broka.fr/images/header.jpg">
+  <meta name="twitter:image"       content="https://ferme-broka.fr/images/sagar-ozpina-partage.jpg">
 
   <!-- Préchargement hero pour améliorer LCP (Largest Contentful Paint) -->
-  <link rel="preload" as="image" href="images/header.jpg" fetchpriority="high">
   <link rel="canonical" href="https://ferme-broka.fr/">
-
-  <!-- ── Google Analytics 4 ──
-       IMPORTANT : remplacez G-XXXXXXXXXX par votre Measurement ID (Google Analytics → Admin → Flux de données)
-       La vérification de propriété dans Google Search Console peut se faire via ce même ID GA4.  -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +73,9 @@
     section { padding: 72px 0; }
     .sec-label { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--brown); margin-bottom: 10px; }
     .divider { width: 48px; height: 3px; background: var(--brown); border-radius: 2px; margin: 14px 0 26px; }
+    #formats, #sagar-ozpina-50cl, #coffrets { scroll-margin-top: calc(var(--header-h) + 20px); }
+    .packs-heading { margin: 48px 0 12px; }
+    .prod-body h3 { font-size: 1.17rem; margin-bottom: 10px; }
     .packs-intro { font-size: .88rem; color: var(--txt-lt); margin-bottom: 28px; max-width: 560px; font-style: italic; }
     .dlv-info { font-size: .80rem; color: var(--txt-lt); margin: 8px 0 16px; line-height: 1.5; }
 
@@ -251,100 +242,29 @@
     .qty-val { font-weight: 700; font-size: .95rem; min-width: 16px; text-align: center; }
     .cart-foot { padding: 20px 24px; border-top: 1.5px solid var(--cream-bd); }
 
-    /* ── UPSELL STRIP ── */
-    #cart-upsell { padding: 12px 0 4px; }
-    .upsell-head {
-      display: flex; align-items: center; gap: 6px;
-      font-size: .76rem; color: var(--brown); font-weight: 700;
-      background: rgba(201,164,90,.1); border: 1px solid rgba(201,164,90,.3);
-      border-radius: var(--r-sm); padding: 7px 10px; margin-bottom: 10px;
-    }
-    .upsell-icon { font-size: .9rem; flex-shrink: 0; }
-    .upsell-cards {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .upsell-cards::-webkit-scrollbar { display: none; }
-    .upsell-card {
-      flex: 0 0 108px; border: 1px solid var(--cream-bd); border-radius: var(--r-sm);
-      overflow: hidden; background: #fff; display: flex; flex-direction: column;
-      transition: box-shadow .15s;
-    }
-    .upsell-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-    .upsell-img { width: 100%; height: 64px; object-fit: cover; display: block; }
-    .upsell-name {
-      font-size: .70rem; color: var(--txt-dk); padding: 5px 6px 2px;
-      line-height: 1.3; flex: 1;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .upsell-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 6px 6px;
-    }
-    .upsell-price { font-size: .74rem; font-weight: 700; color: var(--green-deep); }
-    .upsell-add {
-      width: 26px; height: 26px; border-radius: 50%;
-      background: var(--green-deep); color: #fff; border: none;
-      font-size: 1.1rem; line-height: 1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: background .15s;
-    }
-    .upsell-add:hover { background: var(--green-mid); }
     .cart-row { display: flex; justify-content: space-between; font-size: .88rem; color: var(--txt-md); margin-bottom: 6px; }
     .cart-row.total { font-weight: 700; font-size: 1.05rem; color: var(--green-deep); margin-bottom: 16px; }
 
-    /* ── DELIVERY MODAL ── */
-    .dlv-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,.55);
-      z-index: 970; opacity: 0; pointer-events: none; transition: opacity .3s;
+    /* ── Livraison dans le panier ── */
+    .cart-drawer.delivery-open { width: min(620px, 100vw); }
+    .cart-drawer.delivery-open .cart-foot { display: none !important; }
+    .checkout-step { padding: 20px; overflow-y: auto; overscroll-behavior: contain; }
+    .checkout-step h3 { margin-bottom: 14px; font-size: 1.35rem; }
+    .checkout-step .cart-row:first-child { margin-top: 16px; }
+    .checkout-step .cart-row.total { margin: 0; }
+    .checkout-summary { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--cream-bd); }
+    .checkout-summary strong { text-align: right; }
+    .checkout-field { min-width: 0; }
+    .checkout-field label { display: block; font-size: .79rem; font-weight: 700; margin-bottom: 4px; }
+    .checkout-field input { width: 100%; }
+    .checkout-address-row { display: grid; grid-template-columns: minmax(85px, 120px) minmax(0, 1fr); gap: 8px; }
+    .checkout-error { margin-top: 12px; color: #a12020; font-size: .84rem; }
+    .checkout-carrier {
+      background: var(--cream); border-radius: var(--r-md); padding: 14px 16px;
+      color: var(--green-deep); margin-bottom: 16px;
     }
-    .dlv-overlay.open { opacity: 1; pointer-events: auto; }
-    .dlv-modal {
-      position: fixed; top: 50%; left: 50%;
-      transform: translate(-50%, -56%);
-      width: min(480px, calc(100vw - 32px));
-      background: white; border-radius: var(--r-lg); box-shadow: var(--sh-lg);
-      z-index: 980; padding: 32px;
-      opacity: 0; pointer-events: none;
-      transition: opacity .3s, transform .3s;
-    }
-    .dlv-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
-    .dlv-modal h3 {
-      font-family: var(--ff-disp); color: var(--green-deep);
-      margin: 0 0 22px; font-size: 1.35rem;
-    }
-    .dlv-opt {
-      width: 100%; text-align: left; background: var(--cream);
-      border: 2px solid transparent; border-radius: var(--r-md);
-      padding: 16px 20px; margin-bottom: 10px;
-      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--ff-body); transition: var(--tr);
-    }
-    .dlv-opt:hover { border-color: var(--brown); background: #fdf5eb; }
-    .dlv-opt.selected { border-color: var(--green-deep); background: #f0f7ed; }
-    .dlv-opt-label { font-weight: 700; color: var(--green-deep); font-size: .95rem; display: block; }
-    .dlv-opt-sub { font-size: .76rem; color: var(--txt-lt); margin-top: 2px; display: block; }
-    .dlv-opt-price { font-weight: 700; color: var(--brown); font-size: 1.05rem; flex-shrink: 0; margin-left: 16px; }
-    .dlv-relay-section {
-      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--cream-bd);
-    }
-    .dlv-relay-section label {
-      font-size: .82rem; font-weight: 700; color: var(--green-deep);
-      display: block; margin-bottom: 8px;
-    }
-    .dlv-relay-row { display: flex; gap: 8px; margin-bottom: 6px; }
-    .dlv-relay-row input {
-      flex: 1; padding: 11px 14px;
-      border: 1.5px solid var(--cream-bd); border-radius: var(--r-sm);
-      font-family: var(--ff-body); font-size: .9rem;
-    }
-    .dlv-relay-row input:focus { outline: none; border-color: var(--green-mid); }
-    .dlv-relay-row a {
-      padding: 11px 14px; background: var(--green-deep); color: white;
-      border-radius: var(--r-sm); font-size: .78rem; font-weight: 700;
-      text-decoration: none; white-space: nowrap; display: flex; align-items: center;
-    }
-    .dlv-relay-note { font-size: .72rem; color: var(--txt-lt); line-height: 1.5; }
+    .checkout-carrier small { display: block; color: var(--txt-md); margin-top: 3px; }
+    .checkout-note { font-size: .82rem; color: var(--txt-lt); line-height: 1.5; }
     .dlv-actions { display: flex; gap: 10px; margin-top: 24px; }
     .dlv-cancel {
       flex: 1; background: none; border: 1.5px solid var(--cream-bd);
@@ -353,30 +273,12 @@
     }
     .dlv-cancel:hover { border-color: var(--txt-lt); color: var(--txt-dk); }
 
-    /* Modal élargi pour le widget carte */
-    .dlv-modal--wide {
-      width: min(720px, calc(100vw - 24px));
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    /* Champ code postal de recherche relais */
     .dlv-cp-input {
       padding: 11px 14px; border: 1.5px solid var(--cream-bd);
       border-radius: var(--r-sm); font-family: var(--ff-body); font-size: .9rem;
       width: 140px; transition: border-color .2s;
     }
     .dlv-cp-input:focus { outline: none; border-color: var(--green-mid); }
-    /* Relais sélectionné */
-    .mr-selected-box {
-      display: none; background: #f0f7ed; border: 1.5px solid var(--green-light);
-      border-radius: var(--r-sm); padding: 10px 14px;
-      font-size: .85rem; color: var(--green-mid); font-weight: 700; margin-bottom: 12px;
-    }
-    /* Container carte widget */
-    #mr-widget-zone { border-radius: var(--r-sm); overflow: hidden; min-height: 0; transition: min-height .3s; }
-    /* Spinner */
-    .mr-spinner { text-align: center; padding: 28px 0; color: var(--txt-lt); font-size: .88rem; }
-
     /* WhatsApp FAB */
     .wa-fab {
       position: fixed; bottom: 24px; right: 16px; z-index: 900;
@@ -388,43 +290,27 @@
     .wa-fab:hover { transform: scale(1.08); box-shadow: var(--sh-lg); }
 
     /* ── HERO ── */
-    #hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background: url('images/header.jpg') center/cover no-repeat;
-    }
-    .hero-bg::after {
-      content: ''; position: absolute; inset: 0;
-      background:
-        linear-gradient(155deg, rgba(20,45,21,.7) 0%, rgba(30,58,31,.55) 50%, transparent 100%),
-        linear-gradient(to top, rgba(20,45,21,.98) 0%, rgba(20,45,21,.5) 45%, transparent 100%);
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      padding: 40px 24px 72px; color: white;
-      max-width: var(--max-w); margin: 0 auto; width: 100%;
-    }
+    #hero { background: var(--green-deep); padding: 0; color: #fff; }
+    .hero-layout { display: grid; }
+    .hero-content { padding: calc(var(--header-h) + 32px) 24px 24px; }
+    #hero h1 { color: #fff; margin-bottom: 16px; }
+    #hero h1 span { display: block; font-size: .59em; color: #ead9b4; margin-top: 10px; }
+    .hero-content .sec-label { color: #e0b975; }
+    .hero-sub { color: #f0eadc; font-size: 1rem; max-width: 43ch; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .hero-ctas .btn { padding-inline: 22px; }
+    .hero-formats { color: #f0eadc; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+    .hero-shipping { color: #f0eadc; font-size: .88rem; margin-top: 14px; }
+    .hero-photo { margin: 0; min-width: 0; }
+    .vinaigre-grid > div { min-width: 0; }
+    #recette-vinaigrette .btn { white-space: normal; text-align: center; padding-inline: 16px; }
+    .hero-photo img { display: block; width: 100%; height: clamp(250px, 42vh, 360px); object-fit: cover; object-position: center 47%; }
     @media (min-width: 768px) {
-      .hero-content { padding: 60px 40px 96px; max-width: 640px; }
+      .hero-layout { grid-template-columns: 1fr 1fr; min-height: min(760px, 92svh); }
+      .hero-content { align-self: center; width: 100%; max-width: 668px; justify-self: end; padding: calc(var(--header-h) + 30px) 40px 72px; }
+      .hero-photo { position: relative; }
+      .hero-photo img { position: absolute; inset: 0; height: 100%; }
     }
-    .market-badge {
-      display: inline-block;
-      border-left: 2px solid rgba(201,164,90,.65);
-      padding: 3px 0 3px 14px;
-      margin-bottom: 28px;
-    }
-    .market-badge-label {
-      font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-      color: rgba(201,164,90,.8); margin-bottom: 5px;
-    }
-    .market-badge-info {
-      font-size: .95rem; font-weight: 500; color: rgba(255,255,255,.9);
-      letter-spacing: .01em;
-    }
-    #hero h1 { color: white; margin-bottom: 14px; }
-    .hero-sub { color: rgba(255,255,255,.75); font-size: 1.05rem; margin-bottom: 36px; }
-    .hero-ctas { display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 400px) { .hero-ctas { flex-direction: row; flex-wrap: wrap; } }
 
     /* ── PRODUITS ── */
     #produits { background: var(--white); }
@@ -529,6 +415,8 @@
     @media (min-width: 640px) {
       .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
     }
+    #guide #form-wrap { margin-top: 24px; }
+    .guide-error { color: #fecaca; margin-top: 12px; }
     .form-success {
       display: none; text-align: center; padding: 8px 0 16px;
     }
@@ -595,6 +483,7 @@
     @media (max-width: 959px) { .avis-track .avis-card { flex: 0 0 calc((100% - 20px) / 2); } }
     @media (max-width: 639px)  { .avis-track .avis-card { flex: 0 0 100%; } }
     #avis-dynamic { display: contents; }
+    .avis-controls[hidden] { display: none; }
     .avis-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
     .avis-prev, .avis-next {
       width: 44px; height: 44px; border-radius: 50%;
@@ -650,16 +539,13 @@
     .histoire-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 
     /* ── MOBILE REORDER ── */
-    /* Desktop DOM : hero > produits > vinaigre > vinaigre-vivant > comparatif > confiance > avis > histoire > video > marches > guide > faq */
-    /* Mobile      : idem sauf marches avant video (info pratique avant contenu inspirant)                                                   */
+    /* Sur mobile, les renseignements sur les marchés précèdent la vidéo. */
     @media (max-width: 639px) {
       main { display: flex; flex-direction: column; }
       #hero             { order: 1; }
       #produits         { order: 2; }
       #vinaigre         { order: 3; }
       #vinaigre-vivant  { order: 4; }
-      #comparatif       { order: 5; }
-      #confiance        { order: 6; }
       #histoire         { order: 7; }
       #avis             { order: 8; }
       #marches          { order: 9; }
@@ -821,31 +707,6 @@
     .vivant-card p { font-size: .86rem; color: var(--txt-lt); line-height: 1.65; margin: 0; }
 
     /* ── COMPARATIF ── */
-    #comparatif { background: var(--green-deep); }
-    #comparatif .sec-label { color: var(--brown-lt); }
-    #comparatif h2 { color: #fff; }
-    #comparatif .divider { background: var(--brown-lt); }
-    #comparatif > .container > p { color: rgba(255,255,255,.7); max-width: 600px; margin-bottom: 36px; }
-    .comparatif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 480px) { .comparatif-grid { grid-template-columns: 1fr; } }
-    .comparatif-col { border-radius: var(--r-lg); padding: 28px 24px; }
-    .comparatif-col.std { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
-    .comparatif-col.artisan { background: rgba(201,164,90,.1); border: 1px solid rgba(201,164,90,.28); }
-    .comparatif-col-label { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 20px; display: block; }
-    .comparatif-col.std .comparatif-col-label { color: rgba(255,255,255,.35); }
-    .comparatif-col.artisan .comparatif-col-label { color: var(--brown-lt); }
-    .comparatif-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .comparatif-list li { font-size: .88rem; line-height: 1.5; padding-left: 22px; position: relative; }
-    .comparatif-col.std .comparatif-list li { color: rgba(255,255,255,.4); }
-    .comparatif-col.std .comparatif-list li::before { content: '—'; position: absolute; left: 0; color: rgba(255,255,255,.2); }
-    .comparatif-col.artisan .comparatif-list li { color: rgba(255,255,255,.85); }
-    .comparatif-col.artisan .comparatif-list li::before { content: '✓'; position: absolute; left: 0; color: var(--brown-lt); font-weight: 700; }
-
-    /* ── CONFIANCE ── */
-    #confiance { background: var(--cream-dark); }
-    .confiance-inner { max-width: 620px; text-align: center; margin: 0 auto; padding-top: 8px; }
-    .confiance-inner h2 { color: var(--green-deep); font-size: clamp(1.2rem,3vw,1.9rem); }
-    .confiance-inner p { font-size: .97rem; color: var(--txt-md); line-height: 1.85; margin-top: 20px; }
 
     /* ── POURQUOI CE PRIX ── */
     .prix-justif {
@@ -956,7 +817,7 @@
 
     /* Rythme vertical éditorial : plus de respiration, variable selon l'écran */
     section { padding: clamp(64px, 9vw, 128px) 0; }
-    .video-section, #confiance { padding: clamp(72px, 11vw, 152px) 0; }
+    .video-section { padding: clamp(72px, 11vw, 152px) 0; }
 
     /* Typographie affinée */
     h1 { letter-spacing: -.015em; line-height: 1.08; }
@@ -978,7 +839,7 @@
     .fi.show { will-change: auto; }
     /* Variante reveal image : léger scale + masque, pour photographies */
     .reveal-img { overflow: hidden; }
-    .reveal-img img, .reveal-img > .hero-bg { transition: transform 1.4s var(--ease-out), opacity var(--d-slow) var(--ease-out); }
+    .reveal-img img { transition: transform 1.4s var(--ease-out), opacity var(--d-slow) var(--ease-out); }
 
     /* Boutons : accessibilité focus + état actif + flèche animée */
     .btn { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out), background-color var(--d-fast) var(--ease-out); }
@@ -1001,7 +862,7 @@
     .pack-card:hover .pack-img img { transform: scale(1.08); }
     .marche-card { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
     .marche-card:not(.active):hover { transform: translateY(-3px); box-shadow: var(--sh-warm-md); }
-    .vivant-card, .vinaigre-card, .comparatif-col { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
+    .vivant-card, .vinaigre-card { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
     .vivant-card:hover { transform: translateY(-3px); box-shadow: var(--sh-warm-md); }
 
     /* Respect du réglage système « réduire les animations » */
@@ -1029,6 +890,9 @@
     .site-header .container {
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
       max-width: 1160px;
+    }
+    @media (min-width: 900px) {
+      .site-header:not(.scrolled) { background: linear-gradient(180deg, rgba(17, 32, 21, .94), rgba(17, 32, 21, .62) 72%, transparent); }
     }
     .site-header.scrolled {
       background: rgba(244,239,230,.88);
@@ -1115,6 +979,7 @@
     }
     body.nav-open .mnav-overlay { opacity: 1; pointer-events: auto; }
     .mnav {
+      visibility: hidden; overflow-y: auto;
       position: fixed; top: 0; right: 0; bottom: 0; z-index: 995;
       width: min(340px, 86vw); background: var(--green-deep);
       transform: translateX(100%); transition: transform var(--d-med) var(--ease-inout);
@@ -1122,7 +987,7 @@
       padding: calc(var(--header-h) + 16px) 32px 40px;
       box-shadow: -20px 0 60px rgba(0,0,0,.3);
     }
-    body.nav-open .mnav { transform: translateX(0); }
+    body.nav-open .mnav { visibility: visible; transform: translateX(0); }
     .mnav-link {
       font-family: var(--ff-disp); font-size: 1.5rem; color: rgba(255,255,255,.9);
       padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.08);
@@ -1152,35 +1017,6 @@
     /* ══════════════════════════════════════════════════════════════════
        HERO — immersif : ken-burns subtil, entrée du contenu, indice de scroll
        ══════════════════════════════════════════════════════════════════ */
-    .hero-bg { transform: scale(1.12); animation: heroKen 18s var(--ease-out) forwards; will-change: transform; }
-    @keyframes heroKen { to { transform: scale(1.01); } }
-    /* Gradient un peu plus profond et directionnel pour asseoir le texte */
-    .hero-bg::after {
-      background:
-        linear-gradient(155deg, rgba(17,32,21,.55) 0%, rgba(28,58,31,.32) 45%, transparent 78%),
-        linear-gradient(to top, rgba(14,26,15,.96) 0%, rgba(17,32,21,.55) 40%, rgba(17,32,21,.08) 72%, transparent 100%);
-    }
-    /* Entrée en cascade du contenu du hero */
-    .hero-content > * { opacity: 0; transform: translateY(22px); animation: heroIn .9s var(--ease-out) forwards; }
-    .hero-content > *:nth-child(1) { animation-delay: .15s; }
-    .hero-content > *:nth-child(2) { animation-delay: .28s; }
-    .hero-content > *:nth-child(3) { animation-delay: .40s; }
-    .hero-content > *:nth-child(4) { animation-delay: .52s; }
-    .hero-content > *:nth-child(5) { animation-delay: .64s; }
-    @keyframes heroIn { to { opacity: 1; transform: none; } }
-    #hero h1 { text-shadow: 0 2px 30px rgba(0,0,0,.25); }
-    /* Indice de scroll */
-    .hero-scroll {
-      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
-      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
-      opacity: 0; animation: heroIn .9s var(--ease-out) 1s forwards;
-    }
-    .hero-scroll-label { font-size: .58rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.6); }
-    .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,.55), transparent); position: relative; overflow: hidden; }
-    .hero-scroll-line::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 40%; background: var(--brown-lt); animation: scrollDot 2.2s var(--ease-inout) infinite; }
-    @keyframes scrollDot { 0% { transform: translateY(-100%); } 60%,100% { transform: translateY(260%); } }
-    @media (max-width: 639px) { .hero-scroll { display: none; } }
-
     /* ══════════════════════════════════════════════════════════════════
        PHOTOGRAPHIES — mise en valeur (reveal + zoom doux)
        ══════════════════════════════════════════════════════════════════ */
@@ -1190,7 +1026,7 @@
     .histoire-img:hover img { transform: scale(1.05); transition: transform 1.2s var(--ease-out); }
     .video-inner { box-shadow: var(--sh-warm-lg); }
 
-    /* Cartes vinaigre & comparatif : liseré or au survol pour la profondeur */
+    /* Cartes vinaigre */
     .vinaigre-card { transition: border-color var(--d-fast) var(--ease-soft), transform var(--d-fast) var(--ease-out); }
     .vinaigre-card:hover { border-color: rgba(201,164,90,.4); transform: translateY(-3px); }
 
@@ -1216,7 +1052,6 @@
     @media (max-width: 639px) {
       /* Cibles tactiles plus généreuses sur les CTA */
       .btn-lg { padding: 16px 30px; }
-      .hero-content { padding-bottom: 56px; }
       #hero h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
       .hero-sub { font-size: 1rem; }
       /* Un peu plus d'air entre les cartes empilées */
@@ -1309,7 +1144,7 @@
         "url": "https://ferme-broka.fr/",
         "telephone": "+33770012652",
         "email": "contact@ferme-broka.fr",
-        "image": "https://ferme-broka.fr/images/header.jpg",
+        "image": "https://ferme-broka.fr/images/sagar-ozpina-partage.jpg",
         "logo": "https://ferme-broka.fr/logo_seul.png",
         "priceRange": "€€",
         "currenciesAccepted": "EUR",
@@ -1375,7 +1210,7 @@
         "@id": "https://ferme-broka.fr/#product-vinaigre-vrac-3l",
         "name": "Vinaigre de cidre BIO BroKa — Vrac 3 L",
         "description": "Sac push-up à robinet vitop — 23 €/L. Idéal familles et recharge. Certifié Agriculture Biologique FR-BIO-10.",
-        "image": "https://ferme-broka.fr/images/vinaigre_cidre_3L.png",
+        "image": "https://ferme-broka.fr/images/vinaigre_cidre_3L.webp",
         "brand": { "@type": "Brand", "name": "Sagar Ozpina" },
         "offers": {
           "@type": "Offer",
@@ -1391,7 +1226,7 @@
         "@id": "https://ferme-broka.fr/#product-xipister",
         "name": "Xipister — Sauce plancha 500 ml BroKa",
         "description": "Sauce basque artisanale — vinaigre Sagar Ozpina, huile bio, herbes et piment. Certifié Agriculture Biologique FR-BIO-10.",
-        "image": "https://ferme-broka.fr/images/broka_bouteille_verger.png",
+        "image": "https://ferme-broka.fr/images/broka_bouteille_verger.webp",
         "brand": { "@type": "Brand", "name": "BroKa" },
         "offers": {
           "@type": "Offer",
@@ -1407,7 +1242,7 @@
         "@id": "https://ferme-broka.fr/#product-guindillas",
         "name": "Poudre de Guindillas BroKa — 40 g",
         "description": "Piment d'Ibarra, Pays Basque Sud — fruité et légèrement piquant. Certifié Agriculture Biologique FR-BIO-10.",
-        "image": "https://ferme-broka.fr/images/poudre_de_guindillas.png",
+        "image": "https://ferme-broka.fr/images/poudre_de_guindillas.webp",
         "brand": { "@type": "Brand", "name": "BroKa" },
         "offers": {
           "@type": "Offer",
@@ -1425,17 +1260,17 @@
           {
             "@type": "Question",
             "name": "Quel délai pour recevoir ma commande ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison prend ensuite 3 à 5 jours ouvrés — en Point Relais comme à domicile. Vous recevez un numéro de suivi dès l'expédition." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison à domicile par Colissimo prend ensuite 3 à 5 jours ouvrés à titre indicatif. Vous recevez un numéro de suivi dès l'expédition." }
           },
           {
             "@type": "Question",
-            "name": "Pourquoi privilégier la livraison en Point Relais ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Le Point Relais / Locker nous permet de vous proposer les meilleurs tarifs de port. C'est aussi plus flexible : vous retirez votre colis quand vous voulez, sans risquer de manquer le livreur." }
+            "name": "Combien coûte la livraison ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Les frais Colissimo sont calculés selon le poids du colis et affichés dans le panier. Pour une bouteille de 50 cl, la livraison coûte 9,50 € en France métropolitaine." }
           },
           {
             "@type": "Question",
             "name": "Comment suivre ma commande ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Dès l'expédition, vous recevez un second email ou SMS de Mondial Relay (Point Relais) ou Colissimo (domicile) avec votre numéro de suivi." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Une fois la commande expédiée, nous vous envoyons un e-mail avec les informations de suivi Colissimo." }
           },
           {
             "@type": "Question",
@@ -1459,8 +1294,8 @@
           },
           {
             "@type": "Question",
-            "name": "Comment consommer le vinaigre de cidre BroKa ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Dans l'assiette : vinaigrettes, marinades, légumes, sauces, bouillons. Il peut aussi se boire dilué, en petite quantité, dans un grand verre d'eau." }
+            "name": "Comment utiliser le vinaigre de cidre BroKa en cuisine ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Commencez par une vinaigrette, une marinade ou quelques gouttes sur des légumes rôtis. Vous pouvez aussi l’utiliser pour déglacer une poêle." }
           },
           {
             "@type": "Question",
@@ -1506,10 +1341,10 @@
 <body>
 
 <!-- Fallback sans JavaScript : le contenu à révélation au scroll reste visible -->
-<noscript><style>.fi{opacity:1!important;transform:none!important}.hero-content>*{opacity:1!important;transform:none!important}.hero-scroll{opacity:1!important}</style></noscript>
+<noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
 
 <!-- Toast -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <!-- ════ HEADER STICKY ════ -->
 <header class="site-header" id="site-header">
@@ -1540,7 +1375,7 @@
 
 <!-- ════ MENU MOBILE ════ -->
 <div class="mnav-overlay" id="mnav-overlay" onclick="closeNav()"></div>
-<nav class="mnav" id="mobile-nav" aria-label="Navigation mobile">
+<nav class="mnav" id="mobile-nav" aria-label="Navigation mobile" inert>
   <a href="#produits" class="mnav-link" onclick="closeNav()">Nos produits</a>
   <a href="#vinaigre" class="mnav-link" onclick="closeNav()">Le vinaigre</a>
   <a href="#histoire" class="mnav-link" onclick="closeNav()">La ferme</a>
@@ -1561,110 +1396,6 @@
   <span class="cart-badge" id="cart-badge">0</span>
 </button>
 
-<!-- Delivery Modal Overlay -->
-<div class="dlv-overlay" id="dlv-overlay" onclick="closeDeliveryModal()"></div>
-
-<!-- Delivery Modal -->
-<div class="dlv-modal" id="dlv-modal">
-  <h3>Mode de livraison</h3>
-  <p class="dlv-info">Pour vous proposer les meilleurs tarifs, nous privilégions la livraison en Point Relais / Locker. La livraison à domicile reste disponible en option confort.</p>
-
-  <button class="dlv-opt" id="dlv-opt-relay" onclick="selectDeliveryOption('relay')">
-    <div>
-      <span class="dlv-opt-label">Point Relais® Mondial Relay</span>
-      <span class="dlv-opt-sub">3 à 5 jours ouvrés · Retrait en point relais ou consigne</span>
-    </div>
-    <div class="dlv-opt-price" id="dlv-relay-price">—</div>
-  </button>
-
-  <button class="dlv-opt" id="dlv-opt-home" onclick="selectDeliveryOption('home')">
-    <div>
-      <span class="dlv-opt-label">Livraison à domicile</span>
-      <span class="dlv-opt-sub">3 à 5 jours ouvrés · Colissimo à votre adresse</span>
-    </div>
-    <div class="dlv-opt-price" id="dlv-home-price">—</div>
-  </button>
-
-  <div id="dlv-home-section" style="display:none;margin-top:14px;">
-    <label style="font-size:.82rem;font-weight:700;color:var(--green-deep);display:block;margin-bottom:10px;">
-      Adresse de livraison
-    </label>
-    <div style="display:grid;gap:8px;">
-      <input type="text" id="home-name" class="dlv-cp-input" style="width:100%;max-width:100%;"
-        placeholder="Nom complet / Raison sociale" oninput="updateDeliveryConfirmBtn()">
-      <input type="text" id="home-street" class="dlv-cp-input" style="width:100%;max-width:100%;"
-        placeholder="Numéro et rue *" oninput="updateDeliveryConfirmBtn()">
-      <div style="display:grid;grid-template-columns:120px 1fr;gap:8px;">
-        <input type="text" id="home-postal" class="dlv-cp-input"
-          placeholder="Code postal *" maxlength="5" inputmode="numeric" oninput="updateDeliveryConfirmBtn()">
-        <input type="text" id="home-city" class="dlv-cp-input"
-          placeholder="Ville *" oninput="updateDeliveryConfirmBtn()">
-      </div>
-    </div>
-  </div>
-
-  <div class="dlv-relay-section" id="dlv-relay-section" style="display:none">
-    <label style="font-size:.82rem;font-weight:700;color:var(--green-deep);display:block;margin-bottom:8px;">
-      Votre code postal
-    </label>
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-      <input type="text" id="dlv-cp-input" class="dlv-cp-input"
-        placeholder="Ex : 64100" maxlength="5" inputmode="numeric"
-        oninput="onRelayPostalInput(this.value)">
-      <span style="font-size:.8rem;color:var(--txt-lt);" id="mr-cp-hint">Entrez votre code postal</span>
-    </div>
-
-    <div id="mr-steps" style="display:none;">
-      <div style="background:#f0f7ed;border:1px solid #c8e0c0;border-radius:var(--r-sm);padding:14px 16px;margin-bottom:14px;">
-        <p style="font-size:.8rem;font-weight:700;color:var(--green-mid);margin:0 0 5px;">
-          Étape 1 — Trouvez votre point relais
-        </p>
-        <p style="font-size:.78rem;color:var(--txt-md);margin:0 0 10px;line-height:1.55;">
-          Cliquez pour voir les relais disponibles près de chez vous, puis notez le nom de celui que vous choisissez.
-        </p>
-        <a id="mr-find-btn" href="https://www.mondialrelay.fr/trouver-le-point-relais-le-plus-proche-de-chez-moi/"
-           target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:6px;background:var(--green-mid);color:#fff;
-                  padding:9px 18px;border-radius:var(--r-pill);font-size:.78rem;font-weight:700;
-                  letter-spacing:.04em;text-decoration:none;text-transform:uppercase;">
-          🗺 Voir les points relais →
-        </a>
-      </div>
-
-      <div>
-        <label style="font-size:.82rem;font-weight:700;color:var(--green-deep);display:block;margin-bottom:6px;">
-          Étape 2 — Saisissez le nom du relais choisi
-        </label>
-        <input type="text" id="mr-manual-input" class="dlv-cp-input"
-          style="width:100%;max-width:100%;"
-          placeholder="Ex : Tabac de la Mairie — 64100 Bayonne"
-          oninput="onManualRelayInput()">
-        <p style="font-size:.75rem;color:var(--txt-lt);margin-top:5px;line-height:1.4;">
-          Copiez le nom exactement tel qu'il apparaît sur le site Mondial Relay.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div style="margin-top:16px;display:grid;gap:8px;">
-    <label style="font-size:.82rem;font-weight:700;color:var(--green-deep);display:block;margin-bottom:2px;">
-      Coordonnées de contact *
-    </label>
-    <input type="email" id="dlv-email" class="dlv-cp-input" style="width:100%;max-width:100%;"
-      placeholder="Email *" autocomplete="email" inputmode="email" oninput="updateDeliveryConfirmBtn()">
-    <input type="tel" id="dlv-phone" class="dlv-cp-input" style="width:100%;max-width:100%;"
-      placeholder="Téléphone * (ex : 06 12 34 56 78)" autocomplete="tel" inputmode="tel" oninput="updateDeliveryConfirmBtn()">
-    <p style="font-size:.72rem;color:var(--txt-lt);line-height:1.4;margin-top:0;">Utilisés uniquement pour la livraison et le suivi de colis.</p>
-  </div>
-
-  <p class="dlv-info-heavy">Certains grands formats nécessitent une participation livraison spécifique en raison de leur poids.</p>
-
-  <div class="dlv-actions">
-    <button class="dlv-cancel" onclick="closeDeliveryModal()">Annuler</button>
-    <button class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer →</button>
-  </div>
-</div>
-
 <!-- Cart Overlay -->
 <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
 
@@ -1674,21 +1405,69 @@
     <h3>Mon panier</h3>
     <button class="cart-close" onclick="closeCart()">×</button>
   </div>
+  <section class="checkout-step" id="checkout-step" aria-labelledby="checkout-title" hidden>
+    <h3 id="checkout-title" tabindex="-1">Adresse de livraison</h3>
+    <p class="checkout-carrier">
+      <strong>Colissimo à domicile</strong>
+      <small>France métropolitaine · 3 à 5 jours ouvrés après expédition</small>
+    </p>
+    <div>
+      <div style="display:grid;gap:8px">
+        <div class="checkout-field">
+          <label for="home-name">Nom complet ou raison sociale *</label>
+          <input type="text" id="home-name" class="dlv-cp-input" maxlength="100" autocomplete="shipping name" oninput="updateDeliveryConfirmBtn()">
+        </div>
+        <div class="checkout-field">
+          <label for="home-street">Numéro et rue *</label>
+          <input type="text" id="home-street" class="dlv-cp-input" maxlength="150" autocomplete="shipping street-address" oninput="updateDeliveryConfirmBtn()">
+        </div>
+        <div class="checkout-address-row">
+          <div class="checkout-field">
+            <label for="home-postal">Code postal *</label>
+            <input type="text" id="home-postal" class="dlv-cp-input" maxlength="5" inputmode="numeric" autocomplete="shipping postal-code" oninput="updateDeliveryConfirmBtn()">
+          </div>
+          <div class="checkout-field">
+            <label for="home-city">Ville *</label>
+            <input type="text" id="home-city" class="dlv-cp-input" maxlength="100" autocomplete="shipping address-level2" oninput="updateDeliveryConfirmBtn()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:grid;gap:8px">
+      <div class="checkout-field">
+        <label for="dlv-email">E-mail *</label>
+        <input type="email" id="dlv-email" class="dlv-cp-input" maxlength="254" autocomplete="email" oninput="updateDeliveryConfirmBtn()">
+      </div>
+      <div class="checkout-field">
+        <label for="dlv-phone">Téléphone *</label>
+        <input type="tel" id="dlv-phone" class="dlv-cp-input" maxlength="25" autocomplete="tel" oninput="updateDeliveryConfirmBtn()">
+      </div>
+      <p class="checkout-note">Ces coordonnées servent au suivi de votre commande.</p>
+    </div>
+
+    <div class="checkout-summary" aria-live="polite">
+      <div class="cart-row"><span>Livraison Colissimo</span><strong id="checkout-shipping">—</strong></div>
+      <div class="cart-row total"><span>Total à payer</span><strong id="checkout-total">—</strong></div>
+    </div>
+    <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
+    <div class="dlv-actions">
+      <button type="button" class="dlv-cancel" onclick="closeDeliveryStep()">Retour au panier</button>
+      <button type="button" class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer →</button>
+    </div>
+  </section>
   <div class="cart-body" id="cart-body">
-    <div id="cart-launch-note" style="display:none;background:rgba(201,164,90,.12);border:1px solid rgba(201,164,90,.35);border-radius:var(--r-sm);padding:10px 14px;font-size:.78rem;color:var(--brown);font-weight:700;margin:8px 0 4px;"></div>
     <div class="cart-empty" id="cart-empty">Votre panier est vide</div>
     <div id="cart-items"></div>
-    <div id="cart-upsell"></div>
   </div>
   <div class="cart-foot" id="cart-foot" style="display:none">
     <div class="cart-row"><span>Sous-total</span><span id="cart-subtotal">0 €</span></div>
     <div class="cart-row">
-      <span>Port <small style="color:var(--txt-lt);font-weight:400">(Point Relais®)</small></span>
-      <span id="cart-relay">—</span>
+      <span>Livraison Colissimo</span>
+      <span id="cart-shipping">—</span>
     </div>
-    <div style="font-size:.75rem;color:var(--txt-lt);text-align:right;margin:-2px 0 2px" id="cart-home-note"></div>
-    <div style="font-size:.73rem;color:var(--brown);font-weight:700;margin-bottom:12px" id="cart-franco-note"></div>
-    <div class="cart-row total"><span>Total estimé</span><span id="cart-total">0 €</span></div>
+    <p id="cart-minimum" class="checkout-error" hidden>Les produits complémentaires sont disponibles à partir de 39 € hors livraison. Ajoutez un produit ou retirez le complément pour continuer.</p>
+    <div class="cart-row total"><span>Total avec livraison</span><span id="cart-total">0 €</span></div>
     <button class="btn btn-brown btn-full btn-lg btn-arrow" id="cart-checkout-btn" onclick="checkoutCart()">
       Commander <span class="arw">→</span>
     </button>
@@ -1704,132 +1483,56 @@
 
 <!-- ════ HERO ════ -->
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="market-badge">
-      <div class="market-badge-label">Prochain marché</div>
-      <div class="market-badge-info" id="market-text">Chargement…</div>
+  <div class="hero-layout">
+    <div class="hero-content">
+      <p class="sec-label">Ferme Goyhenetxea · Garindein</p>
+      <h1>Sagar Ozpina<span>Vinaigre de cidre bio du Pays Basque</span></h1>
+      <p class="hero-sub">Les pommes de notre verger familial, une fermentation lente et des notes de pomme. Un filet suffit pour relever une vinaigrette, une marinade ou des légumes rôtis.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-basque btn-lg" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
+        <a href="#formats" class="hero-formats">Formats 1,5 L et 3 L</a>
+      </div>
+      <p class="hero-shipping"><strong>26,50 € livré à domicile avec Colissimo</strong> pour une bouteille en France métropolitaine.</p>
     </div>
-    <p class="sec-label" style="color:rgba(255,255,255,.45);margin-bottom:10px">GAEC Goyhenetxea · Pays Basque</p>
-    <h1>Sagar Ozpina<br>Vinaigre de cidre BIO</h1>
-    <p class="hero-sub">Vinaigre artisanal, Xipister &amp; Guindillas —<br>produits à la ferme depuis trois générations.</p>
-    <div class="hero-ctas">
-      <a href="#produits" class="btn btn-basque btn-lg btn-arrow">Voir nos produits <span class="arw">→</span></a>
-      <a href="#guide" class="btn btn-outline btn-lg">Recevoir 7 recettes</a>
-    </div>
+    <figure class="hero-photo">
+      <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de vinaigre de cidre Sagar Ozpina entourée des pommes du verger" width="900" height="1188" fetchpriority="high">
+    </figure>
   </div>
-  <a href="#produits" class="hero-scroll" aria-label="Découvrir">
-    <span class="hero-scroll-label">Découvrir</span>
-    <span class="hero-scroll-line"></span>
-  </a>
 </section>
 
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
-    <p class="sec-label fi">Nos produits</p>
-    <h2 class="fi">Fait avec soin, à la ferme</h2>
+    <h2 class="fi">Choisir votre vinaigre de cidre</h2>
     <div class="divider fi"></div>
 
-    <!-- Bloc justification prix -->
-    <div class="prix-justif fi">
-      <p class="prix-justif-eyebrow">Notre parti pris</p>
-      <h3>Un vinaigre vivant, pas un condiment standardisé.</h3>
-      <div class="prix-justif-items">
-        <div class="prix-justif-item"><span class="prix-justif-marker">✓</span>Pommes du verger familial &mdash; cultivées en BIO, sans traitement chimique</div>
-        <div class="prix-justif-item"><span class="prix-justif-marker">✓</span>Fermentation lente à l'air libre &mdash; plusieurs mois, pas quelques jours</div>
-        <div class="prix-justif-item"><span class="prix-justif-marker">✓</span>Non filtré, non pasteurisé, avec la mère &mdash; rien n'a été retiré</div>
-        <div class="prix-justif-item"><span class="prix-justif-marker">✓</span>Produit en Soule, Pays Basque &mdash; une origine claire, une seule ferme</div>
-      </div>
-      <p class="prix-justif-concl">On ne vend pas un simple condiment — on vend le temps, le verger et le caractère du Pays Basque.</p>
-    </div>
-
-    <!-- Packs (featured) -->
-    <!-- Note : les packs BroKa sont des sélections pratiques, sans réduction permanente affichée -->
-    <p class="packs-intro fi">Sélections pour découvrir, offrir ou recharger.</p>
-    <div class="packs-grid">
-
-      <!-- 1. Duo Recharge 1,5 L + bouteille 500 ml -->
-      <!-- Photo recommandée : sac 1,5 L posé à côté d'une bouteille 500 ml -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.png" alt="Duo Recharge 1,5 L + bouteille 500 ml BroKa" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-new">Recharger au quotidien</span>
-          <h3>Le Quotidien</h3>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">56 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
-      <!-- 5. Pack Recharge Famille BroKa -->
-      <!-- TODO : à peser réellement emballé — si le poids dépasse 4 kg, le colis passe en tranche lourde (participation livraison obligatoire) -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Pack_famille_vinaigre.png" alt="Pack Recharge Famille BroKa — bouteille 500 ml et sac 3 L" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-new">Grand format famille</span>
-          <h3>La Réserve</h3>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">86 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
-      <!-- 6. Pack Prestige BroKa -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/pack_prestige.png" alt="Le Coffret BroKa — Vinaigre Sagar Ozpina, Xipister, Poudre de Guindillas et Noisettes BIO" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-pop">Pour offrir</span>
-          <h3>Le Coffret</h3>
-          <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">58,80 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
-    </div>
-    <p class="prod-limite fi">Production artisanale &mdash; quantités limitées selon les récoltes annuelles du verger.</p>
-
-    <!-- Produits individuels -->
     <div class="products-grid">
 
-      <div class="product-card fi">
+      <article class="product-card fi" id="sagar-ozpina-50cl">
         <div class="prod-img">
           <img src="images/broka_bouteille_pommes.jpg" alt="Vinaigre de cidre BIO Sagar Ozpina 500 ml — Ferme Goyhenetxea, Pays Basque" loading="lazy" style="object-position:center 20%;">
         </div>
         <div class="prod-body">
-          <span class="badge-discover">Pour découvrir</span>
-          <h4>Vinaigre de cidre BIO 500 ml</h4>
-          <p class="prod-desc">Sans sulfites ajoutés, non pasteurisé, non filtré. Un vinaigre vivant. Certifié Agriculture Biologique FR-BIO-10.</p>
+          <h3>Sagar Ozpina · 50 cl</h3>
+          <p class="prod-desc">Vinaigre de cidre issu de nos pommes à Garindein. Non filtré, non pasteurisé et sans sulfites ajoutés. Certifié bio FR-BIO-10.</p>
           <div class="prod-footer">
-            <div class="prod-price">17 €</div>
+            <div class="prod-price">17 €<small> · 34 €/L</small></div>
             <button class="btn-add" onclick="addToCart('vinaigre_500')">+ Panier</button>
           </div>
+          <p class="prod-note">Une bouteille revient à <strong>26,50 € livré avec Colissimo</strong>.</p>
         </div>
-      </div>
+      </article>
 
-      <div class="product-card fi">
+      <div class="product-card fi" id="formats">
         <div class="prod-img">
-          <img id="vrac-img" src="images/vinaigre_cidre_3L.png" alt="Vinaigre de cidre BIO BroKa vrac 3 L — sac push-up à robinet vitop, 23 €/L, certifié FR-BIO-10" loading="lazy" style="object-position:center center;">
+          <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Vinaigre de cidre BIO BroKa vrac 3 L — sac push-up à robinet vitop, 23 €/L, certifié FR-BIO-10" loading="lazy" style="object-position:center center;">
         </div>
         <div class="prod-body">
-          <h4>Vinaigre de cidre BIO — Vrac</h4>
+          <h4>Recharges · 1,5 L et 3 L</h4>
           <p class="prod-desc" id="vrac-desc">Cubi · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="vrac-sizes">
             <button class="vrac-btn" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
-            <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/vinaigre_cidre_3L.png')">3 L<small>69 €</small></button>
+            <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/vinaigre_cidre_3L.webp')">3 L<small>69 €</small></button>
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="vrac-price">69 €<small>/ 3 L · 23 €/L</small></div>
@@ -1840,11 +1543,11 @@
 
       <div class="product-card fi">
         <div class="prod-img">
-          <img src="images/broka_bouteille_verger.png" alt="Xipister sauce plancha BroKa 500 ml — vinaigre Sagar Ozpina, herbes et piment du Pays Basque BIO" loading="lazy" style="object-position:right center;">
+          <img src="images/broka_bouteille_verger.webp" alt="Xipister sauce plancha BroKa 500 ml — vinaigre Sagar Ozpina, herbes et piment du Pays Basque BIO" loading="lazy" style="object-position:right center;">
         </div>
         <div class="prod-body">
           <h4>Xipister — Sauce plancha 500 ml</h4>
-          <p class="prod-desc">Assaisonnement basque préparé avec notre vinaigre Sagar Ozpina, huile bio, thym, laurier, piment et ail. Sans conservateurs ni sulfites. Le caractère franc du Pays Basque. Certifié Agriculture Biologique FR-BIO-10.</p>
+          <p class="prod-desc">Assaisonnement basque préparé avec notre vinaigre Sagar Ozpina, huile bio, thym, laurier, piment et ail. Assaisonne les grillades, les légumes et le poisson. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="prod-footer">
             <div class="prod-price">19 €</div>
             <button class="btn-add" onclick="addToCart('xipister')">+ Panier</button>
@@ -1854,7 +1557,7 @@
 
       <div class="product-card fi">
         <div class="prod-img">
-          <img src="images/poudre_de_guindillas.png" alt="Poudre de Guindillas BroKa — Piment d'Ibarra 40g" loading="lazy" style="object-fit:cover;transform:scale(1.18);padding:0;">
+          <img src="images/poudre_de_guindillas.webp" alt="Poudre de Guindillas BroKa — Piment d'Ibarra 40g" loading="lazy" style="object-fit:cover;transform:scale(1.18);padding:0;">
         </div>
         <div class="prod-body">
           <h4>Poudre de Guindillas 40 g</h4>
@@ -1869,7 +1572,7 @@
 
       <div class="product-card fi">
         <div class="prod-img">
-          <img src="images/noisettes.png" alt="Noisettes BIO — coques BroKa" loading="lazy">
+          <img src="images/noisettes.webp" alt="Noisettes BIO — coques BroKa" loading="lazy">
         </div>
         <div class="prod-body">
           <h4>Noisettes BIO — coques</h4>
@@ -1888,7 +1591,7 @@
 
       <div class="product-card fi">
         <div class="prod-img">
-          <img src="images/jus_de_pomme.png" alt="Jus de pomme BroKa 1L" loading="lazy">
+          <img src="images/jus_de_pomme.webp" alt="Jus de pomme BroKa 1L" loading="lazy">
         </div>
         <div class="prod-body">
           <h4>Jus de pomme</h4>
@@ -1903,6 +1606,64 @@
       </div>
 
     </div>
+    <h3 class="fi packs-heading" id="coffrets">Les packs et le coffret</h3>
+    <!-- Packs (featured) -->
+    <!-- Note : les packs BroKa sont des sélections pratiques, sans réduction permanente affichée -->
+    <div class="packs-grid">
+
+      <!-- 1. Duo Recharge 1,5 L + bouteille 500 ml -->
+      <!-- Photo recommandée : sac 1,5 L posé à côté d'une bouteille 500 ml -->
+      <div class="pack-card fi">
+        <div class="pack-img">
+          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Duo Recharge 1,5 L + bouteille 500 ml BroKa" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <span class="badge-new">Recharger au quotidien</span>
+          <h3>Le Quotidien</h3>
+          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">56 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">+ Ajouter au panier</button>
+        </div>
+      </div>
+
+      <!-- 5. Pack Recharge Famille BroKa -->
+      <!-- TODO : à peser réellement emballé — si le poids dépasse 4 kg, le colis passe en tranche lourde (participation livraison obligatoire) -->
+      <div class="pack-card fi">
+        <div class="pack-img">
+          <img src="images/Pack_famille_vinaigre.webp" alt="Pack Recharge Famille BroKa — bouteille 500 ml et sac 3 L" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <span class="badge-new">Grand format famille</span>
+          <h3>La Réserve</h3>
+          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">86 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">+ Ajouter au panier</button>
+        </div>
+      </div>
+
+      <!-- 6. Pack Prestige BroKa -->
+      <div class="pack-card fi">
+        <div class="pack-img">
+          <img src="images/pack_prestige.webp" alt="Le Coffret BroKa — Vinaigre Sagar Ozpina, Xipister, Poudre de Guindillas et Noisettes BIO" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <span class="badge-pop">Pour offrir</span>
+          <h3>Le Coffret</h3>
+          <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir. Contient des <strong>noisettes</strong>.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">58,80 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">+ Ajouter au panier</button>
+        </div>
+      </div>
+
+    </div>
+    <p class="prod-limite fi">Production artisanale &mdash; quantités limitées selon les récoltes annuelles du verger.</p>
+
     <div id="cart-cta" style="display:none;text-align:center;margin-top:32px;">
       <button onclick="openCart()" class="btn btn-primary" style="gap:12px;">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
@@ -1976,33 +1737,12 @@
 
       </div>
 
-      <!-- Colonne Vertus & Cure -->
-      <div class="vinaigre-card fi">
-        <p class="vinaigre-card-label">Usage &amp; rituel</p>
-        <h3>21 jours pour adopter<br>un vrai vinaigre fermier</h3>
-        <p style="margin-bottom:20px">
-          Fermenté lentement, conservé tel quel. Ce que Sagar Ozpina est, il le reste.
-        </p>
-        <div class="vinaigre-usage-list" style="margin-bottom:20px">
-          <div class="vinaigre-usage-item">
-            <span>✓</span>
-            <span><strong style="color:rgba(255,255,255,.9)">Avec la mère</strong> — le voile vivant de la fermentation est préservé</span>
-          </div>
-          <div class="vinaigre-usage-item">
-            <span>✓</span>
-            <span><strong style="color:rgba(255,255,255,.9)">Non pasteurisé</strong> — toute la vivacité naturelle est préservée</span>
-          </div>
-          <div class="vinaigre-usage-item">
-            <span>✓</span>
-            <span><strong style="color:rgba(255,255,255,.9)">Non filtré</strong> — la richesse de la fermentation pleinement conservée</span>
-          </div>
-        </div>
-        <div style="background:rgba(201,164,90,.12);border:1px solid rgba(201,164,90,.3);border-radius:14px;padding:16px 18px">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-lt);margin-bottom:8px">Le rituel de 21 jours</p>
-          <p style="font-size:.86rem;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:10px">
-            Pendant 21 jours, l'idée n'est pas de rechercher un effet miracle, mais d'intégrer un produit brut, vivant et fermier dans une routine simple : pur ou dilué dans l'eau le matin, en vinaigrette, dans une marinade ou avec des légumes tièdes.
-          </p>
-        </div>
+      <div class="vinaigre-card fi" id="recette-vinaigrette">
+        <p class="vinaigre-card-label">Une recette à essayer</p>
+        <h3>La vinaigrette du verger</h3>
+        <p>Pour quatre personnes, mélangez 1 cuillère à soupe de Sagar Ozpina, 1 cuillère à café de moutarde, du sel et du poivre. Incorporez 3 cuillères à soupe d’huile d’olive en fouettant.</p>
+        <p>Versez sur une salade croquante ou des pommes de terre encore tièdes. Pour une note plus douce, ajoutez une demi-cuillère à café de miel.</p>
+        <a href="#guide" class="btn btn-outline">Télécharger les 7 recettes</a>
       </div>
 
     </div>
@@ -2011,8 +1751,8 @@
       <p class="usage-quotidien-title">7 façons de l'utiliser au quotidien</p>
       <div class="usage-grid">
         <div class="usage-item">
-          <span class="usage-label">Le matin</span>
-          <p>Une petite quantité — pure ou diluée dans un grand verre d'eau — selon votre goût.</p>
+          <span class="usage-label">En pickles minute</span>
+          <p>Arrosez des oignons rouges finement émincés avec du vinaigre et un peu de sucre et de sel. Laissez reposer au frais avant de servir le jour même.</p>
         </div>
         <div class="usage-item">
           <span class="usage-label">En vinaigrette</span>
@@ -2043,9 +1783,9 @@
 
     <div class="vinaigre-cta fi">
       <a href="#produits" class="btn btn-brown btn-arrow">Voir nos produits <span class="arw">→</span></a>
-      <button class="btn btn-basque" onclick="addToCart('vinaigre_500')" style="gap:10px">
+      <button class="btn btn-basque" onclick="addToCart('vinaigre_500'); openCart()" style="gap:10px">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
-        J'adopte le rituel — 17 €
+        Commander le 50 cl · 17 €
       </button>
     </div>
   </div>
@@ -2059,7 +1799,7 @@
         <p class="sec-label fi">Ce qui fait la différence</p>
         <h2 class="fi">Pourquoi choisir un vinaigre vivant ?</h2>
         <div class="divider fi"></div>
-        <p class="fi" style="max-width:600px;margin-bottom:0">Tous les vinaigres ne se ressemblent pas. Sagar Ozpina garde son trouble naturel, son caractère brut et toute la personnalité des pommes du verger. Un produit qui n'a pas été standardisé pour plaire à tous — il est ce qu'il est.</p>
+        <p class="fi" style="max-width:600px;margin-bottom:0">Chez nous, le jus des pommes fermente d’abord en cidre, puis en vinaigre à l’air libre. Ce travail prend plusieurs mois. On retrouve dans la bouteille le trouble naturel de la fermentation et le goût des pommes du verger.</p>
       </div>
       <figure class="lede-photo fi">
         <img src="images/sagar_ozpina_verger.jpg"
@@ -2076,7 +1816,7 @@
       <div class="vivant-card fi">
         <div class="vivant-card-icon">✦ Brut</div>
         <h3>Non filtré</h3>
-        <p>Le vinaigre garde sa matière naturelle. Son aspect trouble n'est pas un défaut : c'est la signature d'un produit brut.</p>
+        <p>Le voile et le dépôt au fond de la bouteille se forment naturellement pendant la fermentation.</p>
       </div>
       <div class="vivant-card fi">
         <div class="vivant-card-icon">✦ Intact</div>
@@ -2088,48 +1828,6 @@
         <h3>Issu du verger</h3>
         <p>Les pommes viennent du verger familial en Soule. Une origine claire, courte, maîtrisée.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ COMPARATIF ════ -->
-<section id="comparatif">
-  <div class="container">
-    <p class="sec-label fi">Artisanal vs standardisé</p>
-    <h2 class="fi">Ce qui change quand on laisse le temps faire</h2>
-    <div class="divider fi"></div>
-    <p class="fi">Un vinaigre conventionnel cherche l'efficacité ; un vinaigre de ferme cherche le caractère. Chez BroKa, la fermentation se fait lentement, à l'air libre, sans filtration excessive, sans pasteurisation et sans sulfites ajoutés. Le résultat : un vinaigre plus brut, plus expressif, moins lissé.</p>
-    <div class="comparatif-grid fi">
-      <div class="comparatif-col std">
-        <span class="comparatif-col-label">Vinaigre standardisé</span>
-        <ul class="comparatif-list">
-          <li>Filtré</li>
-          <li>Pasteurisé</li>
-          <li>Goût standardisé</li>
-          <li>Origine souvent multiple</li>
-          <li>Produit lissé</li>
-        </ul>
-      </div>
-      <div class="comparatif-col artisan">
-        <span class="comparatif-col-label">Sagar Ozpina</span>
-        <ul class="comparatif-list">
-          <li>Non filtré</li>
-          <li>Non pasteurisé</li>
-          <li>Goût vivant et évolutif</li>
-          <li>Pommes du verger familial</li>
-          <li>Produit brut et fermier</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ CONFIANCE ════ -->
-<section id="confiance">
-  <div class="container">
-    <div class="confiance-inner">
-      <h2 class="fi">Pas de promesse miracle.<br>Juste un vrai vinaigre.</h2>
-      <p class="fi">Nous ne promettons ni effet détox, ni perte de poids, ni bénéfice médical. Nous faisons un vinaigre de cidre BIO, vivant, non filtré, non pasteurisé, issu de notre verger et fermenté lentement. C'est déjà beaucoup.</p>
     </div>
   </div>
 </section>
@@ -2163,62 +1861,13 @@
 <!-- ════ AVIS ════ -->
 <section id="avis">
   <div class="container">
-    <p class="sec-label fi">Ils nous font confiance</p>
-    <h2 class="fi">Ce qu'ils disent</h2>
+    <h2 class="fi">Avis sur les produits BroKa</h2>
     <div class="divider fi"></div>
-    <div class="avis-carousel fi">
+    <div class="avis-carousel">
       <div class="avis-track-outer">
-        <div class="avis-track" id="avis-track">
-          <div class="avis-card">
-            <div class="avis-quote">&ldquo;</div>
-            <div class="stars">★★★★★</div>
-            <p class="avis-txt">Un vinaigre d'une qualité exceptionnelle. J'utilise le vrac 3 L depuis six mois — je ne peux plus m'en passer pour mes salades et mes marinades.</p>
-            <div class="avis-footer">
-              <div class="avis-avatar">ML</div>
-              <div><div class="avis-author">Marie L.</div><div class="avis-source">Pau &middot; Cliente fidèle</div></div>
-            </div>
-          </div>
-          <div class="avis-card">
-            <div class="avis-quote">&ldquo;</div>
-            <div class="stars">★★★★★</div>
-            <p class="avis-txt">Le Xipister est un régal sur la plancha. J'en offre à chaque apéro — mes amis me réclament l'adresse depuis !</p>
-            <div class="avis-footer">
-              <div class="avis-avatar">JB</div>
-              <div><div class="avis-author">Jean-Pierre B.</div><div class="avis-source">Biarritz &middot; Acheté au marché</div></div>
-            </div>
-          </div>
-          <div class="avis-card">
-            <div class="avis-quote">&ldquo;</div>
-            <div class="stars">★★★★★</div>
-            <p class="avis-txt">Produit artisanal et authentique, livraison soignée. On sent vraiment le travail fait à la ferme — je recommande sans hésiter.</p>
-            <div class="avis-footer">
-              <div class="avis-avatar">SM</div>
-              <div><div class="avis-author">Sophie M.</div><div class="avis-source">Bayonne &middot; Commande en ligne</div></div>
-            </div>
-          </div>
-          <div class="avis-card">
-            <div class="avis-quote">&ldquo;</div>
-            <div class="stars">★★★★★</div>
-            <p class="avis-txt">Je l'utilise tous les matins dilué dans un verre d'eau. Le goût est franc, naturel, très différent des vinaigres industriels.</p>
-            <div class="avis-footer">
-              <div class="avis-avatar">CA</div>
-              <div><div class="avis-author">Céline A.</div><div class="avis-source">Toulouse &middot; Commande en ligne</div></div>
-            </div>
-          </div>
-          <div class="avis-card">
-            <div class="avis-quote">&ldquo;</div>
-            <div class="stars">★★★★★</div>
-            <p class="avis-txt">On sent tout de suite que c'est un produit vivant. Il est trouble, aromatique, et parfait en vinaigrette.</p>
-            <div class="avis-footer">
-              <div class="avis-avatar">TM</div>
-              <div><div class="avis-author">Thomas M.</div><div class="avis-source">Bordeaux &middot; Acheté au marché</div></div>
-            </div>
-          </div>
-          <!-- Avis dynamiques chargés depuis Redis -->
-          <div id="avis-dynamic"></div>
-        </div>
+        <div class="avis-track" id="avis-track"></div>
       </div>
-      <div class="avis-controls">
+      <div class="avis-controls" hidden>
         <button class="avis-prev" id="avis-prev" aria-label="Avis précédent">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
@@ -2252,7 +1901,7 @@
 
       <!-- Vidéo -->
       <div class="video-inner">
-        <video autoplay muted loop playsinline>
+        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
           <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
         </video>
       </div>
@@ -2291,52 +1940,21 @@
 <!-- ════ GUIDE ════ -->
 <section id="guide">
   <div class="container">
-    <p class="sec-label fi">Cadeau offert</p>
-    <h2 class="fi">7 idées de recettes avec<br>le vinaigre de cidre BIO</h2>
+    <h2 class="fi">7 recettes avec le vinaigre de cidre</h2>
     <div class="divider fi"></div>
-    <p class="fi">Recevez notre guide PDF gratuitement — et soyez informé(e) en avant-première de nos nouveautés et présence sur les marchés.</p>
+    <p class="fi">De la vinaigrette aux légumes rôtis, retrouvez les quantités et les étapes pour cuisiner avec le Sagar Ozpina.</p>
+    <a href="/guide-gratuit-broka.pdf" class="btn btn-outline" target="_blank" rel="noopener">Télécharger le guide PDF</a>
     <div id="form-wrap" class="fi">
-      <form id="lead-form" novalidate>
-        <div class="form-2col">
-          <div class="form-group">
-            <label for="prenom">Prénom *</label>
-            <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" autocomplete="given-name">
-          </div>
-          <div class="form-group">
-            <label for="nom">Nom *</label>
-            <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="family-name">
-          </div>
+      <form id="lead-form">
+        <div class="form-group">
+          <label for="email">Recevoir le guide par e-mail</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" maxlength="254" required>
         </div>
-        <div class="form-2col">
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" placeholder="votre@email.fr" autocomplete="email">
-          </div>
-          <div class="form-group">
-            <label for="tel">Téléphone</label>
-            <input type="tel" id="tel" name="tel" placeholder="06 XX XX XX XX" autocomplete="tel" maxlength="14" inputmode="numeric" oninput="formatTel(this)">
-          </div>
-        </div>
-        <button type="submit" id="submit-btn" class="btn btn-brown btn-full btn-lg" style="margin-top:6px">
-          Recevoir le guide →
-        </button>
-        <p class="rgpd">En soumettant ce formulaire, vous acceptez d'être recontacté(e) par BroKa. Désinscription possible à tout moment.</p>
+        <button type="submit" id="submit-btn" class="btn btn-brown btn-full">Envoyer le guide</button>
+        <p id="guide-error" class="guide-error" role="alert" hidden></p>
       </form>
     </div>
-    <div class="form-success" id="form-success">
-      <div class="form-success-card">
-        <div class="form-success-icon">
-          <svg width="28" height="28" fill="none" stroke="#4ADE80" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-        </div>
-        <h3>Guide envoyé !</h3>
-        <p class="sub">Vérifiez votre boîte mail — le lien de téléchargement arrive dans quelques minutes.</p>
-        <a href="guide-gratuit-broka.pdf" target="_blank" class="btn-pdf">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          Télécharger le guide gratuit
-        </a>
-        <p class="note">Vous pouvez aussi le télécharger directement ci-dessus — sans attendre l'email.</p>
-      </div>
-    </div>
+    <p class="form-success" id="form-success" role="status">Guide envoyé. Vérifiez votre boîte e-mail.</p>
   </div>
 </section>
 
@@ -2350,17 +1968,17 @@
 
       <details class="faq-item fi">
         <summary>Quel délai pour recevoir ma commande ?</summary>
-        <div class="faq-body">Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison prend ensuite 3 à 5 jours ouvrés — en Point Relais comme à domicile. Vous recevez un numéro de suivi dès l'expédition.</div>
+        <div class="faq-body">Nous expédions sous 1 à 2 jours ouvrés après confirmation du paiement. La livraison à domicile par Colissimo prend ensuite 3 à 5 jours ouvrés à titre indicatif. Vous recevez un numéro de suivi dès l'expédition.</div>
       </details>
 
       <details class="faq-item fi">
-        <summary>Pourquoi privilégier la livraison en Point Relais ?</summary>
-        <div class="faq-body">Le Point Relais / Locker nous permet de vous proposer les meilleurs tarifs de port. C'est aussi plus flexible : vous retirez votre colis quand vous voulez, sans risquer de manquer le livreur.</div>
+        <summary>Combien coûte la livraison ?</summary>
+        <div class="faq-body">Les frais Colissimo sont calculés selon le poids du colis et affichés dans le panier. Pour une bouteille de 50 cl, la livraison coûte 9,50 € en France métropolitaine.</div>
       </details>
 
       <details class="faq-item fi">
         <summary>Comment suivre ma commande ?</summary>
-        <div class="faq-body">Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Dès l'expédition, vous recevez un second email ou SMS de Mondial Relay (Point Relais) ou Colissimo (domicile) avec votre numéro de suivi.</div>
+        <div class="faq-body">Un email de confirmation vous est envoyé dès le paiement avec le détail de votre commande. Une fois la commande expédiée, nous vous envoyons un e-mail avec les informations de suivi Colissimo.</div>
       </details>
 
       <details class="faq-item fi">
@@ -2384,13 +2002,8 @@
       </details>
 
       <details class="faq-item fi">
-        <summary>Comment consommer le vinaigre de cidre BroKa ?</summary>
-        <div class="faq-body">Dans l'assiette : vinaigrettes, marinades, légumes, sauces, bouillons. Il peut aussi se boire dilué, en petite quantité, dans un grand verre d'eau.</div>
-      </details>
-
-      <details class="faq-item fi">
-        <summary>Peut-on le boire pur ?</summary>
-        <div class="faq-body">Oui, ce vinaigre de cidre BroKa se boit pur — une petite quantité directement ou dilué dans un verre d'eau, selon votre goût. Sa fermentation lente lui donne un caractère franc mais doux, sans agressivité.</div>
+        <summary>Comment utiliser le vinaigre de cidre BroKa en cuisine ?</summary>
+        <div class="faq-body">Commencez par une vinaigrette, une marinade ou quelques gouttes sur des légumes rôtis. Vous pouvez aussi l’utiliser pour déglacer une poêle. <a href="#recette-vinaigrette">Voir notre recette de vinaigrette</a>.</div>
       </details>
 
       <details class="faq-item fi">
@@ -2401,16 +2014,6 @@
       <details class="faq-item fi">
         <summary>La mère du vinaigre est-elle normale ?</summary>
         <div class="faq-body">Oui. C'est une formation naturelle issue de la fermentation. Elle peut apparaître sous forme de voile ou de dépôt. Elle est tout à fait inoffensive.</div>
-      </details>
-
-      <details class="faq-item fi">
-        <summary>Le vinaigre de cidre remplace-t-il un traitement ou un avis médical ?</summary>
-        <div class="faq-body">Non. Sagar Ozpina est un aliment, pas un médicament. Il s'utilise dans le cadre d'une alimentation variée, avec plaisir et bon sens.</div>
-      </details>
-
-      <details class="faq-item fi">
-        <summary>Qui doit être prudent avec une consommation quotidienne ?</summary>
-        <div class="faq-body">Les personnes souffrant de reflux important, de troubles digestifs sensibles, suivant un traitement médical particulier ou ayant une pathologie chronique devraient demander conseil à un professionnel de santé avant une consommation quotidienne.</div>
       </details>
 
     </div>
@@ -2430,11 +2033,11 @@
       <div class="avis-field">
         <label class="avis-label">Note *</label>
         <div class="stars-selector" id="stars-selector">
-          <label data-val="1" onclick="selectStar(1)" onmouseover="updateStarDisplay(1)" onmouseout="updateStarDisplay(_avisRating)">★</label>
-          <label data-val="2" onclick="selectStar(2)" onmouseover="updateStarDisplay(2)" onmouseout="updateStarDisplay(_avisRating)">★</label>
-          <label data-val="3" onclick="selectStar(3)" onmouseover="updateStarDisplay(3)" onmouseout="updateStarDisplay(_avisRating)">★</label>
-          <label data-val="4" onclick="selectStar(4)" onmouseover="updateStarDisplay(4)" onmouseout="updateStarDisplay(_avisRating)">★</label>
-          <label data-val="5" onclick="selectStar(5)" onmouseover="updateStarDisplay(5)" onmouseout="updateStarDisplay(_avisRating)">★</label>
+          <label data-val="1" onclick="selectStar(1)" onmouseover="updateStarDisplay(1)" onmouseout="updateStarDisplay()">★</label>
+          <label data-val="2" onclick="selectStar(2)" onmouseover="updateStarDisplay(2)" onmouseout="updateStarDisplay()">★</label>
+          <label data-val="3" onclick="selectStar(3)" onmouseover="updateStarDisplay(3)" onmouseout="updateStarDisplay()">★</label>
+          <label data-val="4" onclick="selectStar(4)" onmouseover="updateStarDisplay(4)" onmouseout="updateStarDisplay()">★</label>
+          <label data-val="5" onclick="selectStar(5)" onmouseover="updateStarDisplay(5)" onmouseout="updateStarDisplay()">★</label>
         </div>
         <span class="avis-error" id="avis-err-rating"></span>
       </div>
@@ -2487,14 +2090,14 @@
 </div>
 
 <!-- ════ CONFIRMATION PAIEMENT ════ -->
-<div id="confirm-overlay">
+<div id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
   <div class="confirm-card">
     <div class="confirm-icon">
       <svg width="32" height="32" fill="none" stroke="#16a34a" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
     </div>
-    <h2>Merci pour votre commande !</h2>
-    <p class="confirm-sub">Votre paiement a bien été reçu.</p>
-    <p class="confirm-note">Un email de confirmation avec le détail de votre commande vous a été envoyé. Votre commande sera expédiée sous 1 à 2 jours ouvrés.</p>
+    <h2 id="confirm-title" tabindex="-1">Merci pour votre commande !</h2>
+    <p class="confirm-sub" id="confirm-reference"></p>
+    <p class="confirm-note" id="confirm-note"></p>
     <div class="confirm-actions">
       <a class="btn-confirm-wa" href="https://wa.me/33770012652" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -2533,8 +2136,8 @@
       <nav aria-label="Nos produits">
         <p class="footer-heading">Nos produits</p>
         <ul class="footer-links">
-          <li><a href="#produits">Vinaigre de cidre BIO 500 ml</a></li>
-          <li><a href="#produits">Vinaigre vrac — 1,5 L · 3 L</a></li>
+          <li><a href="#sagar-ozpina-50cl">Vinaigre de cidre bio 50 cl</a></li>
+          <li><a href="#formats">Vinaigre vrac — 1,5 L · 3 L</a></li>
           <li><a href="#produits">Xipister — Sauce plancha</a></li>
           <li><a href="#produits">Le Quotidien</a></li>
           <li><a href="#produits">La Réserve</a></li>
@@ -2568,37 +2171,25 @@
   </div>
 </footer>
 
-<script>
-  // ── Catalogue ──
-  // ── Images produits (upsell) ──
-  const PRODUCT_IMAGES = {
-    vinaigre_500:        'images/broka_bouteille_pommes.jpg',
-    vinaigre_vrac_1_5l:  'images/vinaigre_refill_3L_seul.jpg',
-    vinaigre_vrac_3l:    'images/vinaigre_cidre_3L.png',
-    xipister:            'images/broka_bouteille_verger.png',
-    poudre_guindillas:   'images/poudre_de_guindillas.png',
-    noisettes_250g:      'images/noisettes.png',
-    noisettes_500g:      'images/noisettes.png',
-    duo_recharge_1_5l:   'images/Duo_Recharge_1_5L_bouteille_500ml.png',
-    pack_famille:        'images/Pack_famille_vinaigre.png',
-    pack_prestige:       'images/pack_prestige.png',
-  };
+<script type="module">
+  import { isMainlandPostalCode, PARCEL_WEIGHTS_GRAMS, colissimoShippingCents } from '/shipping.js';
 
-  // ── Catalogue — poids = valeurs serveur (checkout.js) pour garantir cohérence panier ↔ Stripe ──
+  const formatPrice = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+
+  // ── Catalogue ──
   const CATALOG = {
     // ── Produits individuels ──
-    vinaigre_500:         { name: 'Vinaigre de cidre BIO 500 ml',          price: 17,    weight: 0.90 },
-    vinaigre_vrac_1_5l:   { name: 'Vinaigre de cidre BIO vrac 1,5 L',      price: 39,    weight: 1.60 },
-    vinaigre_vrac_3l:     { name: 'Vinaigre de cidre BIO vrac 3 L',         price: 69,    weight: 3.65 },
-    xipister:              { name: 'Xipister — Sauce plancha 500 ml',        price: 19,    weight: 0.95 },
-    poudre_guindillas:     { name: 'Poudre de Guindillas 40 g',             price: 13.90, weight: 0.10 },
-    noisettes_250g:        { name: 'Noisettes BIO — coques 250 g',           price: 4.90,  weight: 0.30 },
-    noisettes_500g:        { name: 'Noisettes BIO — coques 500 g',           price: 8.90,  weight: 0.65 },
+    vinaigre_500:         { name: 'Vinaigre de cidre BIO 500 ml',          price: 17 },
+    vinaigre_vrac_1_5l:   { name: 'Vinaigre de cidre BIO vrac 1,5 L',      price: 39 },
+    vinaigre_vrac_3l:     { name: 'Vinaigre de cidre BIO vrac 3 L',         price: 69 },
+    xipister:              { name: 'Xipister — Sauce plancha 500 ml',        price: 19 },
+    poudre_guindillas:     { name: 'Poudre de Guindillas 40 g',             price: 13.90 },
+    noisettes_250g:        { name: 'Noisettes BIO — coques 250 g',           price: 4.90 },
+    noisettes_500g:        { name: 'Noisettes BIO — coques 500 g',           price: 8.90 },
     // ── Packs ── (sélections pratiques, prix = somme des produits arrondie, sans remise affichée)
-    duo_recharge_1_5l:     { name: 'Le Quotidien BroKa',                    price: 56,    weight: 2.50 },
-    pack_famille:          { name: 'La Réserve BroKa',                      price: 86,    weight: 4.65 },
-    // ATTENTION : pack_famille > 4 kg emballé → colis lourd, participation livraison maintenue
-    pack_prestige:         { name: 'Le Coffret BroKa',                      price: 58.80, weight: 2.70 },
+    duo_recharge_1_5l:     { name: 'Le Quotidien BroKa',                    price: 56 },
+    pack_famille:          { name: 'La Réserve BroKa',                      price: 86 },
+    pack_prestige:         { name: 'Le Coffret BroKa',                      price: 58.80 },
   };
 
   // ── Règles produits complémentaires ──
@@ -2607,55 +2198,15 @@
   const COMPLEMENT_MIN    = 39;   // panier minimum pour accéder aux produits complémentaires
   const GUINDILLAS_MAX    = 3;    // maximum 3 pots de Guindillas par commande
 
-  // ── Grille frais de port Point Relais / Locker — par tranche de poids ──
-  // Livraison offerte à partir de 170 € d'achat, uniquement en Mondial Relay.
-  function relayShipping(cartTotal, weight) {
-    if (cartTotal >= 170) return 0;
-    if (weight <= 1)  return  4.50;
-    if (weight <= 2)  return  8.30;
-    if (weight <= 3)  return 10.50;
-    if (weight <= 4)  return 11.70;
-    return 18.50; // 5–10 kg
-  }
-
-  // ── Grille frais de port Domicile — par tranche de poids ──
-  // Jamais de livraison offerte à domicile.
-  function homeShipping(cartTotal, weight) {
-    if (weight <= 1)  return  9.50;
-    if (weight <= 2)  return 13.00;
-    if (weight <= 3)  return 19.00;
-    if (weight <= 4)  return 21.00;
-    if (weight <= 5)  return 21.30;
-    if (weight <= 6)  return 25.00;
-    if (weight <= 7)  return 29.90;
-    return 30.00; // 8–10 kg
-  }
-
-  // ── Cart state ──
   let cart = JSON.parse(localStorage.getItem('broka_cart') || '[]')
-    .filter(i => CATALOG[i.key]); // purge les clés obsolètes du localStorage
+    .filter(item => CATALOG[item.key]);
 
-  // Frais calculés — partagés entre renderCart() et le modal de livraison
-  let _cartRelay = 0;
-  let _cartHome  = 0;
-  let _selectedDelivery = null;
-  let _selectedRelayPoint = null;
-
-  function onRelayPostalInput(val) {
-    _selectedRelayPoint = null;
-    document.getElementById('mr-cp-hint').textContent = val.length >= 4 ? '' : 'Entrez votre code postal';
-    if (val.length >= 4) {
-      document.getElementById('mr-steps').style.display = 'block';
-    } else {
-      document.getElementById('mr-steps').style.display = 'none';
-      document.getElementById('mr-manual-input').value = '';
-    }
-    updateDeliveryConfirmBtn();
-  }
-
-  function onManualRelayInput() {
-    updateDeliveryConfirmBtn();
-  }
+  let checkoutPending = false;
+  const checkoutStep = document.getElementById('checkout-step');
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartBody = document.getElementById('cart-body');
+  const checkoutError = document.getElementById('checkout-error');
+  const payButton = document.getElementById('dlv-confirm-btn');
 
   function addToCart(key) {
     const prod = CATALOG[key];
@@ -2688,13 +2239,7 @@
     renderCart();
     showToast('✓ ' + prod.name + ' ajouté');
     updateCartBtn();
-    if (typeof gtag === 'function') {
-      gtag('event', 'add_to_cart', {
-        currency: 'EUR',
-        value: prod.price,
-        items: [{ item_id: key, item_name: prod.name, price: prod.price, quantity: 1 }]
-      });
-    }
+
   }
 
   // (fonctions slider noisettes supprimées — remplacées par sélecteur 250 g / 500 g)
@@ -2762,19 +2307,10 @@
   }
 
   function renderCart() {
-    const totalQty = cart.reduce((s, i) => s + Number(i.qty), 0);
-    const subtotal = Math.round(cart.reduce((s, i) => s + CATALOG[i.key].price * Number(i.qty), 0) * 100) / 100;
-    const weight   = cart.reduce((s, i) => s + (CATALOG[i.key].weight ?? 0.5) * Number(i.qty), 0);
-    const relay    = relayShipping(subtotal, weight);  // grille progressive par panier
-    const home     = homeShipping(subtotal, weight);   // grille progressive par panier
-    const total    = subtotal + relay;
-    _cartRelay = relay;
-    _cartHome  = home;
-
-    // ── Avertissement produits complémentaires sous le seuil ──
-    // (cas rare : article ajouté avant la règle ou via localStorage ancien)
-    const hasComplement = cart.some(i => COMPLEMENT_KEYS.includes(i.key));
-    const complementWarning = hasComplement && subtotal < COMPLEMENT_MIN;
+    const totalQty = cart.reduce((sum, item) => sum + Number(item.qty), 0);
+    const subtotalCents = cart.reduce((sum, item) => sum + Math.round(CATALOG[item.key].price * 100) * Number(item.qty), 0);
+    const weightGrams = cart.reduce((sum, item) => sum + PARCEL_WEIGHTS_GRAMS[item.key] * Number(item.qty), 0);
+    const shipping = colissimoShippingCents(weightGrams);
 
     const badge = document.getElementById('cart-badge');
     badge.textContent = totalQty;
@@ -2809,247 +2345,107 @@
       </div>`;
     }).join('');
 
-    const fmt = n => n.toFixed(2).replace('.', ',') + ' €';
-    document.getElementById('cart-subtotal').textContent = fmt(subtotal);
-    document.getElementById('cart-total').textContent    = cart.length > 0 ? fmt(total) : '0 €';
+    document.getElementById('cart-subtotal').textContent = formatPrice(subtotalCents);
+    document.getElementById('cart-total').textContent = formatPrice(subtotalCents + shipping);
+    document.getElementById('cart-shipping').textContent = formatPrice(shipping);
+    document.getElementById('checkout-shipping').textContent = formatPrice(shipping);
+    document.getElementById('checkout-total').textContent = formatPrice(subtotalCents + shipping);
 
-    // Port Point Relais
-    const relayEl = document.getElementById('cart-relay');
-    if (cart.length === 0) {
-      relayEl.innerHTML = '—';
-    } else if (relay === 0) {
-      relayEl.innerHTML = '<span style="color:#4ADE80;font-weight:700">Offert !</span>';
-    } else {
-      relayEl.textContent = fmt(relay);
-    }
-
-    // Note Domicile (option confort)
-    const homeNoteEl = document.getElementById('cart-home-note');
-    if (cart.length === 0) {
-      homeNoteEl.textContent = '';
-    } else if (home === 0) {
-      homeNoteEl.innerHTML = 'Domicile : <span style="color:#4ADE80;font-weight:700">offert également</span>';
-    } else if (subtotal >= 179 && weight > 4) {
-      homeNoteEl.textContent = `Domicile : ${fmt(home)} (colis lourd)`;
-    } else {
-      homeNoteEl.textContent = `Domicile : ${fmt(home)} — offert dès 179 €`;
-    }
-
-    // ── Note livraison Point Relais (seuil progressif) ──
-    const francoEl     = document.getElementById('cart-franco-note');
-    const launchNoteEl = document.getElementById('cart-launch-note');
-    launchNoteEl.style.display = 'none'; // offre de lancement désactivée
-
-    if (cart.length === 0) {
-      francoEl.textContent = '';
-    } else if (complementWarning) {
-      francoEl.innerHTML =
-        '<span style="color:#f59e0b;font-weight:700">⚠️ Votre panier contient des produits disponibles à partir de 39 €. Ajoutez d\'autres produits pour valider votre commande.</span>';
-    } else if (subtotal >= 170) {
-      francoEl.innerHTML = '<span style="color:#4ADE80;font-weight:700">✓ Livraison offerte en Point Relais !</span>';
-    } else {
-      const remaining = fmt(170 - subtotal);
-      francoEl.textContent = `Plus que ${remaining} pour la livraison offerte en Point Relais.`;
-    }
-
-    // ── Suggestions upsell ──
-    renderUpsell(subtotal, weight);
-  }
-
-  // ── Upsell — suggestions pour atteindre 170 € (livraison offerte Point Relais) ──
-  function renderUpsell(subtotal, weight) {
-    const el        = document.getElementById('cart-upsell');
-    const remaining = Math.round((170 - subtotal) * 100) / 100;
-
-    // N'afficher que si le seuil est atteignable (entre 1 ct et 70 €)
-    if (cart.length === 0 || remaining <= 0 || remaining > 70) {
-      el.innerHTML = ''; return;
-    }
-
-    const inCart = new Set(cart.map(i => i.key));
-
-    const candidates = Object.entries(CATALOG)
-      .filter(([key, p]) => {
-        if (inCart.has(key)) return false;
-        if (COMPLEMENT_KEYS.includes(key) && subtotal < COMPLEMENT_MIN) return false; // règle 39 €
-        if (key === 'poudre_guindillas') {                                 // règle max 3 pots
-          const ex = cart.find(i => i.key === 'poudre_guindillas');
-          if (ex && ex.qty >= GUINDILLAS_MAX) return false;
-        }
-        return true;
-      })
-      .map(([key, p]) => ({ key, ...p }))
-      .sort((a, b) => {
-        const aFranc = a.price >= remaining;  // ce produit passe directement la barre
-        const bFranc = b.price >= remaining;
-        if (aFranc && !bFranc) return -1;     // priorité aux produits qui franchissent le seuil
-        if (!aFranc && bFranc) return 1;
-        if (aFranc && bFranc)  return a.price - b.price;  // parmi eux, du moins cher
-        return b.price - a.price;             // sinon : celui qui rapproche le plus
-      })
-      .slice(0, 3);
-
-    if (candidates.length === 0) { el.innerHTML = ''; return; }
-
-    const fmtP  = n => n % 1 === 0 ? n + ' €' : n.toFixed(2).replace('.', ',') + ' €';
-    const remFmt = remaining.toFixed(2).replace('.', ',') + ' €';
-
-    el.innerHTML = `
-      <div class="upsell-head">
-        <span class="upsell-icon">🎯</span>
-        <span>Plus que <strong>${remFmt}</strong> pour la livraison offerte en Point Relais</span>
-      </div>
-      <div class="upsell-cards">
-        ${candidates.map(p => `
-          <div class="upsell-card">
-            <img class="upsell-img" src="${PRODUCT_IMAGES[p.key] || ''}" alt="${p.name}" onerror="this.style.display='none'">
-            <div class="upsell-name">${p.name}</div>
-            <div class="upsell-footer">
-              <span class="upsell-price">${fmtP(p.price)}</span>
-              <button class="upsell-add" onclick="addToCart('${p.key}')" title="Ajouter ${p.name}">+</button>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+    const blocked = cart.some(item => COMPLEMENT_KEYS.includes(item.key)) && subtotalCents < COMPLEMENT_MIN * 100;
+    const warning = document.getElementById('cart-minimum');
+    warning.hidden = !blocked;
+    document.getElementById('cart-checkout-btn').disabled = blocked;
   }
 
   function openCart() {
-    document.getElementById('cart-drawer').classList.add('open');
+    cartDrawer.classList.add('open');
     document.getElementById('cart-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeCart() {
-    document.getElementById('cart-drawer').classList.remove('open');
+    if (checkoutPending) return;
+    closeDeliveryStep(false);
+    cartDrawer.classList.remove('open');
     document.getElementById('cart-overlay').classList.remove('open');
     document.body.style.overflow = '';
   }
 
   function checkoutCart() {
-    if (cart.length === 0) return;
-    if (typeof gtag === 'function') {
-      const subTotal = Math.round(cart.reduce((s, i) => s + CATALOG[i.key].price * Number(i.qty), 0) * 100) / 100;
-      gtag('event', 'begin_checkout', {
-        currency: 'EUR',
-        value: subTotal,
-        items: cart.map(i => ({ item_id: i.key, item_name: CATALOG[i.key].name, price: CATALOG[i.key].price, quantity: Number(i.qty) }))
-      });
-    }
-    const fmtPrice = n => n === 0
-      ? '<span style="color:#4ADE80;font-weight:700">Offert !</span>'
-      : n.toFixed(2).replace('.', ',') + ' €';
-    document.getElementById('dlv-relay-price').innerHTML = fmtPrice(_cartRelay);
-    document.getElementById('dlv-home-price').innerHTML  = fmtPrice(_cartHome);
-    // Réinitialise l'état
-    _selectedDelivery = null;
-    _selectedRelayPoint = null;
-    document.getElementById('dlv-opt-relay').classList.remove('selected');
-    document.getElementById('dlv-opt-home').classList.remove('selected');
-    document.getElementById('dlv-relay-section').style.display = 'none';
-    document.getElementById('dlv-modal').classList.remove('dlv-modal--wide');
-    document.getElementById('dlv-cp-input').value = '';
-    document.getElementById('mr-cp-hint').textContent = 'Entrez votre code postal';
-    document.getElementById('mr-steps').style.display = 'none';
-    document.getElementById('mr-manual-input').value = '';
-    document.getElementById('dlv-home-section').style.display = 'none';
-    document.getElementById('home-name').value = '';
-    document.getElementById('home-street').value = '';
-    document.getElementById('home-postal').value = '';
-    document.getElementById('home-city').value = '';
-    document.getElementById('dlv-email').value = '';
-    document.getElementById('dlv-phone').value = '';
-    document.getElementById('dlv-confirm-btn').disabled = true;
-    document.getElementById('dlv-overlay').classList.add('open');
-    document.getElementById('dlv-modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
+    if (cart.length === 0 || document.getElementById('cart-checkout-btn').disabled) return;
 
-  function closeDeliveryModal() {
-    document.getElementById('dlv-overlay').classList.remove('open');
-    document.getElementById('dlv-modal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function selectDeliveryOption(method) {
-    _selectedDelivery = method;
-    _selectedRelayPoint = null;
-    document.getElementById('dlv-opt-relay').classList.toggle('selected', method === 'relay');
-    document.getElementById('dlv-opt-home').classList.toggle('selected', method === 'home');
-    document.getElementById('dlv-relay-section').style.display = method === 'relay' ? 'block' : 'none';
-    document.getElementById('dlv-home-section').style.display = method === 'home' ? 'block' : 'none';
-    document.getElementById('dlv-modal').classList.toggle('dlv-modal--wide', method === 'relay');
+    openCart();
+    cartBody.hidden = true;
+    checkoutStep.hidden = false;
+    cartDrawer.classList.add('delivery-open');
+    checkoutError.hidden = true;
     updateDeliveryConfirmBtn();
+    document.getElementById('checkout-title').focus();
+  }
+
+  function closeDeliveryStep(focus = true) {
+    if (checkoutStep.hidden || checkoutPending) return;
+    checkoutError.hidden = true;
+    checkoutStep.hidden = true;
+    cartBody.hidden = false;
+    cartDrawer.classList.remove('delivery-open');
+    if (focus) document.getElementById('cart-checkout-btn').focus();
   }
 
   function updateDeliveryConfirmBtn() {
-    const btn = document.getElementById('dlv-confirm-btn');
-    if (!_selectedDelivery) { btn.disabled = true; return; }
-
-    let addrOk = false;
-    if (_selectedDelivery === 'relay') {
-      addrOk = (document.getElementById('mr-manual-input')?.value.trim().length ?? 0) >= 3;
-    } else {
-      const street = document.getElementById('home-street')?.value.trim() || '';
-      const postal = document.getElementById('home-postal')?.value.trim() || '';
-      const city   = document.getElementById('home-city')?.value.trim() || '';
-      addrOk = street.length >= 3 && postal.length >= 4 && city.length >= 2;
-    }
-
-    const email    = document.getElementById('dlv-email')?.value.trim() || '';
-    const phone    = (document.getElementById('dlv-phone')?.value || '').replace(/\D/g, '');
-    const emailOk  = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    const phoneOk  = phone.length >= 9;
-
-    btn.disabled = !addrOk || !emailOk || !phoneOk;
+    const value = id => document.getElementById(id).value.trim();
+    const addressOk = value('home-name').length >= 2 && value('home-street').length >= 3
+      && isMainlandPostalCode(value('home-postal')) && value('home-city').length >= 2;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('dlv-email'));
+    const phoneOk = /^\d{9,15}$/.test(value('dlv-phone').replace(/\D/g, ''));
+    payButton.disabled = checkoutPending || !addressOk || !emailOk || !phoneOk;
   }
 
   async function confirmDelivery() {
-    const btn = document.getElementById('dlv-confirm-btn');
-    btn.disabled = true;
-    btn.textContent = 'Redirection…';
-    const dlvEmail = document.getElementById('dlv-email')?.value.trim() || '';
-    const dlvPhone = document.getElementById('dlv-phone')?.value.trim() || '';
-    let relayPoint = '';
-    if (_selectedDelivery === 'relay') {
-      relayPoint = document.getElementById('mr-manual-input')?.value.trim() || '';
-    }
-    let homeAddress = null;
-    if (_selectedDelivery === 'home') {
-      homeAddress = {
-        name:   document.getElementById('home-name')?.value.trim() || '',
-        street: document.getElementById('home-street')?.value.trim() || '',
-        postal: document.getElementById('home-postal')?.value.trim() || '',
-        city:   document.getElementById('home-city')?.value.trim() || '',
-      };
-    }
+    if (payButton.disabled) return;
+    checkoutPending = true;
+    updateDeliveryConfirmBtn();
+    payButton.textContent = 'Redirection…';
+    checkoutError.hidden = true;
+    const value = id => document.getElementById(id).value.trim();
+    const homeAddress = {
+      name: value('home-name'), street: value('home-street'), postal: value('home-postal'), city: value('home-city'),
+    };
     try {
-      const res = await fetch('/api/checkout', {
+      const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: cart, deliveryMethod: _selectedDelivery, relayPoint, homeAddress, email: dlvEmail, phone: dlvPhone }),
+        body: JSON.stringify({
+          items: cart, deliveryMethod: 'home',
+          homeAddress, email: value('dlv-email'), phone: value('dlv-phone'),
+        }),
       });
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        throw new Error(data.error || 'Erreur inconnue');
+      const data = await response.json();
+      if (!response.ok || !data.url) throw new Error(data.error || 'Le paiement est temporairement indisponible.');
+      if (data.sessionId) {
+        try {
+          sessionStorage.setItem('broka_payment_cart', JSON.stringify({ id: data.sessionId, items: cart }));
+        } catch { /* Le paiement reste possible si le stockage local est bloqué. */ }
       }
-    } catch (err) {
-      console.error('Checkout error:', err);
-      showToast('❌ ' + (err.message && err.message.length < 80 ? err.message : 'Erreur, réessayez.'));
-      btn.disabled = false;
-      btn.textContent = 'Payer →';
-      closeDeliveryModal();
+      window.location.assign(data.url);
+    } catch (error) {
+      checkoutError.textContent = error.message === 'Failed to fetch'
+        ? 'Connexion interrompue. Réessayez.' : error.message;
+      checkoutError.hidden = false;
+      checkoutPending = false;
+      payButton.textContent = 'Payer →';
+      updateDeliveryConfirmBtn();
     }
   }
 
-  // ── Toast ──
-  function formatTel(input) {
-    const digits = input.value.replace(/\D/g, '').slice(0, 10);
-    input.value = digits.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
-  }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    checkoutPending = false;
+    payButton.textContent = 'Payer →';
+    updateDeliveryConfirmBtn();
+  });
 
+  // ── Toast ──
   function showToast(msg, ms) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -3057,20 +2453,43 @@
     setTimeout(() => t.classList.remove('show'), ms || 3500);
   }
 
-  if (new URLSearchParams(location.search).get('paiement') === 'ok') {
-    if (typeof gtag === 'function' && cart.length > 0) {
-      const purchaseValue = Math.round(cart.reduce((s, i) => s + CATALOG[i.key].price * Number(i.qty), 0) * 100) / 100;
-      gtag('event', 'purchase', {
-        currency: 'EUR',
-        transaction_id: 'broka-' + Date.now(),
-        value: purchaseValue,
-        items: cart.map(i => ({ item_id: i.key, item_name: CATALOG[i.key].name, price: CATALOG[i.key].price, quantity: Number(i.qty) }))
-      });
+  async function confirmReturnedPayment() {
+    const url = new URL(location.href);
+    const id = url.searchParams.get('session_id');
+    if (!id) {
+      if (url.searchParams.get('paiement') === 'ok') {
+        showToast('Pour vérifier cette commande, consultez votre reçu Stripe ou contactez la ferme.', 9000);
+      }
+      return;
     }
-    cart = []; saveCart(); renderCart(); updateCartBtn();
-    history.replaceState({}, '', location.pathname);
-    document.getElementById('confirm-overlay').classList.add('open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      const response = await fetch('/api/checkout?session_id=' + encodeURIComponent(id));
+      const result = await response.json();
+      if (!response.ok || result.paid !== true) throw new Error();
+      try {
+        const pending = JSON.parse(sessionStorage.getItem('broka_payment_cart') || 'null');
+        if (pending?.id === id) {
+          if (JSON.stringify(pending.items) === JSON.stringify(cart)) {
+            cart = [];
+            saveCart();
+            renderCart();
+            updateCartBtn();
+          }
+          sessionStorage.removeItem('broka_payment_cart');
+        }
+      } catch { /* La confirmation reste visible si le stockage local est indisponible. */ }
+      url.searchParams.delete('session_id');
+      history.replaceState({}, '', url.pathname + url.search + url.hash);
+      document.getElementById('confirm-reference').textContent = 'Paiement reçu · Référence #' + result.reference;
+      document.getElementById('confirm-note').textContent = result.test
+        ? 'Paiement Stripe en mode test. Aucun colis ne sera expédié.'
+        : 'Conservez cette référence pour le suivi. L’expédition est prévue sous 1 à 2 jours ouvrés.';
+      document.getElementById('confirm-overlay').classList.add('open');
+      document.getElementById('confirm-title').focus();
+      window.scrollTo({ top: 0 });
+    } catch {
+      showToast('Vérification indisponible. Consultez votre reçu Stripe avant de régler de nouveau.', 9000);
+    }
   }
 
   // ── Marchés ──
@@ -3094,8 +2513,7 @@
   function thisSaturdayUTC() {
     const now = new Date();
     const dow = now.getUTCDay(); // 0=Dim, 6=Sam
-    // Dimanche → reculer d'1 jour (weekend passé), sinon avancer jusqu'au prochain samedi
-    const offset = dow === 0 ? -1 : (6 - dow);
+    const offset = 6 - dow;
     return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset);
   }
 
@@ -3104,7 +2522,6 @@
     const nextSat = thisSat + 7 * 24 * 60 * 60 * 1000;
     const now  = MARCHES[saturdayIndexFor(thisSat)];
     const next = MARCHES[saturdayIndexFor(nextSat)];
-    document.getElementById('market-text').textContent      = 'Samedi — ' + now.nom + ', ' + now.city;
     document.getElementById('marche-now-nom').textContent   = now.nom;
     document.getElementById('marche-now-city').textContent  = now.city;
     document.getElementById('marche-now-addr').textContent  = now.addr;
@@ -3118,28 +2535,30 @@
   // ── Lead form ──
   document.getElementById('lead-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const get = id => document.getElementById(id);
-    const prenom = get('prenom').value.trim();
-    const nom    = get('nom').value.trim();
-    const email  = get('email').value.trim();
-    const tel    = get('tel').value.trim();
-    ['prenom','nom','email'].forEach(id => get(id).classList.remove('err'));
-    let ok = true;
-    if (!prenom) { get('prenom').classList.add('err'); ok = false; }
-    if (!nom)    { get('nom').classList.add('err');    ok = false; }
-    if (!email)  { get('email').classList.add('err');  ok = false; }
-    if (!ok) return;
-    const btn = get('submit-btn');
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    const email = document.getElementById('email').value.trim();
+    const button = document.getElementById('submit-btn');
+    const error = document.getElementById('guide-error');
+    error.hidden = true;
+    document.getElementById('form-success').style.display = 'none';
+    button.disabled = true;
+    button.textContent = 'Envoi…';
     try {
-      await fetch('/api/send', {
+      const response = await fetch('/api/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prenom, nom, email, tel }),
+        body: JSON.stringify({ email }),
       });
-    } catch (_) {}
-    get('form-wrap').style.display = 'none';
-    get('form-success').style.display = 'block';
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(result.error);
+      document.getElementById('form-success').style.display = 'block';
+    } catch (failure) {
+      error.textContent = failure.message && failure.name === 'Error'
+        ? failure.message : 'L’e-mail n’a pas pu être envoyé. Le téléchargement direct reste disponible.';
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Envoyer le guide';
+    }
   });
 
   // ── Scroll animations ──
@@ -3153,7 +2572,7 @@
 
   let _avisRating = 0;
 
-  function updateStarDisplay(upTo) {
+  function updateStarDisplay(upTo = _avisRating) {
     document.querySelectorAll('#stars-selector label').forEach((l, i) => {
       l.classList.toggle('active', i < upTo);
     });
@@ -3243,7 +2662,7 @@
   }
 
   async function loadApprovedReviews() {
-    const grid = document.getElementById('avis-dynamic');
+    const grid = document.getElementById('avis-track');
     if (!grid) return;
     grid.innerHTML = '<div class="avis-loading">Chargement des avis…</div>';
     try {
@@ -3272,7 +2691,7 @@
       }).join('');
       // Les cartes sont gérées par le carousel (pas d'animation fi)
     } catch (_) {
-      grid.innerHTML = ''; // échec silencieux — les 3 avis statiques restent visibles
+      grid.innerHTML = '';
     }
   }
 
@@ -3305,7 +2724,8 @@
         track.style.transform = `translateX(-${idx * w}px)`;
       }
 
-      const pages  = Math.max(1, Math.ceil(cards.length / pv));
+      const pages = Math.ceil(cards.length / pv);
+      prevBtn.closest('.avis-controls').hidden = pages <= 1;
       const curPg  = Math.min(Math.floor(idx / pv), pages - 1);
       dotsEl.innerHTML = '';
       for (let i = 0; i < pages; i++) {
@@ -3347,9 +2767,17 @@
     render();
   }
 
+  Object.assign(window, {
+    addNoisettes, addToCart, addVrac, changeQty, checkoutCart,
+    closeAvisModal, closeCart, closeDeliveryStep, confirmDelivery,
+    openAvisModal, openCart, removeFromCart, selectNoisettes,
+    selectStar, selectVrac, submitAvis, updateDeliveryConfirmBtn, updateStarDisplay,
+  });
+
   // Init
   renderCart();
   updateCartBtn();
+  confirmReturnedPayment();
   loadApprovedReviews();
   initAvisCarousel();
 
@@ -3375,15 +2803,30 @@
 
     // ── Menu mobile ──
     const burger = document.getElementById('hd-burger');
-    window.toggleNav = function () {
-      const open = document.body.classList.toggle('nav-open');
-      if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
+    const mobileNav = document.getElementById('mobile-nav');
     window.closeNav = function () {
+      if (!document.body.classList.contains('nav-open')) return;
       document.body.classList.remove('nav-open');
-      if (burger) burger.setAttribute('aria-expanded', 'false');
+      mobileNav.inert = true;
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Ouvrir le menu');
+      if (mobileNav.contains(document.activeElement)) burger.focus();
     };
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') window.closeNav(); });
+    window.toggleNav = function () {
+      if (document.body.classList.contains('nav-open')) return window.closeNav();
+      document.body.classList.add('nav-open');
+      mobileNav.inert = false;
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Fermer le menu');
+      mobileNav.querySelector('a').focus();
+    };
+    window.matchMedia('(min-width: 900px)').addEventListener('change', window.closeNav);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (!checkoutStep.hidden) closeDeliveryStep();
+      else if (cartDrawer.classList.contains('open')) closeCart();
+      else window.closeNav();
+    });
 
     // ── Scrollspy : indicateur de section active dans la nav desktop ──
     const navLinks = Array.from(document.querySelectorAll('.hd-link'));
@@ -3409,7 +2852,7 @@
     // ── Reveal au scroll : stagger uniquement sur les vraies grilles de cartes ──
     // (évite d'ajouter du délai à des éléments verticalement éloignés)
     if (!prefersReduced) {
-      const gridSel = '.packs-grid, .products-grid, .marches-grid, .vivant-grid, .vinaigre-grid, .comparatif-grid, .prix-justif-items, .avis-track';
+      const gridSel = '.packs-grid, .products-grid, .marches-grid, .vivant-grid, .vinaigre-grid, .avis-track';
       document.querySelectorAll(gridSel).forEach(grid => {
         Array.from(grid.children).forEach((child, i) => {
           if (child.classList.contains('fi') && i > 0) {
