@@ -1329,18 +1329,35 @@
 <section id="hero" aria-labelledby="titre-sagar">
   <div class="container hero-layout">
     <div class="hero-content">
-      <p class="sec-label">Ferme Goyhenetxea · Pays Basque</p>
-      <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
-      <p class="hero-kind">Vinaigre de cidre bio</p>
-      <p class="hero-sub">Les pommes du verger de Maïté et Olivier, une fermentation lente et une acidité franche qui relève les vinaigrettes et les légumes rôtis.</p>
-      <div class="hero-ctas">
-        <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
-        <a href="#sagar-ozpina-50cl" class="hero-formats">Découvrir le vinaigre <span aria-hidden="true"></span></a>
+      <div class="hero-intro">
+        <p class="sec-label">Ferme Goyhenetxea · Pays Basque</p>
+        <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
+        <p class="hero-kind">Vinaigre de cidre bio</p>
+        <p class="hero-sub">Des pommes du verger de Garindein, fermentées lentement par Maïté et Olivier.</p>
       </div>
-      <p class="hero-shipping"><strong>26,50 € livré par Colissimo</strong><br>Une bouteille en France métropolitaine.</p>
+      <div class="hero-offers">
+        <div class="hero-offer">
+          <div>
+            <a href="#sagar-ozpina-50cl">La bouteille · 50 cl</a>
+            <p>26,50 € livrée</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500'); openCart()">Commander · 17 €</button>
+        </div>
+        <div class="hero-offer">
+          <div>
+            <a href="#duo-decouverte">Sagar Ozpina + Xipister</a>
+            <p><strong data-duo-price="total">49 €</strong> livré</p>
+          </div>
+          <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
+        </div>
+        <p class="hero-shipping">Colissimo à domicile en France métropolitaine.</p>
+      </div>
     </div>
     <figure class="hero-photo">
-      <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de Sagar Ozpina parmi les pommes du verger" width="900" height="1188" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 759px)" srcset="images/broka_bouteille_pommes_transparent.png" width="700" height="874">
+        <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de vinaigre de cidre Sagar Ozpina" width="900" height="1188" fetchpriority="high">
+      </picture>
       <figcaption>Les pommes du verger de Garindein</figcaption>
     </figure>
   </div>
@@ -1370,19 +1387,33 @@
       <div class="sagar-product-body">
         <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
         <h3 id="sagar-product-name">Sagar Ozpina</h3>
-        <p>Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
 
         <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
         <p class="sagar-product-delivery"><strong>26,50 € livré par Colissimo</strong> pour une bouteille en France métropolitaine.</p>
         <div class="sagar-product-actions">
-          <button type="button" class="btn btn-basque" onclick="addToCart('vinaigre_500'); openCart()">Ajouter le 50 cl au panier</button>
-          <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
+          <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500'); openCart()">Ajouter le 50 cl au panier</button>
         </div>
+
+        <aside class="duo-offre" id="duo-decouverte" aria-labelledby="titre-duo">
+          <div class="duo-photo">
+            <img src="images/sagar-xipister-duo.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="600" height="750" loading="lazy" decoding="async">
+          </div>
+          <div class="duo-offre-body">
+            <h4 id="titre-duo">Sagar Ozpina + Xipister</h4>
+            <p>Le vinaigre du verger et la sauce plancha basque. Deux bouteilles de 50 cl.</p>
+            <p class="duo-prix"><strong data-duo-price="total">49 €</strong> livré par Colissimo</p>
+            <p class="duo-precisions"><span data-duo-price="subtotal">36 €</span> de produits + <span data-duo-price="shipping">13 €</span> de port pour le duo seul, en France métropolitaine.</p>
+            <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo au panier</button>
+          </div>
+        </aside>
+
+        <p class="sagar-product-story">Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
         <dl class="sagar-product-details">
           <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
           <div><dt>Élaboration</dt><dd>Fermenté à l’air libre, non filtré et non pasteurisé</dd></div>
           <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
         </dl>
+        <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
       </div>
     </article>
 
@@ -2145,6 +2176,7 @@
     pack_famille:          { name: 'La Réserve BroKa',                      price: 86 },
     pack_prestige:         { name: 'Le Coffret BroKa',                      price: 58.80 },
   };
+  const DISCOVERY_DUO_KEYS = ['vinaigre_500', 'xipister'];
 
   // ── Règles produits complémentaires ──
   // Guindillas et Noisettes : panier minimum 39 € (total panier produits hors port)
@@ -2186,14 +2218,27 @@
       }
     }
 
-    const existing = cart.find(i => i.key === key);
-    if (existing) existing.qty++;
+    incrementCartItem(key);
+    refreshCartAfterAdd('✓ ' + prod.name + ' ajouté');
+  }
+
+  function incrementCartItem(key) {
+    const item = cart.find(i => i.key === key);
+    if (item) item.qty = Number(item.qty) + 1;
     else cart.push({ key, qty: 1 });
+  }
+
+  function refreshCartAfterAdd(message) {
     saveCart();
     renderCart();
-    showToast('✓ ' + prod.name + ' ajouté');
+    showToast(message);
     updateCartBtn();
+  }
 
+  function addDiscoveryDuo() {
+    DISCOVERY_DUO_KEYS.forEach(incrementCartItem);
+    refreshCartAfterAdd('✓ Duo Sagar Ozpina + Xipister ajouté');
+    openCart();
   }
 
   // (fonctions slider noisettes supprimées — remplacées par sélecteur 250 g / 500 g)
@@ -2738,13 +2783,21 @@
   }
 
   Object.assign(window, {
-    addNoisettes, addToCart, addVrac, changeQty, checkoutCart,
+    addDiscoveryDuo, addNoisettes, addToCart, addVrac, changeQty, checkoutCart,
     closeAvisModal, closeCart, closeDeliveryStep, confirmDelivery,
     openAvisModal, openCart, removeFromCart, selectNoisettes,
     selectStar, selectVrac, submitAvis, updateDeliveryConfirmBtn, updateStarDisplay,
   });
 
   // Init
+  const duoSubtotal = DISCOVERY_DUO_KEYS.reduce((sum, key) => sum + Math.round(CATALOG[key].price * 100), 0);
+  const duoWeight = DISCOVERY_DUO_KEYS.reduce((sum, key) => sum + PARCEL_WEIGHTS_GRAMS[key], 0);
+  const duoShipping = colissimoShippingCents(duoWeight);
+  const duoPrices = { subtotal: duoSubtotal, shipping: duoShipping, total: duoSubtotal + duoShipping };
+  const formatOfferPrice = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
+  document.querySelectorAll('[data-duo-price]').forEach(element => {
+    element.textContent = formatOfferPrice.format(duoPrices[element.dataset.duoPrice] / 100);
+  });
   renderCart();
   updateCartBtn();
   confirmReturnedPayment();
