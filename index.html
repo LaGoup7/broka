@@ -528,18 +528,6 @@
     .avis-author { font-size: .82rem; font-weight: 700; color: var(--green-deep); line-height: 1.3; }
     .avis-source { font-size: .75rem; color: var(--txt-lt); }
 
-    /* ── HISTOIRE ── */
-    #histoire { background: #fff; }
-    @media (min-width: 720px) {
-      .histoire-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-      .histoire-img { margin-bottom: 0; }
-    }
-    .histoire-img {
-      border-radius: var(--r-lg); overflow: hidden; margin-bottom: 32px;
-      aspect-ratio: 4/5;
-    }
-    .histoire-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-
     /* ── MODAL AVIS ── */
     .avis-cta { text-align: center; margin-top: 32px; }
     .btn-avis { display: inline-flex; align-items: center; gap: 8px;
@@ -605,25 +593,6 @@
       .avis-avatar { width: 32px; height: 32px; font-size: .78rem; }
       .avis-author { font-size: .78rem; }
       .avis-source { font-size: .7rem; }
-    }
-
-    /* ── VIDEO ── */
-    .video-section { background: #fff; }
-    .video-text { display: none; }
-    .video-text p { color: var(--txt-md); line-height: 1.75; margin-bottom: 16px; }
-    .video-text p:last-child { margin-bottom: 0; font-style: italic; font-weight: 600; color: var(--txt-dk); }
-    .video-inner { margin: 0 auto; }
-    .video-section video { width: 100%; display: block; border-radius: var(--r-lg); box-shadow: var(--sh-lg); }
-    @media (min-width: 720px) {
-      .video-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-      .video-text { display: block; }
-      .video-inner {
-        overflow: hidden; margin: 0;
-        border-radius: var(--r-lg);
-        box-shadow: var(--sh-lg);
-        aspect-ratio: 9 / 10.4;
-      }
-      .video-section video { border-radius: 0; box-shadow: none; transform: translateY(-30%); }
     }
 
     /* ── HISTOIRE text ── */
@@ -741,7 +710,6 @@
 
     /* Rythme vertical éditorial : plus de respiration, variable selon l'écran */
     section { padding: clamp(64px, 9vw, 128px) 0; }
-    .video-section { padding: clamp(72px, 11vw, 152px) 0; }
 
     /* Typographie affinée */
     h1 { letter-spacing: -.015em; line-height: 1.08; }
@@ -942,11 +910,7 @@
     /* ══════════════════════════════════════════════════════════════════
        PHOTOGRAPHIES — mise en valeur (reveal + zoom doux)
        ══════════════════════════════════════════════════════════════════ */
-    .histoire-img { box-shadow: var(--sh-warm-lg); }
-    .histoire-img img { transition: transform 1.6s var(--ease-out); transform: scale(1.06); }
-    .histoire-img.show img { transform: scale(1); }        /* réglage doux à l'apparition */
-    .histoire-img:hover img { transform: scale(1.05); transition: transform 1.2s var(--ease-out); }
-    .video-inner { box-shadow: var(--sh-warm-lg); }
+
 
     /* Cartes vinaigre */
     .vinaigre-card { transition: border-color var(--d-fast) var(--ease-soft), transform var(--d-fast) var(--ease-out); }
@@ -1490,9 +1454,10 @@
     <h3 class="shop-subheading" id="epicerie">Les autres produits de la ferme</h3>
     <div class="products-grid">
       <div class="product-card fi">
-        <div class="prod-img">
-          <img src="images/broka_bouteille_verger.webp" alt="Xipister sauce plancha BroKa 500 ml — vinaigre Sagar Ozpina, herbes et piment du Pays Basque BIO" loading="lazy" style="object-position:right center;">
-        </div>
+        <a class="prod-img xipister-verger" href="images/broka_bouteille_verger.png" target="_blank" rel="noopener" aria-label="Voir la bouteille de Xipister en entier">
+          <img src="images/header.jpg" alt="Étiquette de la bouteille de Xipister devant des fleurs de pommier" width="443" height="588" loading="lazy" decoding="async">
+          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        </a>
         <div class="prod-body">
           <h4>Xipister — Sauce plancha 500 ml</h4>
           <p class="prod-desc">Assaisonnement basque préparé avec notre vinaigre Sagar Ozpina, huile bio, thym, laurier, piment et ail. Assaisonne les grillades, les légumes et le poisson. Certifié Agriculture Biologique FR-BIO-10.</p>
@@ -1579,6 +1544,23 @@
           <a class="carnet-download" href="/guide-gratuit-broka.pdf" target="_blank" rel="noopener">Télécharger le guide PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+    </div>
+
+    <div class="carnet-apercus">
+      <a class="recette-illustree" href="#recette-carottes">
+        <img src="images/carnet-carottes-roties.webp" alt="" width="860" height="573" loading="lazy" decoding="async">
+        <span class="recette-legende">
+          <strong>Carottes rôties au thym</strong>
+          <span>35 min</span>
+        </span>
+      </a>
+      <a class="recette-illustree" href="#recette-lentilles">
+        <img src="images/carnet-lentilles-pomme.webp" alt="" width="860" height="573" loading="lazy" decoding="async">
+        <span class="recette-legende">
+          <strong>Lentilles tièdes, pomme et persil</strong>
+          <span>15 min</span>
+        </span>
+      </a>
     </div>
 
     <div class="carnet-layout">
@@ -1826,15 +1808,9 @@
 <section id="histoire">
   <div class="container">
     <div class="histoire-inner">
-      <figure class="histoire-photo">
-        <div class="histoire-img">
-          <img src="images/broka_couples_berger_verger.jpg" alt="Maïté et Olivier dans les allées du verger" width="900" height="1196" loading="lazy" decoding="async">
-        </div>
-        <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
-      </figure>
       <div class="histoire-copy">
-        <p class="sec-label fi">Notre histoire</p>
-        <h2 class="fi">Une ferme familiale,<br>enracinée en Xiberoa</h2>
+        <p class="sec-label fi">Garindein · Xiberoa</p>
+        <h2 class="fi">À la ferme<br>Goyhenetxea</h2>
         <div class="divider fi"></div>
         <div class="histoire-txt">
           <p class="fi">Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale Goyhenetxea, à Garindein, en Soule.</p>
@@ -1845,6 +1821,23 @@
           <a href="#vinaigre-vivant">De la pomme au vinaigre</a>
           <a href="#marches">Nous retrouver au marché</a>
         </div>
+      </div>
+      <div class="verger-images">
+        <figure class="histoire-photo">
+          <div class="histoire-img">
+            <img src="images/broka_couples_berger_verger.jpg" alt="Maïté et Olivier entre les rangées de pommiers en fleurs" width="900" height="1196" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
+        </figure>
+        <figure class="verger-film">
+          <video controls preload="none" playsinline poster="images/film-du-verger.webp" aria-label="Remplissage d’une bouteille devant les agneaux du verger" width="576" height="1024">
+            <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong>Le troupeau dans le verger</strong>
+            <p>Les agneaux basques pâturent entre les pommiers et participent à l’entretien du verger.</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -1863,29 +1856,6 @@
       <li><h3>Le vinaigre</h3><p>Le cidre devient vinaigre à l’air libre. Maïté et Olivier le mettent en bouteille sans le filtrer ni le pasteuriser.</p></li>
     </ol>
     <a class="fermentation-faq" href="#faq">Voir les réponses sur le vinaigre</a>
-  </div>
-</section>
-
-<!-- ════ VIDEO ════ -->
-<section class="video-section">
-  <div class="container">
-    <div class="video-layout">
-
-      <div class="video-text">
-        <p class="sec-label">L'écopâturage</p>
-        <h2>Le verger<br>et le troupeau</h2>
-        <div class="divider"></div>
-        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
-      </div>
-
-      <!-- Vidéo -->
-      <div class="video-inner">
-        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
-          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
-        </video>
-      </div>
-
-    </div>
   </div>
 </section>
 
