@@ -352,6 +352,38 @@
       align-self: center; line-height: 1.4;
     }
 
+    .sagar-product {
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      overflow: hidden; border: 1px solid var(--cream-bd);
+      border-radius: var(--r-lg); background: #fffaf1;
+      box-shadow: var(--sh-sm); margin-bottom: 24px;
+    }
+    .sagar-product-photo {
+      display: grid; justify-items: center; align-content: center;
+      padding: 18px 20px; background: radial-gradient(ellipse at center, #fff8e9, #ebddc2);
+    }
+    .sagar-product-photo img { width: auto; height: clamp(235px, 42vw, 390px); object-fit: contain; }
+    .sagar-product-photo a, .sagar-product-recipe {
+      color: var(--green-deep); text-decoration: underline; text-underline-offset: .22em; font-size: .88rem;
+    }
+    .sagar-product-body { padding: clamp(20px, 3.8vw, 42px); }
+    .sagar-product-body h3 { font-size: clamp(1.9rem, 3.7vw, 2.85rem); color: var(--green-deep); margin-bottom: 10px; }
+    .sagar-product-body .sec-label { margin-bottom: 7px; letter-spacing: .12em; }
+    .sagar-product-details { margin: 18px 0; font-size: .9rem; }
+    .sagar-product-details > div {
+      display: grid; grid-template-columns: minmax(78px, .34fr) minmax(0, 1fr);
+      gap: 8px; padding: 7px 0; border-top: 1px solid var(--cream-bd);
+    }
+    .sagar-product-details dt { font-weight: 700; color: var(--green-deep); }
+    .sagar-product-price { display: flex; align-items: baseline; gap: 9px; color: var(--txt-md); }
+    .sagar-product-price strong { font: 700 2rem/1.2 var(--ff-disp); color: var(--green-deep); }
+    .sagar-product-delivery { font-size: .86rem; margin: 5px 0 15px; }
+    .sagar-product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .sagar-product-actions .btn { white-space: normal; text-align: center; }
+    @media (min-width: 700px) {
+      .sagar-product { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    }
+
     .products-grid { display: grid; gap: 16px; }
     @media (min-width: 480px) { .products-grid { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 720px) { .products-grid { grid-template-columns: 1fr 1fr 1fr; } }
@@ -1176,13 +1208,14 @@
       {
         "@type": "Product",
         "@id": "https://ferme-broka.fr/#product-vinaigre-500",
-        "name": "Vinaigre de cidre BIO BroKa — 500 ml",
-        "description": "Sagar Ozpina — vinaigre artisanal fermenté lentement, non filtré, avec la mère. Certifié Agriculture Biologique FR-BIO-10.",
+        "name": "Sagar Ozpina — vinaigre de cidre bio 50 cl",
+        "description": "Vinaigre élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein. Fermenté à l’air libre, non filtré et non pasteurisé.",
+        "url": "https://ferme-broka.fr/#sagar-ozpina-50cl",
         "image": "https://ferme-broka.fr/images/broka_bouteille_pommes.jpg",
         "brand": { "@type": "Brand", "name": "Sagar Ozpina" },
         "offers": {
           "@type": "Offer",
-          "url": "https://ferme-broka.fr/",
+          "url": "https://ferme-broka.fr/#sagar-ozpina-50cl",
           "priceCurrency": "EUR",
           "price": "17.00",
           "availability": "https://schema.org/InStock",
@@ -1506,23 +1539,33 @@
     <h2 class="fi">Choisir votre vinaigre de cidre</h2>
     <div class="divider fi"></div>
 
+    <article class="sagar-product fi" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
+      <figure class="sagar-product-photo">
+        <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" loading="lazy" decoding="async">
+        <figcaption><a href="images/sagar_ozpina_verger.jpg" target="_blank" rel="noopener">Voir le recto de l’étiquette</a></figcaption>
+      </figure>
+
+      <div class="sagar-product-body">
+        <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
+        <h3 id="sagar-product-name">Sagar Ozpina</h3>
+        <p>Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
+
+        <dl class="sagar-product-details">
+          <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
+          <div><dt>Élaboration</dt><dd>Fermenté à l’air libre, non filtré et non pasteurisé</dd></div>
+          <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
+        </dl>
+
+        <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
+        <p class="sagar-product-delivery"><strong>26,50 € livré par Colissimo</strong> pour une bouteille en France métropolitaine.</p>
+        <div class="sagar-product-actions">
+          <button type="button" class="btn btn-basque" onclick="addToCart('vinaigre_500'); openCart()">Ajouter le 50 cl au panier</button>
+          <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
+        </div>
+      </div>
+    </article>
+
     <div class="products-grid">
-
-      <article class="product-card fi" id="sagar-ozpina-50cl">
-        <div class="prod-img">
-          <img src="images/broka_bouteille_pommes.jpg" alt="Vinaigre de cidre BIO Sagar Ozpina 500 ml — Ferme Goyhenetxea, Pays Basque" loading="lazy" style="object-position:center 20%;">
-        </div>
-        <div class="prod-body">
-          <h3>Sagar Ozpina · 50 cl</h3>
-          <p class="prod-desc">Vinaigre de cidre issu de nos pommes à Garindein. Non filtré, non pasteurisé et sans sulfites ajoutés. Certifié bio FR-BIO-10.</p>
-          <div class="prod-footer">
-            <div class="prod-price">17 €<small> · 34 €/L</small></div>
-            <button class="btn-add" onclick="addToCart('vinaigre_500')">+ Panier</button>
-          </div>
-          <p class="prod-note">Une bouteille revient à <strong>26,50 € livré avec Colissimo</strong>.</p>
-        </div>
-      </article>
-
       <div class="product-card fi" id="formats">
         <div class="prod-img">
           <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Vinaigre de cidre BIO BroKa vrac 3 L — sac push-up à robinet vitop, 23 €/L, certifié FR-BIO-10" loading="lazy" style="object-position:center center;">
@@ -1689,9 +1732,7 @@
       <span class="vinaigre-chip">BIO · FR-BIO-10</span>
       <span class="vinaigre-chip">Non filtré</span>
       <span class="vinaigre-chip">Non pasteurisé</span>
-      <span class="vinaigre-chip">Sans sulfites ajoutés</span>
       <span class="vinaigre-chip">Avec la mère</span>
-      <span class="vinaigre-chip">Sans additif</span>
       <span class="vinaigre-chip">Issu des pommes de notre verger</span>
     </div>
 
@@ -1716,8 +1757,8 @@
         <!-- Stats 3 colonnes -->
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px">
           <div style="text-align:center;padding:12px 6px;background:rgba(255,255,255,.07);border-radius:10px">
-            <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">5–6%</div>
-            <div style="font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Acidité</div>
+            <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">50 cl</div>
+            <div style="font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Bouteille</div>
           </div>
           <div style="text-align:center;padding:12px 6px;background:rgba(255,255,255,.07);border-radius:10px">
             <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">2×</div>
@@ -1844,9 +1885,8 @@
         <h2 class="fi">Une ferme familiale,<br>enracinée en Xiberoa</h2>
         <div class="divider fi"></div>
         <div class="histoire-txt">
-          <p class="fi">Maïté et Olivier Latchere sont paysans bio au cœur des montagnes basques, en Soule — Xiberoa, la plus petite et l'une des plus authentiques provinces du Pays Basque.</p>
-          <p class="fi">Troisième génération à faire vivre la ferme Goyhenetxea, ils cultivent un verger de 1 500 pommiers de variétés anciennes basques, sans traitement, dans le respect du vivant, des sols et des saisons.</p>
-          <p class="fi">De ces pommes de caractère naît Sagar Ozpina, leur vinaigre de cidre BIO, élevé lentement à l'air libre, au rythme du vent, du froid et du soleil.</p>
+          <p class="fi">Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale Goyhenetxea, à Garindein, en Soule.</p>
+          <p class="fi">Aujourd’hui, ils cultivent un verger de variétés anciennes basques. Avec leurs pommes, ils élaborent Sagar Ozpina, leur vinaigre de cidre bio, fermenté lentement à l’air libre.</p>
           <p class="fi" style="font-size:.82rem;color:var(--txt-lt);display:flex;align-items:flex-start;gap:8px">
             <span style="color:var(--green-mid);font-weight:700;font-size:.95rem;flex-shrink:0;line-height:1.6">✓</span>
             <span>Certifié Agriculture Biologique par l'organisme certificateur <strong style="color:var(--txt-md);white-space:nowrap">FR-BIO-10</strong></span>
@@ -1894,7 +1934,7 @@
         <p class="sec-label">L'écopâturage</p>
         <h2>Le verger<br>et le troupeau</h2>
         <div class="divider"></div>
-        <p>Entre les 1&nbsp;500 pommiers de Goyhenetxea, des agneaux basques paissent librement. Pas d'herbicides, pas de moteurs — les animaux tondent, fertilisent et aèrent le sol, naturellement.</p>
+        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
         <p>L'écopâturage, c'est l'alliance du troupeau et du verger : chaque espèce nourrit l'autre, au rythme des saisons et du vivant. Le sol s'en souvient. Les pommes aussi.</p>
         <p>Un sol vivant, nourri par le troupeau, donne des pommes de caractère. Ce sont ces pommes qui donnent Sagar Ozpina.</p>
       </div>
