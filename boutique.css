@@ -168,15 +168,31 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 }
 .sagar-product { background: var(--white); border-color: var(--cream-bd); box-shadow: none; }
 .sagar-product-photo {
-  isolation: isolate; position: relative; padding: 25px 20px 19px; gap: 10px;
-  background: radial-gradient(ellipse at 50% 42%, #f7edd1 0, #eadbbe 63%, #e1ccac 100%);
+  display: grid; grid-template-rows: 1fr auto; justify-items: stretch; align-content: stretch; padding: 0;
 }
-.sagar-product-photo::before {
-  content: ""; position: absolute; z-index: -1; inset: 8% 17% 12%;
-  border: 1px solid rgba(121,87,34,.3); border-radius: 50% 50% 0 0;
+.sagar-photo-set {
+  isolation: isolate; position: relative; overflow: hidden;
+  min-height: clamp(300px, 40vw, 445px);
+  background: #e8cfaa url("images/bouteille-verger-decor.webp") center 88% / cover no-repeat;
 }
-.sagar-product-photo img { height: clamp(220px, 42vw, 395px); filter: drop-shadow(8px 12px 10px rgba(72,40,9,.24)); }
-.sagar-product-photo a { text-decoration-thickness: 1px; background: #eadbbc; padding-inline: 5px; }
+.sagar-photo-set::before {
+  content: ""; position: absolute; z-index: -1; left: 43%; bottom: 13%; width: 21%; height: 4%;
+  background: rgba(52,30,13,.44); border-radius: 50%; filter: blur(7px); transform: rotate(4deg);
+}
+.sagar-product-photo img {
+  position: absolute; bottom: 9%; left: 49%; transform: translateX(-45%);
+  width: auto; height: 82%; max-width: none; object-fit: contain;
+  filter: drop-shadow(5px 5px 5px rgba(61,32,12,.21));
+}
+.sagar-product-photo figcaption {
+  display: flex; justify-content: center; padding-inline: 8px; background: #f0e2ca;
+  border-top: 1px solid rgba(98,72,37,.22);
+}
+.sagar-product-photo a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 7px 10px;
+  font-size: .85rem; font-weight: 700; text-underline-offset: .25em;
+}
+.sagar-product-photo a:hover { color: var(--basque); text-decoration: underline; }
 .sagar-product-body { padding: clamp(22px, 4vw, 54px); }
 .sagar-product-body h3 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
 .sagar-product-details { font-size: .91rem; }
@@ -190,6 +206,39 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .product-card:hover, .pack-card:hover { box-shadow: var(--sh-warm-sm); transform: translateY(-2px); }
 .prod-img, .pack-img { aspect-ratio: 1.18; background: #f3ead7; }
 .prod-img img, .pack-img img { padding: 10px; transform: none; mix-blend-mode: multiply; }
+.pack-photo {
+  --photo-height: 105%;
+  --photo-top: -5%;
+  --photo-center: 50%;
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  aspect-ratio: 1.25;
+  background: #efdfc4 url("images/coffrets-atelier-decor.webp") center 77% / cover no-repeat;
+}
+.pack-photo--recharge { --photo-center: 48%; }
+.pack-photo--quotidien { --photo-center: 53%; }
+.pack-photo--reserve { --photo-center: 47%; }
+.pack-photo--coffret { --photo-height: 119%; --photo-top: -7%; --photo-center: 48%; }
+.pack-photo img, .pack-card:hover .pack-photo img, .product-card:hover .pack-photo img {
+  position: absolute; top: var(--photo-top); left: var(--photo-center);
+  width: auto; max-width: none; height: var(--photo-height); padding: 0;
+  object-fit: contain; transform: translateX(-50%); mix-blend-mode: multiply;
+}
+.pack-photo-zoom {
+  position: absolute; top: 10px; right: 10px;
+  width: 30px; height: 30px;
+  color: var(--green-deep); background: var(--white); border-radius: 50%;
+  border: 1px solid rgba(98,72,37,.28);
+}
+.pack-photo-zoom::before, .pack-photo-zoom::after {
+  content: ""; position: absolute; width: 6px; height: 6px; border: 1.5px solid currentColor;
+}
+.pack-photo-zoom::before { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.pack-photo-zoom::after { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+a.pack-photo:hover .pack-photo-zoom, a.pack-photo:focus-visible .pack-photo-zoom { color: var(--white); background: var(--green-deep); }
+a.pack-photo:focus-visible { outline-offset: -5px; }
+@media (max-width: 699px) {
+  .sagar-photo-set { min-height: 0; aspect-ratio: 1.10; }
+}
 .prod-body, .pack-body { padding: clamp(14px, 2vw, 22px); }
 .prod-body h4, .pack-body h4 { color: var(--green-deep); font-size: clamp(1.13rem, 2.1vw, 1.36rem); margin-bottom: 9px; }
 .prod-desc, .pack-desc { color: var(--txt-lt); font-size: .88rem; line-height: 1.55; }

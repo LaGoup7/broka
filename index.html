@@ -1406,7 +1406,9 @@
 
     <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
       <figure class="sagar-product-photo">
-        <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" loading="lazy" decoding="async">
+        <div class="sagar-photo-set">
+          <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" loading="lazy" decoding="async">
+        </div>
         <figcaption><a href="images/sagar_ozpina_verger.jpg" target="_blank" rel="noopener">Voir le recto de l’étiquette</a></figcaption>
       </figure>
 
@@ -1433,8 +1435,8 @@
     <h3 class="shop-subheading" id="formats">Recharges, duos et coffret</h3>
     <div class="packs-grid format-grid">
       <div class="product-card fi">
-        <div class="prod-img">
-          <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Vinaigre de cidre BIO BroKa vrac 3 L — sac push-up à robinet vitop, 23 €/L, certifié FR-BIO-10" loading="lazy" style="object-position:center center;">
+        <div class="prod-img pack-photo pack-photo--recharge">
+          <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="768" height="960" loading="lazy" decoding="async">
         </div>
         <div class="prod-body">
           <h4>Recharge de Sagar Ozpina</h4>
@@ -1450,9 +1452,10 @@
         </div>
       </div>
       <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Duo Recharge 1,5 L + bouteille 500 ml BroKa" loading="lazy" style="object-position:center center;">
-        </div>
+        <a class="pack-img pack-photo pack-photo--quotidien" href="images/Duo_Recharge_1_5L_bouteille_500ml.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
+          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="768" height="960" loading="lazy" decoding="async">
+          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        </a>
         <div class="pack-body">
           <h4>Le Quotidien</h4>
           <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
@@ -1464,9 +1467,10 @@
       </div>
 
       <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Pack_famille_vinaigre.webp" alt="Pack Recharge Famille BroKa — bouteille 500 ml et sac 3 L" loading="lazy" style="object-position:center center;">
-        </div>
+        <a class="pack-img pack-photo pack-photo--reserve" href="images/Pack_famille_vinaigre.png" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
+          <img src="images/Pack_famille_vinaigre.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="768" height="960" loading="lazy" decoding="async">
+          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        </a>
         <div class="pack-body">
           <h4>La Réserve</h4>
           <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
@@ -1478,9 +1482,10 @@
       </div>
 
       <div class="pack-card fi" id="coffrets">
-        <div class="pack-img">
-          <img src="images/pack_prestige.webp" alt="Le Coffret BroKa — Vinaigre Sagar Ozpina, Xipister, Poudre de Guindillas et Noisettes BIO" loading="lazy" style="object-position:center center;">
-        </div>
+        <a class="pack-img pack-photo pack-photo--coffret" href="images/pack_prestige.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Coffret">
+          <img src="images/pack_prestige.webp" alt="Bouteilles de Sagar Ozpina et de Xipister, sachet de noisettes et pot de guindilla" width="768" height="960" loading="lazy" decoding="async">
+          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        </a>
         <div class="pack-body">
           <h4>Le Coffret</h4>
           <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir. Contient des <strong>noisettes</strong>.</p>
@@ -2262,7 +2267,11 @@
     btn.classList.add('active');
     vracKey = key;
     document.getElementById('vrac-price').innerHTML = `${price} €<small>/ ${vol} · ${unit}</small>`;
-    if (img) document.getElementById('vrac-img').src = img;
+    if (img) {
+      const photo = document.getElementById('vrac-img');
+      photo.src = img;
+      photo.alt = `Recharge de vinaigre de cidre bio Sagar Ozpina, ${vol.replace('L', ' L')}`;
+    }
     if (VRAC_DESC[key]) document.getElementById('vrac-desc').textContent = VRAC_DESC[key];
   }
   function addVrac() {
