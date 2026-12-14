@@ -630,15 +630,6 @@
     .histoire-txt { display: flex; flex-direction: column; gap: 16px; }
     .histoire-closing { font-style: italic; font-weight: 600; }
 
-    /* ── VINAIGRE VIVANT ── */
-    #vinaigre-vivant { background: var(--cream); }
-    .vivant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
-    @media (min-width: 720px) { .vivant-grid { grid-template-columns: repeat(4, 1fr); } }
-    .vivant-card { background: #fff; border: 1px solid var(--cream-bd); border-radius: var(--r-lg); padding: 28px 22px; }
-    .vivant-card-icon { font-size: 1.1rem; color: var(--brown); margin-bottom: 14px; letter-spacing: .08em; }
-    .vivant-card h3 { font-size: 1rem; color: var(--green-deep); margin-bottom: 8px; }
-    .vivant-card p { font-size: .86rem; color: var(--txt-lt); line-height: 1.65; margin: 0; }
-
     /* ── COMPARATIF ── */
 
     /* ── POURQUOI CE PRIX ── */
@@ -795,8 +786,6 @@
     .pack-card:hover .pack-img img { transform: scale(1.08); }
     .marche-card { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
     .marche-card:not(.active):hover { transform: translateY(-3px); box-shadow: var(--sh-warm-md); }
-    .vivant-card, .vinaigre-card { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
-    .vivant-card:hover { transform: translateY(-3px); box-shadow: var(--sh-warm-md); }
 
     /* Respect du réglage système « réduire les animations » */
     @media (prefers-reduced-motion: reduce) {
@@ -1376,17 +1365,19 @@
 <section id="hero" aria-labelledby="titre-sagar">
   <div class="container hero-layout">
     <div class="hero-content">
-      <p class="sec-label">Garindein · Pays Basque</p>
-      <h1 id="titre-sagar">Sagar Ozpina<span>Vinaigre de cidre bio</span></h1>
-      <p class="hero-sub">Le vinaigre de Maïté et Olivier garde le goût des pommes de leur verger. Son acidité franche relève les vinaigrettes, les marinades et les légumes rôtis.</p>
+      <p class="sec-label">Ferme Goyhenetxea · Pays Basque</p>
+      <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
+      <p class="hero-kind">Vinaigre de cidre bio</p>
+      <p class="hero-sub">Les pommes du verger de Maïté et Olivier, une fermentation lente et une acidité franche qui relève les vinaigrettes et les légumes rôtis.</p>
       <div class="hero-ctas">
-        <button type="button" class="btn btn-honey" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
-        <a href="#sagar-ozpina-50cl" class="hero-formats">Découvrir le vinaigre <span aria-hidden="true">↓</span></a>
+        <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
+        <a href="#sagar-ozpina-50cl" class="hero-formats">Découvrir le vinaigre <span aria-hidden="true"></span></a>
       </div>
       <p class="hero-shipping"><strong>26,50 € livré par Colissimo</strong><br>Une bouteille en France métropolitaine.</p>
     </div>
     <figure class="hero-photo">
       <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de Sagar Ozpina parmi les pommes du verger" width="900" height="1188" fetchpriority="high">
+      <figcaption>Les pommes du verger de Garindein</figcaption>
     </figure>
   </div>
 </section>
@@ -1402,7 +1393,7 @@
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
-    <h2 class="shop-heading">La boutique BroKa</h2>
+    <h2 class="shop-heading">La boutique de la ferme</h2>
 
     <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
       <figure class="sagar-product-photo">
@@ -1417,18 +1408,17 @@
         <h3 id="sagar-product-name">Sagar Ozpina</h3>
         <p>Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
 
-        <dl class="sagar-product-details">
-          <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
-          <div><dt>Élaboration</dt><dd>Fermenté à l’air libre, non filtré et non pasteurisé</dd></div>
-          <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
-        </dl>
-
         <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
         <p class="sagar-product-delivery"><strong>26,50 € livré par Colissimo</strong> pour une bouteille en France métropolitaine.</p>
         <div class="sagar-product-actions">
           <button type="button" class="btn btn-basque" onclick="addToCart('vinaigre_500'); openCart()">Ajouter le 50 cl au panier</button>
           <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
         </div>
+        <dl class="sagar-product-details">
+          <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
+          <div><dt>Élaboration</dt><dd>Fermenté à l’air libre, non filtré et non pasteurisé</dd></div>
+          <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
+        </dl>
       </div>
     </article>
 
@@ -1832,43 +1822,6 @@
   </div>
 </section>
 
-<!-- ════ POURQUOI UN VINAIGRE VIVANT ════ -->
-<section id="vinaigre-vivant">
-  <div class="container">
-    <div class="lede-split">
-      <div class="lede-split-txt">
-        <p class="sec-label fi">La fermentation</p>
-        <h2 class="fi">De la pomme au vinaigre</h2>
-        <div class="divider fi"></div>
-        <p class="fi" style="max-width:600px;margin-bottom:0">Chez nous, le jus des pommes fermente d’abord en cidre, puis en vinaigre à l’air libre. Ce travail prend plusieurs mois. On retrouve dans la bouteille le trouble naturel de la fermentation et le goût des pommes du verger.</p>
-      </div>
-      <figure class="lede-photo fi">
-        <img src="images/sagar_ozpina_verger.jpg"
-             alt="Bouteille Sagar Ozpina 50 cl posée sur les pommes du verger — vinaigre de cidre BIO, Ferme Goyhenetxea, Xiberoa, Pays Basque"
-             width="900" height="1125" loading="lazy" decoding="async">
-      </figure>
-    </div>
-    <div class="vivant-grid">
-      <div class="vivant-card fi">
-        <h3>Avec la mère</h3>
-        <p>Le voile naturel issu de la fermentation est conservé. Il témoigne d'un vinaigre non standardisé, vivant et évolutif.</p>
-      </div>
-      <div class="vivant-card fi">
-        <h3>Non filtré</h3>
-        <p>Le voile et le dépôt au fond de la bouteille se forment naturellement pendant la fermentation.</p>
-      </div>
-      <div class="vivant-card fi">
-        <h3>Non pasteurisé</h3>
-        <p>Il n'est pas chauffé après fermentation. Ce choix respecte le produit tel qu'il s'est formé lentement.</p>
-      </div>
-      <div class="vivant-card fi">
-        <h3>Issu du verger</h3>
-        <p>Les pommes viennent du verger familial en Soule. Une origine claire, courte, maîtrisée.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ════ HISTOIRE ════ -->
 <section id="histoire">
   <div class="container">
@@ -1879,45 +1832,59 @@
         </div>
         <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
       </figure>
-      <div>
+      <div class="histoire-copy">
         <p class="sec-label fi">Notre histoire</p>
         <h2 class="fi">Une ferme familiale,<br>enracinée en Xiberoa</h2>
         <div class="divider fi"></div>
         <div class="histoire-txt">
           <p class="fi">Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale Goyhenetxea, à Garindein, en Soule.</p>
           <p class="fi">Aujourd’hui, ils cultivent un verger de variétés anciennes basques. Avec leurs pommes, ils élaborent Sagar Ozpina, leur vinaigre de cidre bio, fermenté lentement à l’air libre.</p>
-          <p class="fi" style="font-size:.82rem;color:var(--txt-lt);display:flex;align-items:flex-start;gap:8px">
-            <span style="color:var(--green-mid);font-weight:700;font-size:.95rem;flex-shrink:0;line-height:1.6">✓</span>
-            <span>Certifié Agriculture Biologique par l'organisme certificateur <strong style="color:var(--txt-md);white-space:nowrap">FR-BIO-10</strong></span>
-          </p>
+          <p class="histoire-certification fi">Certification Agriculture Biologique <strong>FR-BIO-10</strong></p>
+        </div>
+        <div class="farm-links fi">
+          <a href="#vinaigre-vivant">De la pomme au vinaigre</a>
+          <a href="#marches">Nous retrouver au marché</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════ AVIS ════ -->
-<section id="avis">
+<!-- ════ ÉLABORATION ════ -->
+<section id="vinaigre-vivant" aria-labelledby="titre-fermentation">
   <div class="container">
-    <h2 class="fi">Avis sur les produits BroKa</h2>
-    <div class="divider fi"></div>
-    <div class="avis-carousel">
-      <div class="avis-track-outer">
-        <div class="avis-track" id="avis-track"></div>
-      </div>
-      <div class="avis-controls" hidden>
-        <button class="avis-prev" id="avis-prev" aria-label="Avis précédent">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <div class="avis-dots" id="avis-dots"></div>
-        <button class="avis-next" id="avis-next" aria-label="Avis suivant">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
+    <div class="fermentation-intro">
+      <h2 id="titre-fermentation">De la pomme au vinaigre</h2>
+      <p>Il faut plusieurs mois pour passer du jus des pommes au Sagar Ozpina. Dans la bouteille, le trouble et le dépôt viennent naturellement de la fermentation.</p>
     </div>
-    <!-- Bouton laisser un avis -->
-    <div class="avis-cta">
-      <button class="btn-avis" onclick="openAvisModal()">✍️ Laisser un avis</button>
+    <ol class="fermentation-stages">
+      <li><h3>Les pommes</h3><p>Le vinaigre commence avec les variétés anciennes du verger familial, en Soule.</p></li>
+      <li><h3>Le cidre</h3><p>Le jus des pommes fermente d’abord en cidre.</p></li>
+      <li><h3>Le vinaigre</h3><p>Le cidre devient vinaigre à l’air libre. Maïté et Olivier le mettent en bouteille sans le filtrer ni le pasteuriser.</p></li>
+    </ol>
+    <a class="fermentation-faq" href="#faq">Voir les réponses sur le vinaigre</a>
+  </div>
+</section>
+
+<!-- ════ VIDEO ════ -->
+<section class="video-section">
+  <div class="container">
+    <div class="video-layout">
+
+      <div class="video-text">
+        <p class="sec-label">L'écopâturage</p>
+        <h2>Le verger<br>et le troupeau</h2>
+        <div class="divider"></div>
+        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
+      </div>
+
+      <!-- Vidéo -->
+      <div class="video-inner">
+        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
+          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
+        </video>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1949,34 +1916,39 @@
   </div>
 </section>
 
-<!-- ════ VIDEO ════ -->
-<section class="video-section">
+<!-- ════ AVIS ════ -->
+<section id="avis">
   <div class="container">
-    <div class="video-layout">
-
-      <div class="video-text">
-        <p class="sec-label">L'écopâturage</p>
-        <h2>Le verger<br>et le troupeau</h2>
-        <div class="divider"></div>
-        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
+    <h2 class="fi">Avis sur les produits BroKa</h2>
+    <div class="divider fi"></div>
+    <div class="avis-carousel">
+      <div class="avis-track-outer">
+        <div class="avis-track" id="avis-track"></div>
       </div>
-
-      <!-- Vidéo -->
-      <div class="video-inner">
-        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
-          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
-        </video>
+      <div class="avis-controls" hidden>
+        <button class="avis-prev" id="avis-prev" aria-label="Avis précédent">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="avis-dots" id="avis-dots"></div>
+        <button class="avis-next" id="avis-next" aria-label="Avis suivant">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
-
+    </div>
+    <!-- Bouton laisser un avis -->
+    <div class="avis-cta">
+      <button class="btn-avis" onclick="openAvisModal()">Laisser un avis</button>
     </div>
   </div>
 </section>
 
 <!-- ════ FAQ ════ -->
 <section id="faq">
-  <div class="container">
-    <h2 class="fi">Questions fréquentes</h2>
-    <div class="divider fi"></div>
+  <div class="container faq-layout">
+    <div class="faq-intro">
+      <h2 class="fi">Questions fréquentes</h2>
+      <a class="faq-contact" href="mailto:contact@ferme-broka.fr">Écrire à la ferme</a>
+    </div>
     <div class="faq-list">
 
       <details class="faq-item fi">
@@ -2880,7 +2852,7 @@
     // ── Reveal au scroll : stagger uniquement sur les vraies grilles de cartes ──
     // (évite d'ajouter du délai à des éléments verticalement éloignés)
     if (!prefersReduced) {
-      const gridSel = '.packs-grid, .products-grid, .marches-grid, .vivant-grid, .avis-track';
+      const gridSel = '.packs-grid, .products-grid, .marches-grid, .avis-track';
       document.querySelectorAll(gridSel).forEach(grid => {
         Array.from(grid.children).forEach((child, i) => {
           if (child.classList.contains('fi') && i > 0) {
