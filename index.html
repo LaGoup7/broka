@@ -27,7 +27,6 @@
   <meta name="twitter:description" content="Produits artisanaux de la ferme Goyhenetxea en Soule. Commande en ligne, livraison en France.">
   <meta name="twitter:image"       content="https://ferme-broka.fr/images/sagar-ozpina-partage.jpg">
 
-  <!-- Préchargement hero pour améliorer LCP (Largest Contentful Paint) -->
   <link rel="canonical" href="https://ferme-broka.fr/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -289,29 +288,6 @@
     }
     .wa-fab:hover { transform: scale(1.08); box-shadow: var(--sh-lg); }
 
-    /* ── HERO ── */
-    #hero { background: var(--green-deep); padding: 0; color: #fff; }
-    .hero-layout { display: grid; }
-    .hero-content { padding: calc(var(--header-h) + 32px) 24px 24px; }
-    #hero h1 { color: #fff; margin-bottom: 16px; }
-    #hero h1 span { display: block; font-size: .59em; color: #ead9b4; margin-top: 10px; }
-    .hero-content .sec-label { color: #e0b975; }
-    .hero-sub { color: #f0eadc; font-size: 1rem; max-width: 43ch; margin-bottom: 24px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-    .hero-ctas .btn { padding-inline: 22px; }
-    .hero-formats { color: #f0eadc; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
-    .hero-shipping { color: #f0eadc; font-size: .88rem; margin-top: 14px; }
-    .hero-photo { margin: 0; min-width: 0; }
-    .vinaigre-grid > div { min-width: 0; }
-    #recette-vinaigrette .btn { white-space: normal; text-align: center; padding-inline: 16px; }
-    .hero-photo img { display: block; width: 100%; height: clamp(250px, 42vh, 360px); object-fit: cover; object-position: center 47%; }
-    @media (min-width: 768px) {
-      .hero-layout { grid-template-columns: 1fr 1fr; min-height: min(760px, 92svh); }
-      .hero-content { align-self: center; width: 100%; max-width: 668px; justify-self: end; padding: calc(var(--header-h) + 30px) 40px 72px; }
-      .hero-photo { position: relative; }
-      .hero-photo img { position: absolute; inset: 0; height: 100%; }
-    }
-
     /* ── PRODUITS ── */
     #produits { background: var(--white); }
     .packs-grid { display: grid; gap: 20px; margin-bottom: 32px; }
@@ -570,22 +546,6 @@
     }
     .histoire-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 
-    /* ── MOBILE REORDER ── */
-    /* Sur mobile, les renseignements sur les marchés précèdent la vidéo. */
-    @media (max-width: 639px) {
-      main { display: flex; flex-direction: column; }
-      #hero             { order: 1; }
-      #produits         { order: 2; }
-      #vinaigre         { order: 3; }
-      #vinaigre-vivant  { order: 4; }
-      #histoire         { order: 7; }
-      #avis             { order: 8; }
-      #marches          { order: 9; }
-      .video-section    { order: 10; }
-      #guide            { order: 11; }
-      #faq              { order: 12; }
-    }
-
     /* ── MODAL AVIS ── */
     .avis-cta { text-align: center; margin-top: 32px; }
     .btn-avis { display: inline-flex; align-items: center; gap: 8px;
@@ -675,43 +635,6 @@
     /* ── HISTOIRE text ── */
     .histoire-txt { display: flex; flex-direction: column; gap: 16px; }
     .histoire-closing { font-style: italic; font-weight: 600; }
-
-    /* ── SAGAR OZPINA ── */
-    #vinaigre { background: var(--green-deep); }
-    .vinaigre-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 40px; }
-    .vinaigre-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      padding: 6px 14px 6px 10px; border-radius: 100px;
-      background: rgba(201,164,90,.1);
-      border: 1px solid rgba(201,164,90,.28);
-      color: rgba(201,164,90,.9);
-    }
-    .vinaigre-chip::before {
-      content: '✦'; font-size: .5rem; opacity: .7; flex-shrink: 0;
-    }
-    .vinaigre-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 640px) { .vinaigre-grid { grid-template-columns: 1fr 1fr; } }
-    .vinaigre-card {
-      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 20px; padding: 26px 24px;
-    }
-    .vinaigre-card-label {
-      font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--brown-lt); margin-bottom: 10px;
-    }
-    .vinaigre-card h3 {
-      font-family: var(--ff-disp); font-size: 1.1rem; font-weight: 600;
-      color: #fff; margin-bottom: 10px;
-    }
-    .vinaigre-card p { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.7; margin: 0; }
-    .vinaigre-usage-list { display: flex; flex-direction: column; gap: 10px; }
-    .vinaigre-usage-item { display: flex; align-items: flex-start; gap: 12px; }
-    .vinaigre-usage-item span:first-child {
-      color: var(--brown-lt); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 1px;
-    }
-    .vinaigre-usage-item span:last-child { font-size: .88rem; color: rgba(255,255,255,.7); line-height: 1.6; }
-    .vinaigre-cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
 
     /* ── USAGE QUOTIDIEN ── */
     .usage-quotidien { margin-top: 36px; }
@@ -1084,8 +1007,6 @@
     @media (max-width: 639px) {
       /* Cibles tactiles plus généreuses sur les CTA */
       .btn-lg { padding: 16px 30px; }
-      #hero h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
-      .hero-sub { font-size: 1rem; }
       /* Un peu plus d'air entre les cartes empilées */
       .packs-grid { gap: 16px; }
     }
@@ -1094,53 +1015,8 @@
       .site-header .container { max-width: 100%; }
     }
 
-    /* ══════════════════════════════════════════════════════════════════
-       ATTRIBUTS SAGAR OZPINA — liste alignée (remplace le nuage de pastilles)
-       Plus éditorial, parfaitement aligné, premium sur mobile comme desktop.
-       ══════════════════════════════════════════════════════════════════ */
-    .vinaigre-chips {
-      display: grid; grid-template-columns: 1fr 1fr;
-      column-gap: 44px; row-gap: 0; margin: 28px 0 44px;
-    }
-    @media (max-width: 560px) { .vinaigre-chips { grid-template-columns: 1fr; column-gap: 0; } }
-    .vinaigre-chip {
-      display: flex; align-items: center; gap: 11px;
-      background: none; border: 0; border-top: 1px solid rgba(201,164,90,.2);
-      border-radius: 0; padding: 13px 2px; margin: 0;
-      font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
-      color: rgba(255,255,255,.82);
-    }
-    .vinaigre-chip::before {
-      content: '✦'; color: var(--brown-lt); font-size: .62rem; opacity: .95;
-      flex-shrink: 0; margin: 0;
-    }
-
-    /* ══════════════════════════════════════════════════════════════════
-       PHOTO TERROIR — bloc « intro texte + photo portrait » (respiration)
-       Utilisé dans « Pourquoi choisir un vinaigre vivant ? »
-       ══════════════════════════════════════════════════════════════════ */
-    .lede-split { margin-top: 4px; }
-    @media (min-width: 760px) {
-      .lede-split {
-        display: grid; grid-template-columns: 1.2fr .8fr;
-        gap: 56px; align-items: center; margin-bottom: 44px;
-      }
-    }
-    .lede-photo {
-      margin: 30px 0 0; border-radius: var(--r-lg); overflow: hidden;
-      box-shadow: var(--sh-warm-lg); aspect-ratio: 4 / 5;
-      border: 1px solid rgba(201,164,90,.18);
-    }
-    @media (min-width: 760px) { .lede-photo { margin: 0; } }
-    .lede-photo img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center;
-      transform: scale(1.06); transition: transform 1.6s var(--ease-out);
-    }
-    .lede-photo.show img { transform: scale(1); }
-    .lede-photo:hover img { transform: scale(1.05); transition: transform 1.2s var(--ease-out); }
-    /* Sur très petit écran, éviter une image trop haute */
-    @media (max-width: 480px) { .lede-photo { aspect-ratio: 1 / 1; } }
   </style>
+  <link rel="stylesheet" href="/boutique.css">
   <script defer src="/_vercel/insights/script.js"></script>
 
   <!-- ── Données structurées JSON-LD ── -->
@@ -1377,21 +1253,25 @@
 <noscript><style>.fi{opacity:1!important;transform:none!important}</style></noscript>
 
 <!-- Toast -->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="toast" id="toast" role="status"></div>
 
 <!-- ════ HEADER STICKY ════ -->
 <header class="site-header" id="site-header">
   <div class="container">
     <a href="#hero" class="hd-brand" aria-label="BroKa — accueil">
-      <span class="hd-brand-name">BroKa</span>
-      <span class="hd-brand-tag">Ferme Goyhenetxea · Pays Basque</span>
+      <img class="brand-mark" src="images/broka-embleme.webp" alt="" width="44" height="44">
+      <span class="hd-brand-copy">
+        <span class="hd-brand-name">BroKa</span>
+        <span class="hd-brand-tag">Ferme Goyhenetxea</span>
+      </span>
     </a>
     <nav class="hd-nav" aria-label="Navigation principale">
       <a href="#produits" class="hd-link">Nos produits</a>
-      <a href="#vinaigre" class="hd-link">Le vinaigre</a>
+      <a href="#vinaigre" class="hd-link">En cuisine</a>
       <a href="#histoire" class="hd-link">La ferme</a>
       <a href="#marches" class="hd-link">Marchés</a>
-      <a href="#faq" class="hd-link">FAQ</a>
+      <a href="#faq" class="hd-link">Questions</a>
     </nav>
     <div class="hd-actions">
       <button class="hd-cart" onclick="openCart()" aria-label="Ouvrir le panier">
@@ -1409,8 +1289,9 @@
 <!-- ════ MENU MOBILE ════ -->
 <div class="mnav-overlay" id="mnav-overlay" onclick="closeNav()"></div>
 <nav class="mnav" id="mobile-nav" aria-label="Navigation mobile" inert>
+  <button type="button" class="mnav-close" aria-label="Fermer le menu" onclick="closeNav()">×</button>
   <a href="#produits" class="mnav-link" onclick="closeNav()">Nos produits</a>
-  <a href="#vinaigre" class="mnav-link" onclick="closeNav()">Le vinaigre</a>
+  <a href="#vinaigre" class="mnav-link" onclick="closeNav()">En cuisine</a>
   <a href="#histoire" class="mnav-link" onclick="closeNav()">La ferme</a>
   <a href="#marches" class="mnav-link" onclick="closeNav()">Marchés</a>
   <a href="#guide" class="mnav-link" onclick="closeNav()">7 recettes offertes</a>
@@ -1512,34 +1393,40 @@
   <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<main>
+<main id="contenu">
 
 <!-- ════ HERO ════ -->
-<section id="hero">
-  <div class="hero-layout">
+<section id="hero" aria-labelledby="titre-sagar">
+  <div class="container hero-layout">
     <div class="hero-content">
-      <p class="sec-label">Ferme Goyhenetxea · Garindein</p>
-      <h1>Sagar Ozpina<span>Vinaigre de cidre bio du Pays Basque</span></h1>
-      <p class="hero-sub">Les pommes de notre verger familial, une fermentation lente et des notes de pomme. Un filet suffit pour relever une vinaigrette, une marinade ou des légumes rôtis.</p>
+      <p class="sec-label">Garindein · Pays Basque</p>
+      <h1 id="titre-sagar">Sagar Ozpina<span>Vinaigre de cidre bio</span></h1>
+      <p class="hero-sub">Le vinaigre de Maïté et Olivier garde le goût des pommes de leur verger. Son acidité franche relève les vinaigrettes, les marinades et les légumes rôtis.</p>
       <div class="hero-ctas">
-        <button type="button" class="btn btn-basque btn-lg" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
-        <a href="#formats" class="hero-formats">Formats 1,5 L et 3 L</a>
+        <button type="button" class="btn btn-honey" onclick="addToCart('vinaigre_500'); openCart()">Commander le 50 cl · 17 €</button>
+        <a href="#sagar-ozpina-50cl" class="hero-formats">Découvrir le vinaigre <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-shipping"><strong>26,50 € livré à domicile avec Colissimo</strong> pour une bouteille en France métropolitaine.</p>
+      <p class="hero-shipping"><strong>26,50 € livré par Colissimo</strong><br>Une bouteille en France métropolitaine.</p>
     </div>
     <figure class="hero-photo">
-      <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de vinaigre de cidre Sagar Ozpina entourée des pommes du verger" width="900" height="1188" fetchpriority="high">
+      <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de Sagar Ozpina parmi les pommes du verger" width="900" height="1188" fetchpriority="high">
     </figure>
   </div>
 </section>
+<nav class="shop-nav" aria-label="Accès rapide à la boutique">
+  <div class="container">
+    <a href="#sagar-ozpina-50cl">La bouteille <span>50 cl</span></a>
+    <a href="#formats">Les recharges <span>1,5 L et 3 L</span></a>
+    <a href="#coffrets">Le coffret <span>À offrir</span></a>
+  </div>
+</nav>
 
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
-    <h2 class="fi">Choisir votre vinaigre de cidre</h2>
-    <div class="divider fi"></div>
+    <h2 class="shop-heading">La boutique BroKa</h2>
 
-    <article class="sagar-product fi" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
+    <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
       <figure class="sagar-product-photo">
         <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" loading="lazy" decoding="async">
         <figcaption><a href="images/sagar_ozpina_verger.jpg" target="_blank" rel="noopener">Voir le recto de l’étiquette</a></figcaption>
@@ -1565,13 +1452,14 @@
       </div>
     </article>
 
-    <div class="products-grid">
-      <div class="product-card fi" id="formats">
+    <h3 class="shop-subheading" id="formats">Recharges, duos et coffret</h3>
+    <div class="packs-grid format-grid">
+      <div class="product-card fi">
         <div class="prod-img">
           <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Vinaigre de cidre BIO BroKa vrac 3 L — sac push-up à robinet vitop, 23 €/L, certifié FR-BIO-10" loading="lazy" style="object-position:center center;">
         </div>
         <div class="prod-body">
-          <h4>Recharges · 1,5 L et 3 L</h4>
+          <h4>Recharge de Sagar Ozpina</h4>
           <p class="prod-desc" id="vrac-desc">Cubi · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="vrac-sizes">
             <button class="vrac-btn" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
@@ -1583,7 +1471,51 @@
           </div>
         </div>
       </div>
+      <div class="pack-card fi">
+        <div class="pack-img">
+          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Duo Recharge 1,5 L + bouteille 500 ml BroKa" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <h4>Le Quotidien</h4>
+          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">56 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">+ Ajouter au panier</button>
+        </div>
+      </div>
 
+      <div class="pack-card fi">
+        <div class="pack-img">
+          <img src="images/Pack_famille_vinaigre.webp" alt="Pack Recharge Famille BroKa — bouteille 500 ml et sac 3 L" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <h4>La Réserve</h4>
+          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">86 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">+ Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="pack-card fi" id="coffrets">
+        <div class="pack-img">
+          <img src="images/pack_prestige.webp" alt="Le Coffret BroKa — Vinaigre Sagar Ozpina, Xipister, Poudre de Guindillas et Noisettes BIO" loading="lazy" style="object-position:center center;">
+        </div>
+        <div class="pack-body">
+          <h4>Le Coffret</h4>
+          <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir. Contient des <strong>noisettes</strong>.</p>
+          <div class="pack-pricing">
+            <span class="pack-price">58,80 €</span>
+          </div>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">+ Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="shop-subheading" id="epicerie">Les autres produits de la ferme</h3>
+    <div class="products-grid">
       <div class="product-card fi">
         <div class="prod-img">
           <img src="images/broka_bouteille_verger.webp" alt="Xipister sauce plancha BroKa 500 ml — vinaigre Sagar Ozpina, herbes et piment du Pays Basque BIO" loading="lazy" style="object-position:right center;">
@@ -1641,69 +1573,10 @@
           <p class="prod-desc">Pressé à froid · Variétés anciennes du Pays Basque · Non filtré, sans sucre ajouté · Bouteille 1 L.</p>
           <div class="prod-footer">
             <div class="prod-price">4,50 €<small>/ 1L</small></div>
-            <div style="display:flex;align-items:center;gap:6px;background:var(--cream-dark);border-radius:var(--r-pill);padding:8px 14px;font-size:.78rem;font-weight:700;color:var(--brown);letter-spacing:.04em;text-transform:uppercase;">
-              <span>🛒</span> Marché uniquement
-            </div>
+            <span class="market-only">Au marché uniquement</span>
           </div>
         </div>
       </div>
-
-    </div>
-    <h3 class="fi packs-heading" id="coffrets">Les packs et le coffret</h3>
-    <!-- Packs (featured) -->
-    <!-- Note : les packs BroKa sont des sélections pratiques, sans réduction permanente affichée -->
-    <div class="packs-grid">
-
-      <!-- 1. Duo Recharge 1,5 L + bouteille 500 ml -->
-      <!-- Photo recommandée : sac 1,5 L posé à côté d'une bouteille 500 ml -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Duo Recharge 1,5 L + bouteille 500 ml BroKa" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-new">Recharger au quotidien</span>
-          <h3>Le Quotidien</h3>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">56 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
-      <!-- 5. Pack Recharge Famille BroKa -->
-      <!-- TODO : à peser réellement emballé — si le poids dépasse 4 kg, le colis passe en tranche lourde (participation livraison obligatoire) -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/Pack_famille_vinaigre.webp" alt="Pack Recharge Famille BroKa — bouteille 500 ml et sac 3 L" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-new">Grand format famille</span>
-          <h3>La Réserve</h3>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">86 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
-      <!-- 6. Pack Prestige BroKa -->
-      <div class="pack-card fi">
-        <div class="pack-img">
-          <img src="images/pack_prestige.webp" alt="Le Coffret BroKa — Vinaigre Sagar Ozpina, Xipister, Poudre de Guindillas et Noisettes BIO" loading="lazy" style="object-position:center center;">
-        </div>
-        <div class="pack-body">
-          <span class="badge-pop">Pour offrir</span>
-          <h3>Le Coffret</h3>
-          <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir. Contient des <strong>noisettes</strong>.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">58,80 €</span>
-          </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">+ Ajouter au panier</button>
-        </div>
-      </div>
-
     </div>
     <p class="prod-limite fi">Production artisanale &mdash; quantités limitées selon les récoltes annuelles du verger.</p>
 
@@ -1717,75 +1590,26 @@
 </section>
 
 <!-- ════ SAGAR OZPINA ════ -->
-<section id="vinaigre">
+<section id="vinaigre" aria-labelledby="titre-cuisine">
   <div class="container">
-    <p class="sec-label fi" style="color:var(--brown-lt)">Notre vinaigre signature</p>
-    <h2 class="fi" style="color:#fff">Sagar Ozpina — <em style="color:var(--brown-lt)">ce que c'est vraiment</em></h2>
-    <div class="divider fi" style="background:var(--brown-lt)"></div>
-    <p class="fi" style="color:rgba(255,255,255,.75);max-width:560px;font-size:1rem;line-height:1.8">
-      Un vinaigre de cidre BIO issu d'un seul verger en Soule, fermenté lentement à l'air libre,
-      non filtré, non pasteurisé. En bouche, une acidité franche mais équilibrée, des notes de pomme fermentée
-      et une vraie longueur — il relève une salade, une marinade ou des légumes sans écraser le goût des aliments.
-    </p>
-
-    <div class="vinaigre-chips fi">
-      <span class="vinaigre-chip">BIO · FR-BIO-10</span>
-      <span class="vinaigre-chip">Non filtré</span>
-      <span class="vinaigre-chip">Non pasteurisé</span>
-      <span class="vinaigre-chip">Avec la mère</span>
-      <span class="vinaigre-chip">Issu des pommes de notre verger</span>
-    </div>
-
-    <div class="vinaigre-grid">
-
-      <!-- Colonne Caractéristiques -->
-      <div class="vinaigre-card fi" style="display:flex;flex-direction:column">
-
-        <!-- Bouteille -->
-        <div style="padding:12px 20px 0;margin-bottom:18px;display:flex;justify-content:center;align-items:flex-end;min-height:160px">
-          <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille Sagar Ozpina 500 ml — vinaigre de cidre BIO artisanal, non filtré, avec la mère" loading="lazy"
-            style="height:160px;width:auto;object-fit:contain;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)) drop-shadow(0 2px 6px rgba(201,164,90,.25))">
-        </div>
-
-        <p class="vinaigre-card-label">Ce que c'est</p>
-        <h3 style="margin-bottom:10px">Sagar Ozpina<br>Vinaigre artisanal BIO</h3>
-        <p style="font-size:.86rem;color:rgba(255,255,255,.62);line-height:1.7;margin-bottom:20px;flex:1">
-          Deux fermentations artisanales — alcoolique puis acétique, à l'air libre.
-          La mère reste intacte dans le contenant. Toute la richesse du fruit, préservée.
-        </p>
-
-        <!-- Stats 3 colonnes -->
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px">
-          <div style="text-align:center;padding:12px 6px;background:rgba(255,255,255,.07);border-radius:10px">
-            <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">50 cl</div>
-            <div style="font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Bouteille</div>
-          </div>
-          <div style="text-align:center;padding:12px 6px;background:rgba(255,255,255,.07);border-radius:10px">
-            <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">2×</div>
-            <div style="font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">Fermentation</div>
-          </div>
-          <div style="text-align:center;padding:12px 6px;background:rgba(255,255,255,.07);border-radius:10px">
-            <div style="font-family:var(--ff-disp);font-size:1.25rem;font-weight:700;color:var(--brown-lt);line-height:1">BIO</div>
-            <div style="font-size:.6rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:4px">FR-BIO-10</div>
-          </div>
-        </div>
-
-        <!-- Le temps -->
-        <div style="padding:12px 16px;border-left:2px solid rgba(201,164,90,.5);background:rgba(201,164,90,.06);border-radius:0 10px 10px 0">
-          <p style="font-size:.67rem;color:rgba(201,164,90,.7);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:5px">Le temps qu'il faut</p>
-          <p style="font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.6;margin:0">Plusieurs mois — c'est le délai nécessaire pour que le vinaigre prenne son caractère.</p>
-        </div>
-
+    <div class="cuisine-layout">
+      <div class="cuisine-intro">
+        <p class="sec-label">Cuisiner avec Sagar Ozpina</p>
+        <h2 id="titre-cuisine">De la salade<br>aux légumes rôtis</h2>
+        <p>Un filet sur des lentilles tièdes, quelques gouttes pour déglacer des champignons, ou un trait dans une marinade. Les notes de pomme relèvent le plat tout en douceur.</p>
+        <a href="#guide" class="cuisine-link">Voir le guide des 7 recettes <span aria-hidden="true">↗</span></a>
       </div>
-
-      <div class="vinaigre-card fi" id="recette-vinaigrette">
-        <p class="vinaigre-card-label">Une recette à essayer</p>
-        <h3>La vinaigrette du verger</h3>
-        <p>Pour quatre personnes, mélangez 1 cuillère à soupe de Sagar Ozpina, 1 cuillère à café de moutarde, du sel et du poivre. Incorporez 3 cuillères à soupe d’huile d’olive en fouettant.</p>
-        <p>Versez sur une salade croquante ou des pommes de terre encore tièdes. Pour une note plus douce, ajoutez une demi-cuillère à café de miel.</p>
-        <a href="#guide" class="btn btn-outline">Télécharger les 7 recettes</a>
-      </div>
-
+      <article id="recette-vinaigrette" class="recipe-card" aria-labelledby="titre-vinaigrette">
+        <p class="sec-label">Pour 4 personnes</p>
+        <h3 id="titre-vinaigrette">La vinaigrette du verger</h3>
+        <ul class="recipe-ingredients">
+          <li><strong>1 c. à soupe</strong> de Sagar Ozpina</li>
+          <li><strong>3 c. à soupe</strong> d’huile d’olive</li>
+          <li><strong>1 c. à café</strong> de moutarde</li>
+          <li>Sel et poivre</li>
+        </ul>
+        <p>Mélangez le vinaigre, la moutarde, le sel et le poivre. Incorporez l’huile en fouettant, puis versez sur une salade croquante ou des pommes de terre encore tièdes.</p>
+      </article>
     </div>
 
     <div class="usage-quotidien fi">
@@ -1822,13 +1646,7 @@
       </div>
     </div>
 
-    <div class="vinaigre-cta fi">
-      <a href="#produits" class="btn btn-brown btn-arrow">Voir nos produits <span class="arw">→</span></a>
-      <button class="btn btn-basque" onclick="addToCart('vinaigre_500'); openCart()" style="gap:10px">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
-        Commander le 50 cl · 17 €
-      </button>
-    </div>
+    <a href="#sagar-ozpina-50cl" class="cuisine-link cuisine-buy">Retrouver le Sagar Ozpina 50 cl <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -1837,8 +1655,8 @@
   <div class="container">
     <div class="lede-split">
       <div class="lede-split-txt">
-        <p class="sec-label fi">Ce qui fait la différence</p>
-        <h2 class="fi">Pourquoi choisir un vinaigre vivant ?</h2>
+        <p class="sec-label fi">La fermentation</p>
+        <h2 class="fi">De la pomme au vinaigre</h2>
         <div class="divider fi"></div>
         <p class="fi" style="max-width:600px;margin-bottom:0">Chez nous, le jus des pommes fermente d’abord en cidre, puis en vinaigre à l’air libre. Ce travail prend plusieurs mois. On retrouve dans la bouteille le trouble naturel de la fermentation et le goût des pommes du verger.</p>
       </div>
@@ -1850,22 +1668,18 @@
     </div>
     <div class="vivant-grid">
       <div class="vivant-card fi">
-        <div class="vivant-card-icon">✦ Vivant</div>
         <h3>Avec la mère</h3>
         <p>Le voile naturel issu de la fermentation est conservé. Il témoigne d'un vinaigre non standardisé, vivant et évolutif.</p>
       </div>
       <div class="vivant-card fi">
-        <div class="vivant-card-icon">✦ Brut</div>
         <h3>Non filtré</h3>
         <p>Le voile et le dépôt au fond de la bouteille se forment naturellement pendant la fermentation.</p>
       </div>
       <div class="vivant-card fi">
-        <div class="vivant-card-icon">✦ Intact</div>
         <h3>Non pasteurisé</h3>
         <p>Il n'est pas chauffé après fermentation. Ce choix respecte le produit tel qu'il s'est formé lentement.</p>
       </div>
       <div class="vivant-card fi">
-        <div class="vivant-card-icon">✦ Tracé</div>
         <h3>Issu du verger</h3>
         <p>Les pommes viennent du verger familial en Soule. Une origine claire, courte, maîtrisée.</p>
       </div>
@@ -1877,9 +1691,12 @@
 <section id="histoire">
   <div class="container">
     <div class="histoire-inner">
-      <div class="histoire-img fi">
-        <img src="images/broka_couples_berger_verger.jpg" alt="Famille Goyhenetxea dans le verger" loading="lazy" style="object-position:center 15%;">
-      </div>
+      <figure class="histoire-photo">
+        <div class="histoire-img">
+          <img src="images/broka_couples_berger_verger.jpg" alt="Maïté et Olivier dans les allées du verger" width="900" height="1196" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
+      </figure>
       <div>
         <p class="sec-label fi">Notre histoire</p>
         <h2 class="fi">Une ferme familiale,<br>enracinée en Xiberoa</h2>
@@ -1891,7 +1708,6 @@
             <span style="color:var(--green-mid);font-weight:700;font-size:.95rem;flex-shrink:0;line-height:1.6">✓</span>
             <span>Certifié Agriculture Biologique par l'organisme certificateur <strong style="color:var(--txt-md);white-space:nowrap">FR-BIO-10</strong></span>
           </p>
-          <p class="fi histoire-closing">Ici, le temps fait tout.</p>
         </div>
       </div>
     </div>
@@ -1924,32 +1740,6 @@
   </div>
 </section>
 
-<!-- ════ VIDEO ════ -->
-<section class="video-section">
-  <div class="container">
-    <div class="video-layout">
-
-      <!-- Texte — desktop uniquement -->
-      <div class="video-text">
-        <p class="sec-label">L'écopâturage</p>
-        <h2>Le verger<br>et le troupeau</h2>
-        <div class="divider"></div>
-        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
-        <p>L'écopâturage, c'est l'alliance du troupeau et du verger : chaque espèce nourrit l'autre, au rythme des saisons et du vivant. Le sol s'en souvient. Les pommes aussi.</p>
-        <p>Un sol vivant, nourri par le troupeau, donne des pommes de caractère. Ce sont ces pommes qui donnent Sagar Ozpina.</p>
-      </div>
-
-      <!-- Vidéo -->
-      <div class="video-inner">
-        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
-          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
-        </video>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ════ MARCHÉS ════ -->
 <section id="marches">
   <div class="container">
@@ -1977,32 +1767,57 @@
   </div>
 </section>
 
+<!-- ════ VIDEO ════ -->
+<section class="video-section">
+  <div class="container">
+    <div class="video-layout">
+
+      <div class="video-text">
+        <p class="sec-label">L'écopâturage</p>
+        <h2>Le verger<br>et le troupeau</h2>
+        <div class="divider"></div>
+        <p>Les agneaux basques pâturent entre les pommiers de Goyhenetxea. En broutant l’herbe, le troupeau participe à l’entretien du verger.</p>
+      </div>
+
+      <!-- Vidéo -->
+      <div class="video-inner">
+        <video controls preload="none" playsinline poster="images/broka_couples_berger_verger.jpg" aria-label="Découvrir le verger et le troupeau">
+          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
+        </video>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ════ GUIDE ════ -->
 <section id="guide">
-  <div class="container">
-    <h2 class="fi">7 recettes avec le vinaigre de cidre</h2>
-    <div class="divider fi"></div>
-    <p class="fi">De la vinaigrette aux légumes rôtis, retrouvez les quantités et les étapes pour cuisiner avec le Sagar Ozpina.</p>
-    <a href="/guide-gratuit-broka.pdf" class="btn btn-outline" target="_blank" rel="noopener">Télécharger le guide PDF</a>
-    <div id="form-wrap" class="fi">
-      <form id="lead-form">
-        <div class="form-group">
-          <label for="email">Recevoir le guide par e-mail</label>
-          <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" maxlength="254" required>
-        </div>
-        <button type="submit" id="submit-btn" class="btn btn-brown btn-full">Envoyer le guide</button>
-        <p id="guide-error" class="guide-error" role="alert" hidden></p>
-      </form>
+  <div class="container guide-layout">
+    <div class="guide-intro">
+      <h2 class="fi">7 recettes avec le vinaigre de cidre</h2>
+      <p class="fi">De la vinaigrette aux légumes rôtis, retrouvez les quantités et les étapes pour cuisiner avec le Sagar Ozpina.</p>
+      <a href="/guide-gratuit-broka.pdf" class="btn btn-honey" target="_blank" rel="noopener">Télécharger le guide PDF</a>
     </div>
-    <p class="form-success" id="form-success" role="status">Guide envoyé. Vérifiez votre boîte e-mail.</p>
+    <div class="guide-signup">
+      <div id="form-wrap" class="fi">
+        <form id="lead-form">
+          <div class="form-group">
+            <label for="email">Recevoir le guide par e-mail</label>
+            <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" maxlength="254" required>
+          </div>
+          <button type="submit" id="submit-btn" class="btn btn-outline btn-full">Envoyer le guide</button>
+          <p id="guide-error" class="guide-error" role="alert" hidden></p>
+        </form>
+      </div>
+      <p class="form-success" id="form-success" role="status">Guide envoyé. Vérifiez votre boîte e-mail.</p>
+    </div>
   </div>
 </section>
 
 <!-- ════ FAQ ════ -->
 <section id="faq">
   <div class="container">
-    <p class="sec-label fi">Questions fréquentes</p>
-    <h2 class="fi">On répond à vos questions</h2>
+    <h2 class="fi">Questions fréquentes</h2>
     <div class="divider fi"></div>
     <div class="faq-list">
 
@@ -2156,8 +1971,8 @@
 
       <!-- Identité -->
       <div class="footer-brand">
-        <div class="footer-logo">BroKa</div>
-        <p class="footer-motto">Vinaigre de cidre BIO et Xipister artisanaux, fermentés lentement à la ferme Goyhenetxea, au cœur du Pays Basque français.</p>
+        <div class="footer-logo"><img class="brand-mark" src="images/broka-embleme.webp" alt="" width="44" height="44" loading="lazy">BroKa</div>
+        <p class="footer-motto">Vinaigre de cidre bio et condiments de la ferme Goyhenetxea, à Garindein, au Pays Basque.</p>
         <div class="social-row">
           <a href="https://www.facebook.com/p/BroKa-Mait%C3%A9-et-Olivier-GAEC-Goyhenetxea-100057794253978/?locale=fr_FR" target="_blank" rel="noopener" class="social-ico" aria-label="Facebook">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -2178,10 +1993,8 @@
         <ul class="footer-links">
           <li><a href="#sagar-ozpina-50cl">Vinaigre de cidre bio 50 cl</a></li>
           <li><a href="#formats">Vinaigre vrac — 1,5 L · 3 L</a></li>
-          <li><a href="#produits">Xipister — Sauce plancha</a></li>
-          <li><a href="#produits">Le Quotidien</a></li>
-          <li><a href="#produits">La Réserve</a></li>
-          <li><a href="#produits">Le Coffret</a></li>
+          <li><a href="#epicerie">L’épicerie de la ferme</a></li>
+          <li><a href="#coffrets">Le Coffret</a></li>
         </ul>
       </nav>
 
@@ -2892,7 +2705,7 @@
     // ── Reveal au scroll : stagger uniquement sur les vraies grilles de cartes ──
     // (évite d'ajouter du délai à des éléments verticalement éloignés)
     if (!prefersReduced) {
-      const gridSel = '.packs-grid, .products-grid, .marches-grid, .vivant-grid, .vinaigre-grid, .avis-track';
+      const gridSel = '.packs-grid, .products-grid, .marches-grid, .vivant-grid, .avis-track';
       document.querySelectorAll(gridSel).forEach(grid => {
         Array.from(grid.children).forEach((child, i) => {
           if (child.classList.contains('fi') && i > 0) {
