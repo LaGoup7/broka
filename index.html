@@ -403,11 +403,6 @@
     .vrac-btn.active small, .vrac-btn:hover small { color: rgba(255,255,255,.65); }
 
     /* ── GUIDE ── */
-    #guide { background: var(--green-deep); }
-    #guide .sec-label { color: var(--brown-lt); }
-    #guide h2 { color: white; margin-bottom: 8px; }
-    #guide .divider { background: var(--brown-lt); }
-    #guide > .container > p { color: rgba(255,255,255,.7); margin-bottom: 28px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: .83rem; font-weight: 700; color: rgba(255,255,255,.75); margin-bottom: 5px; }
     .form-group input {
@@ -423,7 +418,6 @@
     @media (min-width: 640px) {
       .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
     }
-    #guide #form-wrap { margin-top: 24px; }
     .guide-error { color: #fecaca; margin-top: 12px; }
     .form-success {
       display: none; text-align: center; padding: 8px 0 16px;
@@ -635,22 +629,6 @@
     /* ── HISTOIRE text ── */
     .histoire-txt { display: flex; flex-direction: column; gap: 16px; }
     .histoire-closing { font-style: italic; font-weight: 600; }
-
-    /* ── USAGE QUOTIDIEN ── */
-    .usage-quotidien { margin-top: 36px; }
-    .usage-quotidien-title { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brown-lt); margin-bottom: 4px; }
-    .usage-grid { display: flex; flex-direction: column; }
-    .usage-item {
-      display: grid; grid-template-columns: 170px 1fr; gap: 0 28px;
-      padding: 14px 0; align-items: baseline;
-      border-top: 1px solid rgba(255,255,255,.09);
-    }
-    .usage-item:last-child { border-bottom: 1px solid rgba(255,255,255,.09); }
-    .usage-label { font-size: .65rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--brown-lt); line-height: 1.6; }
-    .usage-item p { font-size: .88rem; color: rgba(255,255,255,.68); line-height: 1.65; margin: 0; }
-    @media (max-width: 540px) {
-      .usage-item { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
-    }
 
     /* ── VINAIGRE VIVANT ── */
     #vinaigre-vivant { background: var(--cream); }
@@ -1294,7 +1272,6 @@
   <a href="#vinaigre" class="mnav-link" onclick="closeNav()">En cuisine</a>
   <a href="#histoire" class="mnav-link" onclick="closeNav()">La ferme</a>
   <a href="#marches" class="mnav-link" onclick="closeNav()">Marchés</a>
-  <a href="#guide" class="mnav-link" onclick="closeNav()">7 recettes offertes</a>
   <a href="#faq" class="mnav-link" onclick="closeNav()">FAQ</a>
   <div class="mnav-foot">
     <div class="mnav-foot-label">Nous contacter</div>
@@ -1418,6 +1395,7 @@
     <a href="#sagar-ozpina-50cl">La bouteille <span>50 cl</span></a>
     <a href="#formats">Les recharges <span>1,5 L et 3 L</span></a>
     <a href="#coffrets">Le coffret <span>À offrir</span></a>
+    <a href="#guide">En cuisine <span>7 recettes</span></a>
   </div>
 </nav>
 
@@ -1589,64 +1567,263 @@
   </div>
 </section>
 
-<!-- ════ SAGAR OZPINA ════ -->
-<section id="vinaigre" aria-labelledby="titre-cuisine">
+<!-- ════ CARNET DE CUISINE ════ -->
+<section id="vinaigre" class="carnet" aria-labelledby="titre-cuisine">
   <div class="container">
-    <div class="cuisine-layout">
-      <div class="cuisine-intro">
-        <p class="sec-label">Cuisiner avec Sagar Ozpina</p>
-        <h2 id="titre-cuisine">De la salade<br>aux légumes rôtis</h2>
-        <p>Un filet sur des lentilles tièdes, quelques gouttes pour déglacer des champignons, ou un trait dans une marinade. Les notes de pomme relèvent le plat tout en douceur.</p>
-        <a href="#guide" class="cuisine-link">Voir le guide des 7 recettes <span aria-hidden="true">↗</span></a>
-      </div>
-      <article id="recette-vinaigrette" class="recipe-card" aria-labelledby="titre-vinaigrette">
-        <p class="sec-label">Pour 4 personnes</p>
-        <h3 id="titre-vinaigrette">La vinaigrette du verger</h3>
-        <ul class="recipe-ingredients">
-          <li><strong>1 c. à soupe</strong> de Sagar Ozpina</li>
-          <li><strong>3 c. à soupe</strong> d’huile d’olive</li>
-          <li><strong>1 c. à café</strong> de moutarde</li>
-          <li>Sel et poivre</li>
-        </ul>
-        <p>Mélangez le vinaigre, la moutarde, le sel et le poivre. Incorporez l’huile en fouettant, puis versez sur une salade croquante ou des pommes de terre encore tièdes.</p>
-      </article>
-    </div>
-
-    <div class="usage-quotidien fi">
-      <p class="usage-quotidien-title">7 façons de l'utiliser au quotidien</p>
-      <div class="usage-grid">
-        <div class="usage-item">
-          <span class="usage-label">En pickles minute</span>
-          <p>Arrosez des oignons rouges finement émincés avec du vinaigre et un peu de sucre et de sel. Laissez reposer au frais avant de servir le jour même.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">En vinaigrette</span>
-          <p>Avec huile d'olive, moutarde et ail confit — la vinaigrette du verger, en deux coups de fourchette.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">Sur légumes tièdes</span>
-          <p>Un filet en fin de cuisson sur courgettes, carottes ou haricots verts rôtis.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">En marinade</span>
-          <p>Avec de l'huile, des herbes, de l'ail ou du piment — pour viandes, poissons ou légumes grillés.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">En déglaçage</span>
-          <p>Pour déglacer une poêle et obtenir un jus expressif — volaille, veau ou champignons sautés.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">Dans un bouillon</span>
-          <p>Quelques gouttes pour équilibrer une soupe ou une sauce — une acidité fine qui relève sans dominer.</p>
-        </div>
-        <div class="usage-item">
-          <span class="usage-label">Légumineuses &amp; féculents</span>
-          <p>Pommes de terre tièdes, lentilles, haricots blancs — le vinaigre fait ressortir le goût.</p>
+    <div class="carnet-cover" id="guide">
+      <figure class="carnet-cover-photo">
+        <img src="images/vinaigrette-du-verger.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Pommes de terre tièdes et salade verte à la vinaigrette de cidre">
+        <figcaption>La vinaigrette du verger, sur des pommes de terre tièdes</figcaption>
+      </figure>
+      <div class="carnet-cover-copy">
+        <p class="sec-label">Le carnet de cuisine BroKa</p>
+        <h2 id="titre-cuisine">7 recettes<span>au vinaigre de cidre</span></h2>
+        <p>Un filet sur des carottes à la sortie du four, un trait pour déglacer les champignons. Retrouvez sept façons de mettre le Sagar Ozpina à table.</p>
+        <div class="carnet-actions">
+          <a class="btn btn-honey" href="#recette-vinaigrette">Voir les recettes <span aria-hidden="true">↓</span></a>
+          <a class="carnet-download" href="/guide-gratuit-broka.pdf" target="_blank" rel="noopener">Télécharger le guide PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
 
-    <a href="#sagar-ozpina-50cl" class="cuisine-link cuisine-buy">Retrouver le Sagar Ozpina 50 cl <span aria-hidden="true">↗</span></a>
+    <div class="carnet-layout">
+      <div class="carnet-recipes">
+        <h3>Les recettes</h3>
+        <details class="carnet-recipe" id="recette-vinaigrette" open>
+          <summary>
+            <span class="carnet-recipe-title">La vinaigrette du verger</span>
+            <span class="carnet-recipe-meta">Pour 4 · 5 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">Pour les salades et les pommes de terre tièdes.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>1 c. à soupe de Sagar Ozpina</li>
+                  <li>3 c. à soupe d’huile d’olive</li>
+                  <li>1 c. à café de moutarde</li>
+                  <li>Sel et poivre</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Mélangez le vinaigre, la moutarde, le sel et le poivre dans un bol.</li>
+                  <li>Incorporez l’huile en filet en fouettant.</li>
+                  <li>Versez sur une salade croquante ou des pommes de terre encore tièdes.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-carottes">
+          <summary>
+            <span class="carnet-recipe-title">Carottes rôties au thym</span>
+            <span class="carnet-recipe-meta">Pour 4 · 35 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">Un trait de vinaigre à la sortie du four.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>600 g de carottes</li>
+                  <li>2 c. à soupe d’huile d’olive</li>
+                  <li>1 c. à soupe de Sagar Ozpina</li>
+                  <li>Quelques brins de thym</li>
+                  <li>Sel</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Préchauffez le four à 210 °C. Coupez les carottes en bâtons de taille régulière.</li>
+                  <li>Enrobez-les d’huile, de thym et de sel. Étalez-les sur une plaque et faites-les rôtir environ 30 min, en les retournant à mi-cuisson.</li>
+                  <li>Arrosez-les de vinaigre à la sortie du four et servez chaud.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-plancha">
+          <summary>
+            <span class="carnet-recipe-title">Légumes marinés à la plancha</span>
+            <span class="carnet-recipe-meta">Pour 4 · 35 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">Courgettes, poivrons, ail et une pincée de guindilla.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>600 g de courgettes et de poivrons</li>
+                  <li>2 c. à soupe d’huile d’olive</li>
+                  <li>1 c. à soupe de Sagar Ozpina</li>
+                  <li>1 gousse d’ail</li>
+                  <li>1 pincée de guindilla</li>
+                  <li>Sel</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Mélangez l’huile, le vinaigre, l’ail haché et le piment.</li>
+                  <li>Coupez les légumes en bandes. Enrobez-les de marinade et laissez-les reposer 20 min au frais.</li>
+                  <li>Égouttez et grillez sur la plancha chaude, environ 4 à 5 min de chaque côté selon l’épaisseur. Salez au moment de servir.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-champignons">
+          <summary>
+            <span class="carnet-recipe-title">Jus de poêle aux champignons</span>
+            <span class="carnet-recipe-meta">Pour 2 · 15 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">Déglacez la poêle pour garder tous les sucs.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>300 g de champignons</li>
+                  <li>1 échalote</li>
+                  <li>1 c. à soupe d’huile d’olive</li>
+                  <li>1 c. à soupe de Sagar Ozpina</li>
+                  <li>4 c. à soupe d’eau ou de bouillon</li>
+                  <li>Persil</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Émincez les champignons et l’échalote. Faites-les dorer à feu vif dans l’huile.</li>
+                  <li>Ajoutez le vinaigre et grattez les sucs avec une spatule.</li>
+                  <li>Versez l’eau ou le bouillon et laissez réduire une à deux minutes. Parsemez de persil au moment de servir.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-lentilles">
+          <summary>
+            <span class="carnet-recipe-title">Lentilles tièdes, pomme et persil</span>
+            <span class="carnet-recipe-meta">Pour 4 · 15 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">La pomme crue apporte du croquant aux lentilles.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>400 g de lentilles cuites</li>
+                  <li>1 pomme</li>
+                  <li>2 c. à soupe d’huile d’olive</li>
+                  <li>1 c. à soupe de Sagar Ozpina</li>
+                  <li>Persil et sel</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Réchauffez doucement les lentilles et coupez la pomme en petits dés.</li>
+                  <li>Mélangez l’huile, le vinaigre et le persil ciselé. Salez à votre goût.</li>
+                  <li>Ajoutez les dés de pomme aux lentilles tièdes, puis versez l’assaisonnement.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-oignons">
+          <summary>
+            <span class="carnet-recipe-title">Oignons rouges marinés minute</span>
+            <span class="carnet-recipe-meta">Pour 4 · 30 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">À glisser dans un sandwich ou à servir avec une salade.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>1 oignon rouge</li>
+                  <li>3 c. à soupe de Sagar Ozpina</li>
+                  <li>3 c. à soupe d’eau</li>
+                  <li>1 c. à café de sucre</li>
+                  <li>½ c. à café de sel</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Émincez finement l’oignon.</li>
+                  <li>Mélangez le vinaigre, l’eau, le sucre et le sel. Versez sur l’oignon et laissez reposer 25 min au réfrigérateur.</li>
+                  <li>Égouttez juste avant de servir, le jour même.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="carnet-recipe" id="recette-veloute">
+          <summary>
+            <span class="carnet-recipe-title">Velouté de courge aux graines grillées</span>
+            <span class="carnet-recipe-meta">Pour 4 · 5 min</span>
+            <span class="carnet-recipe-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="carnet-recipe-body">
+            <p class="carnet-recipe-deck">La touche finale d’un velouté déjà prêt.</p>
+            <div class="carnet-recipe-columns">
+              <div>
+                <h4>Ingrédients</h4>
+                <ul class="carnet-ingredients">
+                  <li>1 litre de velouté de courge chaud</li>
+                  <li>2 c. à café de Sagar Ozpina</li>
+                  <li>2 c. à soupe de graines de courge grillées</li>
+                  <li>1 filet d’huile d’olive</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Préparation</h4>
+                <ol class="carnet-steps">
+                  <li>Hors du feu, ajoutez le vinaigre au velouté petit à petit en goûtant.</li>
+                  <li>Servez chaud avec les graines de courge et un filet d’huile d’olive.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="carnet-aside">
+        <aside class="carnet-product" aria-labelledby="titre-carnet-produit">
+          <img src="images/broka_bouteille_pommes_transparent.png" width="700" height="874" alt="" loading="lazy" decoding="async">
+          <div>
+            <p class="sec-label">Vinaigre de cidre bio</p>
+            <h3 id="titre-carnet-produit">Sagar Ozpina</h3>
+            <p class="carnet-product-price">50 cl · 17 €</p>
+            <a href="#sagar-ozpina-50cl">Découvrir la bouteille <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+        <div class="carnet-email">
+          <div id="form-wrap">
+            <form id="lead-form">
+              <div class="form-group">
+                <label for="email">Recevoir le carnet par e-mail</label>
+                <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" maxlength="254" required>
+              </div>
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Envoyer le guide</button>
+              <p id="guide-error" class="guide-error" role="alert" hidden></p>
+            </form>
+          </div>
+          <p class="form-success" id="form-success" role="status">Guide envoyé. Vérifiez votre boîte e-mail.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1786,30 +1963,6 @@
         </video>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ════ GUIDE ════ -->
-<section id="guide">
-  <div class="container guide-layout">
-    <div class="guide-intro">
-      <h2 class="fi">7 recettes avec le vinaigre de cidre</h2>
-      <p class="fi">De la vinaigrette aux légumes rôtis, retrouvez les quantités et les étapes pour cuisiner avec le Sagar Ozpina.</p>
-      <a href="/guide-gratuit-broka.pdf" class="btn btn-honey" target="_blank" rel="noopener">Télécharger le guide PDF</a>
-    </div>
-    <div class="guide-signup">
-      <div id="form-wrap" class="fi">
-        <form id="lead-form">
-          <div class="form-group">
-            <label for="email">Recevoir le guide par e-mail</label>
-            <input type="email" id="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" maxlength="254" required>
-          </div>
-          <button type="submit" id="submit-btn" class="btn btn-outline btn-full">Envoyer le guide</button>
-          <p id="guide-error" class="guide-error" role="alert" hidden></p>
-        </form>
-      </div>
-      <p class="form-success" id="form-success" role="status">Guide envoyé. Vérifiez votre boîte e-mail.</p>
     </div>
   </div>
 </section>
@@ -1989,12 +2142,13 @@
 
       <!-- Produits -->
       <nav aria-label="Nos produits">
-        <p class="footer-heading">Nos produits</p>
+        <p class="footer-heading">La boutique</p>
         <ul class="footer-links">
           <li><a href="#sagar-ozpina-50cl">Vinaigre de cidre bio 50 cl</a></li>
           <li><a href="#formats">Vinaigre vrac — 1,5 L · 3 L</a></li>
           <li><a href="#epicerie">L’épicerie de la ferme</a></li>
           <li><a href="#coffrets">Le Coffret</a></li>
+          <li><a href="#guide">Le carnet de recettes</a></li>
         </ul>
       </nav>
 
@@ -2384,6 +2538,18 @@
     document.getElementById('marche-next-addr').textContent = next.addr;
     document.getElementById('marche-next-hours').textContent = next.hours;
   })();
+
+  // Un lien direct vers une recette ouvre sa fiche, même si elle avait été refermée.
+  function openLinkedRecipe(hash) {
+    if (!hash.startsWith('#recette-')) return;
+    const recipe = document.getElementById(hash.slice(1));
+    if (recipe instanceof HTMLDetailsElement) recipe.open = true;
+  }
+  openLinkedRecipe(location.hash);
+  window.addEventListener('hashchange', () => openLinkedRecipe(location.hash));
+  document.querySelectorAll('a[href^="#recette-"]').forEach(link => {
+    link.addEventListener('click', () => openLinkedRecipe(link.hash));
+  });
 
   // ── Lead form ──
   document.getElementById('lead-form').addEventListener('submit', async function(e) {
