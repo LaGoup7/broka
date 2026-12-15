@@ -335,17 +335,11 @@
       border-radius: var(--r-lg); background: #fffaf1;
       box-shadow: var(--sh-sm); margin-bottom: 24px;
     }
-    .sagar-product-photo {
-      display: grid; justify-items: center; align-content: center;
-      padding: 18px 20px; background: radial-gradient(ellipse at center, #fff8e9, #ebddc2);
-    }
-    .sagar-product-photo img { width: auto; height: clamp(235px, 42vw, 390px); object-fit: contain; }
     .sagar-product-photo a, .sagar-product-recipe {
       color: var(--green-deep); text-decoration: underline; text-underline-offset: .22em; font-size: .88rem;
     }
-    .sagar-product-body { padding: clamp(20px, 3.8vw, 42px); }
-    .sagar-product-body h3 { font-size: clamp(1.9rem, 3.7vw, 2.85rem); color: var(--green-deep); margin-bottom: 10px; }
-    .sagar-product-body .sec-label { margin-bottom: 7px; letter-spacing: .12em; }
+    .sagar-product-buy h3 { color: var(--green-deep); margin-bottom: 10px; }
+    .sagar-product-buy .sec-label { margin-bottom: 7px; letter-spacing: .12em; }
     .sagar-product-details { margin: 18px 0; font-size: .9rem; }
     .sagar-product-details > div {
       display: grid; grid-template-columns: minmax(78px, .34fr) minmax(0, 1fr);
@@ -357,9 +351,6 @@
     .sagar-product-delivery { font-size: .86rem; margin: 5px 0 15px; }
     .sagar-product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
     .sagar-product-actions .btn { white-space: normal; text-align: center; }
-    @media (min-width: 700px) {
-      .sagar-product { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-    }
 
     .products-grid { display: grid; gap: 16px; }
     @media (min-width: 480px) { .products-grid { grid-template-columns: 1fr 1fr; } }
@@ -1345,7 +1336,7 @@
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
         <div class="hero-offer hero-offer--duo">
-          <img src="images/sagar-xipister-duo.webp" alt="" width="600" height="750" decoding="async">
+          <img src="images/duo-sagar-xipister-studio.webp" alt="" width="760" height="570" decoding="async">
           <div class="hero-duo-copy">
             <a href="#duo-decouverte">Sagar Ozpina + Xipister</a>
             <p>Vinaigre du verger et sauce pour les grillades.</p>
@@ -1356,8 +1347,8 @@
         <p class="hero-shipping">Prix livrés pour chaque offre commandée seule. Colissimo en France métropolitaine.</p>
       </div>
     </div>
-    <div class="hero-photo sagar-photo-set">
-      <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" fetchpriority="high">
+    <div class="hero-photo">
+      <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 759px) 36vw, 460px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -1388,12 +1379,12 @@
     <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
       <figure class="sagar-product-photo">
         <div class="sagar-photo-set">
-          <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" loading="lazy" decoding="async">
+          <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 699px) 38vw, 460px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" loading="lazy" decoding="async">
         </div>
         <figcaption><a href="images/sagar_ozpina_verger.jpg" target="_blank" rel="noopener">Voir le recto de l’étiquette</a></figcaption>
       </figure>
 
-      <div class="sagar-product-body">
+      <div class="sagar-product-buy">
         <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
         <h3 id="sagar-product-name">Sagar Ozpina</h3>
 
@@ -1402,7 +1393,9 @@
         <div class="sagar-product-actions">
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl au panier</button>
         </div>
+      </div>
 
+      <div class="sagar-product-info">
         <p class="sagar-product-story">Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
         <dl class="sagar-product-details">
           <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
@@ -1412,9 +1405,9 @@
         <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
 
         <aside class="duo-offre" id="duo-decouverte" aria-labelledby="titre-duo">
-          <div class="duo-photo">
-            <img src="images/sagar-xipister-duo.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="600" height="750" loading="lazy" decoding="async">
-          </div>
+          <a class="duo-photo" href="images/Duo_Découverte_BroKa.png" target="_blank" rel="noopener" aria-label="Agrandir le visuel d’origine du duo">
+            <img src="images/duo-sagar-xipister-studio.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="760" height="570" loading="lazy" decoding="async">
+          </a>
           <div class="duo-offre-body">
             <h4 id="titre-duo">Sagar Ozpina + Xipister</h4>
             <p>Le vinaigre du verger pour vos vinaigrettes, le Xipister pour les grillades et les légumes à la plancha. Deux bouteilles de 50 cl.</p>
@@ -1430,15 +1423,15 @@
     <h3 class="shop-subheading" id="formats">Recharges, duos et coffret</h3>
     <div class="packs-grid format-grid">
       <div class="product-card fi">
-        <div class="prod-img pack-photo pack-photo--recharge">
-          <img id="vrac-img" src="images/vinaigre_cidre_3L.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="768" height="960" loading="lazy" decoding="async">
+        <div class="prod-img pack-photo">
+          <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="lazy" decoding="async">
         </div>
         <div class="prod-body">
           <h4>Recharge de Sagar Ozpina</h4>
           <p class="prod-desc" id="vrac-desc">Cubi · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="vrac-sizes">
             <button class="vrac-btn" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
-            <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/vinaigre_cidre_3L.webp')">3 L<small>69 €</small></button>
+            <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="vrac-price">69 €<small>/ 3 L · 23 €/L</small></div>
@@ -1447,8 +1440,8 @@
         </div>
       </div>
       <div class="pack-card fi">
-        <a class="pack-img pack-photo pack-photo--quotidien" href="images/Duo_Recharge_1_5L_bouteille_500ml.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
-          <img src="images/Duo_Recharge_1_5L_bouteille_500ml.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="768" height="960" loading="lazy" decoding="async">
+        <a class="pack-img pack-photo" href="images/Duo_Recharge_1_5L_bouteille_500ml.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
+          <img src="images/quotidien-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
         <div class="pack-body">
@@ -1462,8 +1455,8 @@
       </div>
 
       <div class="pack-card fi">
-        <a class="pack-img pack-photo pack-photo--reserve" href="images/Pack_famille_vinaigre.png" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
-          <img src="images/Pack_famille_vinaigre.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="768" height="960" loading="lazy" decoding="async">
+        <a class="pack-img pack-photo" href="images/Pack_famille_vinaigre.png" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
+          <img src="images/reserve-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
         <div class="pack-body">
@@ -1477,8 +1470,8 @@
       </div>
 
       <div class="pack-card fi" id="coffrets">
-        <a class="pack-img pack-photo pack-photo--coffret" href="images/pack_prestige.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Coffret">
-          <img src="images/pack_prestige.webp" alt="Bouteilles de Sagar Ozpina et de Xipister, sachet de noisettes et pot de guindilla" width="768" height="960" loading="lazy" decoding="async">
+        <a class="pack-img pack-photo" href="images/pack_prestige.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Coffret">
+          <img src="images/coffret-studio.webp" alt="Bouteilles de Sagar Ozpina et de Xipister, sachet de noisettes et pot de guindilla" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
         <div class="pack-body">
@@ -1496,7 +1489,7 @@
     <div class="products-grid">
       <div class="product-card fi">
         <a class="prod-img xipister-verger" href="images/broka_bouteille_verger.png" target="_blank" rel="noopener" aria-label="Voir la bouteille de Xipister en entier">
-          <img src="images/header.jpg" alt="Étiquette de la bouteille de Xipister devant des fleurs de pommier" width="443" height="588" loading="lazy" decoding="async">
+          <img src="images/broka_bouteille_verger.webp" alt="Bouteille entière de Xipister" width="768" height="960" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
         <div class="prod-body">
@@ -1511,7 +1504,7 @@
 
       <div class="product-card fi">
         <div class="prod-img">
-          <img src="images/poudre_de_guindillas.webp" alt="Poudre de Guindillas BroKa — Piment d'Ibarra 40g" loading="lazy" style="object-fit:cover;transform:scale(1.18);padding:0;">
+          <img src="images/poudre_de_guindillas.webp" alt="Poudre de Guindillas BroKa — Piment d'Ibarra 40g" width="768" height="960" loading="lazy" decoding="async">
         </div>
         <div class="prod-body">
           <h4>Poudre de Guindillas 40 g</h4>
@@ -1847,44 +1840,45 @@
 </section>
 
 <!-- ════ HISTOIRE ════ -->
-<section id="histoire">
+<section id="histoire" aria-labelledby="titre-ferme">
   <div class="container">
     <div class="histoire-inner">
       <div class="histoire-copy">
-        <p class="sec-label fi">Garindein · Xiberoa</p>
-        <h2 class="fi">À la ferme<br>Goyhenetxea</h2>
-        <div class="divider fi"></div>
+        <p class="sec-label">Garindein · Xiberoa</p>
+        <h2 id="titre-ferme">À la ferme Goyhenetxea</h2>
         <div class="histoire-txt">
-          <p class="fi">Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale Goyhenetxea, à Garindein, en Soule.</p>
-          <p class="fi">Aujourd’hui, ils cultivent un verger de variétés anciennes basques. Avec leurs pommes, ils élaborent Sagar Ozpina, leur vinaigre de cidre bio, fermenté lentement à l’air libre.</p>
-          <p class="histoire-certification fi">Certification Agriculture Biologique <strong>FR-BIO-10</strong></p>
+          <p>Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale, à Garindein, en Soule.</p>
+          <p>Aujourd’hui, ils cultivent des variétés anciennes de pommes basques. De leur verger vient le Sagar Ozpina, un vinaigre de cidre bio qu’ils laissent fermenter lentement à l’air libre.</p>
+          <p class="histoire-certification">Certification Agriculture Biologique <strong>FR-BIO-10</strong></p>
         </div>
-        <div class="farm-links fi">
+        <div class="farm-links">
           <a href="#vinaigre-vivant">De la pomme au vinaigre</a>
           <a href="#marches">Nous retrouver au marché</a>
         </div>
-        <figure class="verger-closeup">
-          <img src="images/sagar-ozpina-hero.webp" alt="Détail de l’étiquette Sagar Ozpina sur les pommes du verger" width="900" height="1188" loading="lazy" decoding="async">
-          <figcaption>Les pommes du verger de Garindein</figcaption>
-        </figure>
       </div>
-      <div class="verger-images">
-        <figure class="histoire-photo">
-          <div class="histoire-img">
-            <img src="images/broka_couples_berger_verger.jpg" alt="Maïté et Olivier entre les rangées de pommiers en fleurs" width="900" height="1196" loading="lazy" decoding="async">
-          </div>
-          <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
-        </figure>
-        <figure class="verger-film">
-          <video controls preload="none" playsinline poster="images/film-du-verger.webp" aria-label="Remplissage d’une bouteille devant les agneaux du verger" width="576" height="1024">
-            <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
-          </video>
-          <figcaption>
-            <strong>Le troupeau dans le verger</strong>
-            <p>Les agneaux basques pâturent entre les pommiers et participent à l’entretien du verger.</p>
-          </figcaption>
-        </figure>
-      </div>
+      <figure class="histoire-photo">
+        <div class="histoire-img">
+          <img src="images/broka_couples_berger_verger.jpg" alt="Maïté et Olivier entre les rangées de pommiers en fleurs" width="900" height="1196" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
+      </figure>
+    </div>
+    <div class="verger-images">
+      <figure class="verger-film">
+        <video controls preload="none" playsinline poster="images/film-du-verger.webp" aria-label="Remplissage d’une bouteille devant les agneaux du verger" width="576" height="1024">
+          <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <h3>Le troupeau dans le verger</h3>
+          <p>Les agneaux basques pâturent entre les pommiers et participent à l’entretien du verger.</p>
+        </figcaption>
+      </figure>
+      <a class="verger-closeup" href="#sagar-ozpina-50cl">
+        <div class="verger-closeup-photo">
+          <img src="images/sagar-ozpina-hero.webp" alt="" width="900" height="1188" loading="lazy" decoding="async">
+        </div>
+        <span>Découvrir le vinaigre du verger <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -2285,6 +2279,7 @@
       const photo = document.getElementById('vrac-img');
       photo.src = img;
       photo.alt = `Recharge de vinaigre de cidre bio Sagar Ozpina, ${vol.replace('L', ' L')}`;
+      photo.classList.toggle('pack-photo-source', key === 'vinaigre_vrac_1_5l');
     }
     if (VRAC_DESC[key]) document.getElementById('vrac-desc').textContent = VRAC_DESC[key];
   }
