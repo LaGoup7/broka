@@ -1003,12 +1003,12 @@
         "@id": "https://ferme-broka.fr/#product-vinaigre-500",
         "name": "Sagar Ozpina — vinaigre de cidre bio 50 cl",
         "description": "Vinaigre élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein. Fermenté à l’air libre, non filtré et non pasteurisé.",
-        "url": "https://ferme-broka.fr/#sagar-ozpina-50cl",
+        "url": "https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl",
         "image": "https://ferme-broka.fr/images/broka_bouteille_pommes.jpg",
         "brand": { "@type": "Brand", "name": "Sagar Ozpina" },
         "offers": {
           "@type": "Offer",
-          "url": "https://ferme-broka.fr/#sagar-ozpina-50cl",
+          "url": "https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl",
           "priceCurrency": "EUR",
           "price": "17.00",
           "availability": "https://schema.org/InStock",
@@ -1322,8 +1322,9 @@
       <div class="hero-offers">
         <div class="hero-offer hero-offer--bottle">
           <div>
-            <a href="#sagar-ozpina-50cl">La bouteille · 50 cl</a>
+            <a href="/vinaigre-de-cidre-bio-50-cl">La bouteille · 50 cl</a>
             <p class="hero-bottle-price"><strong>17 €</strong></p>
+            <p>Livraison affichée au panier</p>
           </div>
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
@@ -1344,10 +1345,17 @@
     </div>
   </div>
 </section>
-<div class="container hero-recipe">
-  <a class="hero-recipe-link" href="#recette-vinaigrette">
-    <img src="images/vinaigrette-du-verger.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
-    <span class="hero-recipe-copy">
+<div class="container hero-editorial">
+  <a class="hero-editorial-link" href="#histoire">
+    <img src="images/broka-verger-maite-olivier-320.webp" width="320" height="425" loading="lazy" decoding="async" alt="">
+    <span class="hero-editorial-copy">
+      <strong>Maïté et Olivier, à Garindein</strong>
+      <span>Ils cultivent les pommes de leur verger en Soule et en font le Sagar Ozpina.</span>
+    </span>
+  </a>
+  <a class="hero-editorial-link" href="#recette-vinaigrette">
+    <img src="images/vinaigrette-du-verger-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="">
+    <span class="hero-editorial-copy">
       <strong>La vinaigrette du verger</strong>
       <span>Sur des pommes de terre tièdes · 5 min</span>
     </span>
@@ -1355,7 +1363,7 @@
 </div>
 <nav class="shop-nav" aria-label="Accès rapide à la boutique">
   <div class="container">
-    <a href="#sagar-ozpina-50cl">La bouteille <span>50 cl</span></a>
+    <a href="/vinaigre-de-cidre-bio-50-cl">La bouteille <span>50 cl</span></a>
     <a href="#formats">Les recharges <span>1,5 L et 3 L</span></a>
     <a href="#coffrets">Le coffret <span>À offrir</span></a>
     <a href="#guide">En cuisine <span>7 recettes</span></a>
@@ -1374,7 +1382,7 @@
 
       <div class="sagar-product-buy">
         <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
-        <h3 id="sagar-product-name">Sagar Ozpina</h3>
+        <h3 id="sagar-product-name"><a href="/vinaigre-de-cidre-bio-50-cl">Sagar Ozpina</a></h3>
 
         <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
         <div class="sagar-product-actions">
@@ -2844,6 +2852,17 @@
   });
   renderCart();
   updateCartBtn();
+
+  // La fiche produit transmet une action unique au panier de la boutique.
+  let requestedCartAction;
+  try {
+    requestedCartAction = sessionStorage.getItem('broka_product_cart_action');
+    sessionStorage.removeItem('broka_product_cart_action');
+  } catch {
+    // La boutique reste accessible si le navigateur bloque le stockage de session.
+  }
+  if (requestedCartAction === 'vinaigre_500') addToCart('vinaigre_500', { openDrawer: true });
+  if (requestedCartAction === 'open') openCart();
   confirmReturnedPayment();
   loadApprovedReviews();
   initAvisCarousel();

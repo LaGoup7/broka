@@ -2,6 +2,9 @@
   "crons": [
     { "path": "/api/cron", "schedule": "0 7 * * *" }
   ],
+  "rewrites": [
+    { "source": "/vinaigre-de-cidre-bio-50-cl", "destination": "/vinaigre-de-cidre-bio-50-cl.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

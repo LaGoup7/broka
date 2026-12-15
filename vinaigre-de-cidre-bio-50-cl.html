@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <title>Sagar Ozpina · Vinaigre de cidre bio 50 cl | BroKa</title>
+  <meta name="description" content="Sagar Ozpina, vinaigre de cidre bio élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein, au Pays Basque. Bouteille de 50 cl, 17 €.">
+  <link rel="canonical" href="https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Sagar Ozpina · Vinaigre de cidre bio 50 cl">
+  <meta property="og:description" content="Les pommes du verger de Maïté et Olivier, fermentées à Garindein, en Soule.">
+  <meta property="og:url" content="https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl">
+  <meta property="og:image" content="https://ferme-broka.fr/images/sagar-ozpina-studio.webp">
+  <link rel="icon" href="/logo_seul.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/boutique.css">
+  <style>
+    :root { --ff-body: Lato, system-ui, sans-serif; --ff-disp: 'Playfair Display', Georgia, serif; }
+    .product-page, .product-page *, .product-page *::before { box-sizing: border-box; }
+    .product-page { margin: 0; color: var(--txt-dk); font: 1rem/1.55 var(--ff-body); }
+    .product-page :is(h1, h2, p, figure, dl, dd) { margin: 0; }
+    .product-page :is(a, summary) { color: var(--green-deep); text-underline-offset: .2em; }
+    .product-page img { display: block; max-width: 100%; height: auto; }
+    .product-page .container { max-width: 1070px; margin-inline: auto; }
+    .product-page main { padding-top: 0; }
+    .product-header { border-bottom: 1px solid var(--cream-bd); }
+    .product-header .container, .product-footer .container { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 12px; }
+    .product-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .product-brand strong { display: block; font: 600 1.5rem/1.02 var(--ff-disp); }
+    .product-brand small { display: block; margin-top: 2px; color: var(--brown); letter-spacing: .08em; font-size: .59rem; text-transform: uppercase; }
+    .product-header .product-cart { padding: 9px 13px; border: 1px solid var(--cream-bd); border-radius: var(--r-sm); text-decoration: none; }
+    .product-cart:hover { background: var(--cream-dark); }
+    .product-hero { background: radial-gradient(ellipse at 87% 10%, #e8dcc3 0%, var(--cream) 63%); padding-block: clamp(24px, 5vw, 70px); }
+    .product-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(23px, 7vw, 95px); }
+    .product-copy .sec-label, .product-recipe .sec-label { color: var(--brown); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+    .product-copy h1 { margin-top: 7px; color: var(--green-deep); font: 600 clamp(2.8rem, 7vw, 6rem)/.98 var(--ff-disp); letter-spacing: -.055em; }
+    .product-copy h1 em { font-weight: 400; }
+    .product-copy .product-taste { margin-top: 15px; max-width: 36ch; color: var(--txt-md); }
+    .product-bottle { overflow: hidden; max-width: 412px; width: 100%; justify-self: center; border-radius: 45% 45% 6px 6px / 13% 13% 6px 6px; background: #e7d4b8; }
+    .product-bottle img { width: 100%; }
+    .product-order { margin-top: clamp(14px, 3vw, 26px); }
+    .product-order strong { margin-right: 7px; font: 600 2.15rem/1.15 var(--ff-disp); }
+    .product-order .product-unit, .product-order .product-shipping { color: var(--txt-lt); font-size: .85rem; }
+    .product-order .product-add { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 9px 0 6px; padding: 10px 24px; border-radius: var(--r-sm); background: var(--green-deep); color: var(--white); font-weight: 700; text-decoration: none; }
+    .product-order .product-add:hover { background: var(--green-mid); }
+    .product-story { display: grid; grid-template-columns: 1fr minmax(0, .73fr); align-items: start; gap: clamp(22px, 6vw, 72px); padding-block: clamp(26px, 5vw, 68px); }
+    .product-page h2 { color: var(--green-deep); font: 600 clamp(1.7rem, 3.4vw, 2.6rem)/1.1 var(--ff-disp); letter-spacing: -.03em; }
+    .product-story section { padding: 0; }
+    .product-story h2 + p { margin: 12px 0 20px; color: var(--txt-md); }
+    .product-facts div { display: grid; grid-template-columns: minmax(90px, .39fr) minmax(0, 1fr); gap: 12px; padding-block: 9px; border-top: 1px solid var(--cream-bd); font-size: .92rem; }
+    .product-facts dt { font-weight: 700; }
+    .product-facts dd { color: var(--txt-md); }
+    .product-recipe { overflow: hidden; background: var(--white); border: 1px solid var(--cream-bd); border-radius: var(--r-md); }
+    .product-recipe img { width: 100%; aspect-ratio: 1.8; object-fit: cover; }
+    .product-recipe figcaption { display: grid; gap: 6px; padding: 16px 18px 20px; }
+    .product-recipe h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    .product-recipe figcaption p:not(.sec-label) { color: var(--txt-md); }
+    .product-recipe figcaption a { width: fit-content; font-weight: 700; }
+    .product-footer { border-top: 1px solid var(--cream-bd); font-size: .85rem; }
+    @media (max-width: 670px) {
+      .product-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px; }
+      .product-copy h1 { font-size: clamp(1.9rem, 8.5vw, 3.2rem); }
+      .product-copy .sec-label { font-size: .64rem; letter-spacing: .08em; }
+      .product-copy .product-taste { margin-top: 10px; font-size: .88rem; line-height: 1.45; }
+      .product-order .product-add { padding-inline: 10px; font-size: .85rem; }
+      .product-order strong { font-size: 1.75rem; }
+      .product-order .product-unit { display: block; }
+      .product-story { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": "https://ferme-broka.fr/#product-vinaigre-500",
+      "name": "Sagar Ozpina — vinaigre de cidre bio 50 cl",
+      "image": "https://ferme-broka.fr/images/sagar-ozpina-studio.webp",
+      "description": "Vinaigre de cidre bio élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein. Fermenté à l’air libre, non filtré et non pasteurisé.",
+      "brand": { "@type": "Brand", "name": "BroKa" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl",
+        "price": "17.00",
+        "priceCurrency": "EUR"
+      }
+    }
+  </script>
+</head>
+<body class="product-page">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="product-header">
+    <div class="container">
+      <a class="product-brand" href="/" aria-label="BroKa — accueil">
+        <img src="/images/broka-embleme.webp" width="40" height="40" alt="">
+        <span><strong>BroKa</strong><small>Ferme Goyhenetxea</small></span>
+      </a>
+      <a class="product-cart" href="/#sagar-ozpina-50cl" data-cart-action="open">Panier</a>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="product-hero" aria-labelledby="nom-produit">
+      <div class="container product-layout">
+        <div class="product-copy">
+          <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
+          <h1 id="nom-produit">Sagar <em>Ozpina</em></h1>
+          <p class="product-taste">Une acidité franche et des notes de pomme, pour relever des légumes rôtis, une vinaigrette ou une marinade.</p>
+          <div class="product-order">
+            <p><strong>17 €</strong><span class="product-unit">34 €/L hors livraison</span></p>
+            <a class="product-add" href="/#sagar-ozpina-50cl" data-cart-action="vinaigre_500">Ajouter au panier</a>
+            <p class="product-shipping">Livraison Colissimo affichée au panier.</p>
+          </div>
+        </div>
+        <figure class="product-bottle">
+          <img src="/images/sagar-ozpina-studio.webp" srcset="/images/sagar-ozpina-studio-440.webp 440w, /images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 670px) 42vw, 412px" width="880" height="1100" alt="La bouteille entière de Sagar Ozpina, 50 cl" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+    <div class="container product-story">
+      <section aria-labelledby="du-verger">
+        <h2 id="du-verger">Des pommes de Garindein</h2>
+        <p>Maïté et Olivier font leur vinaigre à la ferme Goyhenetxea, avec les pommes de leur verger en Soule. Le cidre devient vinaigre à l’air libre, puis ils le mettent en bouteille sans le filtrer ni le pasteuriser.</p>
+        <dl class="product-facts">
+          <div><dt>Contenance</dt><dd>50 cl</dd></div>
+          <div><dt>Origine</dt><dd>Garindein, Pays Basque</dd></div>
+          <div><dt>Certification</dt><dd>Agriculture biologique · FR-BIO-10</dd></div>
+          <div><dt>Livraison</dt><dd>Colissimo en France métropolitaine</dd></div>
+        </dl>
+      </section>
+      <figure class="product-recipe">
+        <img src="/images/vinaigrette-du-verger-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="Pommes de terre tièdes à la vinaigrette du verger">
+        <figcaption>
+          <p class="sec-label">5 min · Pour 4</p>
+          <h2>La vinaigrette du verger</h2>
+          <p>Une cuillerée de Sagar Ozpina, de la moutarde et de l’huile d’olive pour assaisonner des pommes de terre encore tièdes.</p>
+          <a href="/#recette-vinaigrette">Lire la recette</a>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer class="product-footer">
+    <div class="container">
+      <a href="/#produits">La boutique de la ferme</a>
+      <a href="/mentions-legales.html">Mentions légales et CGV</a>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-cart-action]');
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      try {
+        sessionStorage.setItem('broka_product_cart_action', link.dataset.cartAction);
+      } catch {
+        // Le lien mène toujours à la bouteille dans la boutique.
+      }
+    });
+  </script>
+</body>
+</html>
