@@ -107,3 +107,13 @@
  .farm-agenda { grid-template-columns:1fr; gap:18px; }
  .farm-agenda h3 { margin:4px 0; }
 }
+
+#avis .avis-card { background:var(--white); box-shadow:none; min-width:0; overflow-wrap:anywhere; }
+#avis .sample-label { color:var(--brown); font-size:.8rem; font-weight:700; margin-bottom:8px; }
+#avis .stars { color:#895911; }
+#avis .avis-loading { color:var(--txt-lt); }
+#avis .avis-footer { color:var(--green-deep); font-weight:700; }
+#avis:has(.avis-track:empty) .container { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+#avis:has(.avis-track:empty) h2 { font-size:clamp(1.7rem,3vw,2.7rem); margin:0; }
+#avis:has(.avis-track:empty) .divider { display:none; }
+#avis:has(.avis-track:empty) .avis-cta { margin:0; }

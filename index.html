@@ -1839,7 +1839,7 @@
 <!-- ════ AVIS ════ -->
 <section id="avis">
   <div class="container">
-    <h2 class="fi">Avis sur les produits BroKa</h2>
+    <h2 id="titre-avis">Avis sur les produits BroKa</h2>
     <div class="divider fi"></div>
     <div class="avis-carousel">
       <div class="avis-track-outer">
@@ -2665,12 +2665,35 @@
   async function loadApprovedReviews() {
     const grid = document.getElementById('avis-track');
     if (!grid) return;
+    const heading = document.getElementById('titre-avis');
+    const demo = location.hostname === 'broka-git-atelier-remis-projects-a6b4c0e3.vercel.app'
+      && new URLSearchParams(location.search).get('apercu') === 'avis';
+    if (demo) {
+      heading.textContent = 'Aperçu des avis · exemples fictifs';
+      const samples = [
+        ['Sagar Ozpina', 'Sur des pommes de terre encore tièdes, avec un peu de moutarde et de la ciboulette, on retrouve vraiment le goût de la pomme.'],
+        ['Xipister', 'On l’a ouvert pour une grillade de poisson. Finalement, ce sont les courgettes à la plancha qui ont eu le plus de succès.'],
+        ['Le duo', 'Je garde le vinaigre pour les salades et le Xipister pour les grillades. À deux, on a trouvé chacun notre bouteille préférée.'],
+        ['Sagar Ozpina', 'J’en mets un trait sur les carottes rôties juste à la sortie du four. Ça réveille leur côté sucré.']
+      ];
+      grid.innerHTML = samples.map(([product, text]) => `<article class="avis-card">
+        <span class="sample-label">Exemple fictif</span>
+        <div class="stars" aria-label="Note fictive de 5 sur 5">★★★★★</div>
+        <p class="avis-txt">« ${escHtml(text)} »</p>
+        <div class="avis-footer">${escHtml(product)}</div>
+      </article>`).join('');
+      return;
+    }
+    function inviteReview() {
+      grid.replaceChildren();
+      heading.textContent = 'Vous avez goûté nos produits ?';
+    }
     grid.innerHTML = '<div class="avis-loading">Chargement des avis…</div>';
     try {
       const res = await fetch('/api/reviews');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const { reviews } = await res.json();
-      if (!reviews || reviews.length === 0) { grid.innerHTML = ''; return; }
+      if (!reviews || reviews.length === 0) return inviteReview();
       grid.innerHTML = reviews.map(r => {
         const stars    = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
         const initials = r.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
@@ -2692,7 +2715,7 @@
       }).join('');
       // Les cartes sont gérées par le carousel (pas d'animation fi)
     } catch (_) {
-      grid.innerHTML = '';
+      inviteReview();
     }
   }
 
@@ -2727,7 +2750,7 @@
 
       const pages = Math.ceil(cards.length / pv);
       prevBtn.closest('.avis-controls').hidden = pages <= 1;
-      const curPg  = Math.min(Math.floor(idx / pv), pages - 1);
+      const curPg = idx === max ? pages - 1 : Math.floor(idx / pv);
       dotsEl.innerHTML = '';
       for (let i = 0; i < pages; i++) {
         const d = document.createElement('button');
@@ -2742,7 +2765,7 @@
       nextBtn.disabled = idx >= max;
     }
 
-    prevBtn.onclick = () => { idx = Math.max(0, idx - perView()); render(); };
+    prevBtn.onclick = () => { idx = Math.max(0, (Math.ceil(idx / perView()) - 1) * perView()); render(); };
     nextBtn.onclick = () => {
       const max = Math.max(0, allCards().length - perView());
       idx = Math.min(max, idx + perView());
@@ -2806,6 +2829,7 @@
   confirmReturnedPayment();
   loadApprovedReviews();
   initAvisCarousel();
+  if (location.hash === '#donner-avis') openAvisModal();
 
   /* ══════════════════════════════════════════════════════════════════
      REFONTE UI — Interactions (header, menu mobile, scrollspy, reveal)
