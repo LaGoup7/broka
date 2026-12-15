@@ -116,8 +116,8 @@
       cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; font-size: 1.3rem; color: var(--brown); font-weight: 400; flex-shrink: 0; margin-left: 12px; }
-    .faq-item[open] summary::after { content: "−"; }
+    .faq-item summary::after { content: "Lire"; font-size: .82rem; color: var(--brown); font-weight: 400; flex-shrink: 0; margin-left: 12px; }
+    .faq-item[open] summary::after { content: "Fermer"; }
     .faq-item[open] summary { border-bottom: 1px solid rgba(0,0,0,.06); }
     .faq-body { padding: 14px 20px 18px; font-size: .90rem; color: var(--txt-md); line-height: 1.7; }
     .faq-body a { color: var(--green-deep); text-decoration: underline; }
@@ -1019,7 +1019,7 @@
         "@type": "Product",
         "@id": "https://ferme-broka.fr/#product-vinaigre-vrac-1-5l",
         "name": "Vinaigre de cidre BIO BroKa — Vrac 1,5 L",
-        "description": "Sac push-up à robinet vitop — 26 €/L. Non filtré, fermenté lentement. Certifié Agriculture Biologique FR-BIO-10.",
+        "description": "Poche avec robinet — 26 €/L. Non filtré, fermenté lentement. Certifié Agriculture Biologique FR-BIO-10.",
         "image": "https://ferme-broka.fr/images/vinaigre_refill_3L_seul.jpg",
         "brand": { "@type": "Brand", "name": "Sagar Ozpina" },
         "offers": {
@@ -1035,7 +1035,7 @@
         "@type": "Product",
         "@id": "https://ferme-broka.fr/#product-vinaigre-vrac-3l",
         "name": "Vinaigre de cidre BIO BroKa — Vrac 3 L",
-        "description": "Sac push-up à robinet vitop — 23 €/L. Idéal familles et recharge. Certifié Agriculture Biologique FR-BIO-10.",
+        "description": "Poche avec robinet — 23 €/L. Idéal familles et recharge. Certifié Agriculture Biologique FR-BIO-10.",
         "image": "https://ferme-broka.fr/images/vinaigre_cidre_3L.webp",
         "brand": { "@type": "Brand", "name": "Sagar Ozpina" },
         "offers": {
@@ -1164,7 +1164,6 @@
   }
   </script>
   <link rel="stylesheet" href="/atelier.css">
-  <script defer src="/atelier.js"></script>
 </head>
 <body>
 
@@ -1324,27 +1323,27 @@
         <p class="sec-label">Garindein · Pays basque</p>
         <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
         <p class="hero-kind">Vinaigre de cidre bio</p>
-        <p class="hero-sub">Maïté et Olivier transforment les pommes de leur verger en vinaigre de cidre. À verser sur des pommes de terre encore tièdes.</p>
+        <p class="hero-sub">Du verger de Maïté et Olivier à votre table. Un trait suffit pour relever une salade tiède.</p>
       </div>
       <div class="hero-offers">
-        <div class="hero-offer hero-offer--bottle">
+        <div id="sagar-ozpina-50cl" class="hero-offer hero-offer--bottle">
           <div>
             <a href="/vinaigre-de-cidre-bio-50-cl">La bouteille · 50 cl</a>
             <p class="hero-bottle-price"><strong>17 €</strong></p>
-            <p>Livraison affichée au panier</p>
+            <p>34 €/L · Hors livraison</p>
           </div>
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
-        <div class="hero-offer hero-offer--duo">
+        <div id="duo-decouverte" class="hero-offer hero-offer--duo">
           <img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="760" height="570" decoding="async">
           <div class="hero-duo-copy">
             <a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a>
-            <p>Vinaigre du verger et sauce pour les grillades.</p>
+            <p>Vinaigre et sauce pour grillades · 2 × 50 cl</p>
           </div>
           <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> livré</p>
           <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
         </div>
-        <p class="hero-shipping">Livraison incluse pour le duo seul en France métropolitaine.</p>
+        <p class="hero-shipping">Duo seul livré en France métropolitaine.</p>
       </div>
     </div>
     <div class="hero-photo">
@@ -1356,56 +1355,8 @@
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
-    <h2 class="shop-heading">La boutique de la ferme</h2>
+    <h2 class="shop-heading" id="formats">La boutique de la ferme</h2>
 
-    <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
-      <div class="sagar-product-photo">
-        <img src="images/sagar-ozpina-hero.webp" alt="Sagar Ozpina au milieu des pommes du verger" width="900" height="1188" loading="lazy" decoding="async">
-      </div>
-
-      <div class="sagar-product-buy">
-        <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
-        <h3 id="sagar-product-name"><a href="/vinaigre-de-cidre-bio-50-cl">Sagar Ozpina</a></h3>
-
-        <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
-        <div class="sagar-product-actions">
-          <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl au panier</button>
-        </div>
-      </div>
-
-      <div class="sagar-product-info">
-        <p class="sagar-product-story">Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
-        <dl class="sagar-product-details">
-          <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
-          <div><dt>Élaboration</dt><dd>Fermenté à l’air libre, non filtré et non pasteurisé</dd></div>
-          <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
-        </dl>
-        <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
-
-        <aside class="duo-offre" id="duo-decouverte" aria-labelledby="titre-duo">
-          <a class="duo-photo" href="images/Duo_Découverte_BroKa.png" target="_blank" rel="noopener" aria-label="Agrandir le visuel d’origine du duo">
-            <img src="images/duo-sagar-xipister-studio.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="760" height="570" loading="lazy" decoding="async">
-          </a>
-          <div class="duo-offre-body">
-            <h4 id="titre-duo"><a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a></h4>
-            <p>Le vinaigre du verger pour vos vinaigrettes, le Xipister pour les grillades et les légumes à la plancha. Deux bouteilles de 50 cl.</p>
-            <p class="duo-prix"><strong data-duo-price="total">49 €</strong> livré par Colissimo</p>
-            <p class="duo-precisions"><span data-duo-price="subtotal">36 €</span> de produits + <span data-duo-price="shipping">13 €</span> de port pour le duo seul, en France métropolitaine.</p>
-            <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo au panier</button>
-          </div>
-        </aside>
-
-      </div>
-    </article>
-
-    <nav class="shop-nav" aria-label="Accès rapide à la boutique">
-      <a href="/vinaigre-de-cidre-bio-50-cl">La bouteille <span>50 cl</span></a>
-      <a href="#formats">Les recharges <span>1,5 L et 3 L</span></a>
-      <a href="#coffrets">Le coffret <span>À offrir</span></a>
-      <a href="#guide">En cuisine <span>7 recettes</span></a>
-    </nav>
-
-    <h3 class="shop-subheading" id="formats">Recharges, duos et coffret</h3>
     <div class="packs-grid format-grid">
       <div class="product-card fi">
         <div class="prod-img pack-photo">
@@ -1413,7 +1364,7 @@
         </div>
         <div class="prod-body">
           <h4>Recharge de Sagar Ozpina</h4>
-          <p class="prod-desc" id="vrac-desc">Cubi · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.</p>
+          <p class="prod-desc" id="vrac-desc">Cubi · Vinaigre de cidre bio non filtré.</p>
           <div class="vrac-sizes">
             <button class="vrac-btn" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
             <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
@@ -1431,7 +1382,7 @@
         </a>
         <div class="pack-body">
           <h4>Le Quotidien</h4>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 1,5 L. La bouteille du quotidien et sa recharge en sac push-up à robinet vitop.</p>
+          <p class="pack-desc">Une bouteille de 50 cl et sa recharge de 1,5 L avec robinet.</p>
           <div class="pack-pricing">
             <span class="pack-price">56 €</span>
           </div>
@@ -1446,7 +1397,7 @@
         </a>
         <div class="pack-body">
           <h4>La Réserve</h4>
-          <p class="pack-desc">Vinaigre de cidre BIO 500 ml + vrac 3 L. Le grand format famille — toujours du vinaigre BIO à portée de main.</p>
+          <p class="pack-desc">Une bouteille de 50 cl et sa recharge de 3 L.</p>
           <div class="pack-pricing">
             <span class="pack-price">86 €</span>
           </div>
@@ -1612,7 +1563,7 @@
                 </ol>
               </div>
             </div>
-            <a class="sagar-product-recipe" href="#sagar-ozpina-50cl">Voir le vinaigre utilisé · 17 €</a>
+
           </div>
         </details>
         <details class="carnet-recipe" id="recette-carottes">
@@ -1858,7 +1809,7 @@
           <p>Les agneaux basques pâturent entre les pommiers et participent à l’entretien du verger.</p>
         </figcaption>
       </figure>
-      <a class="verger-closeup" href="#sagar-ozpina-50cl">
+      <a class="verger-closeup" href="/vinaigre-de-cidre-bio-50-cl">
         <div class="verger-closeup-photo">
           <img src="images/sagar-ozpina-hero.webp" alt="" width="900" height="1188" loading="lazy" decoding="async">
         </div>
@@ -2116,7 +2067,7 @@
       <nav aria-label="Nos produits">
         <p class="footer-heading">La boutique</p>
         <ul class="footer-links">
-          <li><a href="#sagar-ozpina-50cl">Vinaigre de cidre bio 50 cl</a></li>
+          <li><a href="/vinaigre-de-cidre-bio-50-cl">Vinaigre de cidre bio 50 cl</a></li>
           <li><a href="#formats">Vinaigre vrac — 1,5 L · 3 L</a></li>
           <li><a href="#epicerie">L’épicerie de la ferme</a></li>
           <li><a href="#coffrets">Le Coffret</a></li>
@@ -2263,8 +2214,8 @@
 
   // ── Sélecteur Vinaigre Vrac ──
   const VRAC_DESC = {
-    vinaigre_vrac_1_5l: 'Sac push-up à robinet vitop · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.',
-    vinaigre_vrac_3l:   'Cubi · Non filtré, fermenté lentement · Plus le format est grand, plus le prix au litre baisse. Certifié Agriculture Biologique FR-BIO-10.',
+    vinaigre_vrac_1_5l: 'Poche avec robinet · Vinaigre de cidre bio non filtré.',
+    vinaigre_vrac_3l:   'Cubi · Vinaigre de cidre bio non filtré.',
   };
   let vracKey = 'vinaigre_vrac_3l';
   function selectVrac(btn, key, price, vol, unit, img) {
