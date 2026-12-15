@@ -138,3 +138,7 @@
 .product-bottle img.pair-photo { display:none; }
 .product-layout:has(input[name="bottles"][value="2"]:checked) .product-bottle img:first-child { display:none; }
 .product-layout:has(input[name="bottles"][value="2"]:checked) .pair-photo { display:block; }
+@media(prefers-reduced-motion:no-preference) {
+  .product-bottle:has(.pair-photo) img { animation:develop-photo .24s ease-out; }
+  @keyframes develop-photo { from { opacity:.62; } to { opacity:1; } }
+}

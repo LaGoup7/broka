@@ -7,8 +7,8 @@
   <title>Vinaigre de cidre BIO artisanal | Sagar Ozpina — BroKa Pays Basque</title>
 
   <!-- Favicon -->
-  <link rel="icon" href="logo_seul.png" type="image/png">
-  <link rel="apple-touch-icon" href="logo_seul.png">
+  <link rel="icon" href="/images/broka-icon.png" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="/images/broka-icon.png">
 
   <!-- Open Graph — aperçu des liens (WhatsApp, iMessage, réseaux sociaux) -->
   <meta property="og:type"        content="website">
@@ -870,17 +870,11 @@
       font-family: var(--ff-disp); font-size: 1.5rem; color: rgba(255,255,255,.9);
       padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.08);
       display: flex; align-items: center; justify-content: space-between;
-      opacity: 0; transform: translateX(16px);
+      opacity: 1; transform: none;
       transition: color var(--d-fast) var(--ease-soft), opacity var(--d-med) var(--ease-out), transform var(--d-med) var(--ease-out);
     }
     .mnav-link:hover { color: #fff; }
     body.nav-open .mnav-link { opacity: 1; transform: none; }
-    body.nav-open .mnav-link:nth-child(1) { transition-delay: .10s; }
-    body.nav-open .mnav-link:nth-child(2) { transition-delay: .15s; }
-    body.nav-open .mnav-link:nth-child(3) { transition-delay: .20s; }
-    body.nav-open .mnav-link:nth-child(4) { transition-delay: .25s; }
-    body.nav-open .mnav-link:nth-child(5) { transition-delay: .30s; }
-    body.nav-open .mnav-link:nth-child(6) { transition-delay: .35s; }
     .mnav-foot { margin-top: auto; padding-top: 28px; }
     .mnav-foot-label { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--brown-lt); margin-bottom: 8px; }
     .mnav-foot a { color: rgba(255,255,255,.7); font-size: .9rem; display: block; margin-bottom: 6px; transition: color var(--d-fast); }
@@ -1212,7 +1206,7 @@
   <a href="#vinaigre" class="mnav-link" onclick="closeNav()">En cuisine</a>
   <a href="#histoire" class="mnav-link" onclick="closeNav()">La ferme</a>
   <a href="#marches" class="mnav-link" onclick="closeNav()">Marchés</a>
-  <a href="#faq" class="mnav-link" onclick="closeNav()">FAQ</a>
+  <a href="#faq" class="mnav-link" onclick="closeNav()">Questions</a>
   <div class="mnav-foot">
     <div class="mnav-foot-label">Nous contacter</div>
     <a href="https://wa.me/33770012652" target="_blank" rel="noopener">WhatsApp · 07 70 01 26 52</a>
@@ -1288,7 +1282,7 @@
     </div>
   </section>
   <div class="cart-body" id="cart-body">
-    <div class="cart-empty" id="cart-empty">Votre panier est vide</div>
+    <div class="cart-empty" id="cart-empty">Votre panier est vide.<br><a href="#hero" onclick="closeCart()">Découvrir les bouteilles</a></div>
     <div id="cart-items"></div>
     <section class="cart-bottle-offer" id="cart-bottle-offer" aria-labelledby="cart-bottle-offer-title" hidden>
       <h4 id="cart-bottle-offer-title">Deux bouteilles de Sagar Ozpina</h4>
@@ -1364,7 +1358,7 @@
         </div>
         <div class="prod-body">
           <h4>La recharge</h4>
-          <p class="prod-desc" id="vrac-desc">Sagar Ozpina en cubi de 3 L.</p>
+          <p class="prod-desc" id="vrac-desc">3 L de Sagar Ozpina en cubi. 33 € de moins que six bouteilles de 50 cl, hors livraison.</p>
           <div class="vrac-sizes">
             <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
             <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
@@ -2069,8 +2063,8 @@
 
     </div>
     <div class="footer-bottom">
-      <span>© 2026 GAEC Goyhenetxea · <strong style="color:rgba(255,255,255,.45)">BroKa</strong> · Tous droits réservés</span>
-      <span>Fermenté lentement, livré avec soin. &nbsp;·&nbsp; <a href="mentions-legales.html">Mentions légales & CGV</a></span>
+      <span>© 2026 GAEC Goyhenetxea · <strong >BroKa</strong> · Tous droits réservés</span>
+      <span><a href="mentions-legales.html">Mentions légales & CGV</a></span>
     </div>
   </div>
 </footer>
@@ -2094,6 +2088,16 @@
     duo_recharge_1_5l:     { name: 'Le Quotidien BroKa',                    price: 56 },
     pack_famille:          { name: 'La Réserve BroKa',                      price: 86 },
     pack_prestige:         { name: 'Le Coffret BroKa',                      price: 58.80 },
+  };
+  const cartPhotos = {
+    vinaigre_500: 'sagar-ozpina-studio-440.webp',
+    vinaigre_vrac_1_5l: 'vinaigre_refill_3L_seul.jpg',
+    vinaigre_vrac_3l: 'recharge-3l-studio.webp',
+    xipister: 'broka_bouteille_verger.webp',
+    poudre_guindillas: 'poudre_de_guindillas.webp',
+    noisettes_250g: 'noisettes.webp', noisettes_500g: 'noisettes.webp',
+    duo_recharge_1_5l: 'quotidien-studio.webp',
+    pack_famille: 'reserve-studio.webp', pack_prestige: 'coffret-studio.webp'
   };
   const DISCOVERY_DUO_KEYS = ['vinaigre_500', 'xipister'];
   const BOTTLE_PAIR_KEYS = ['vinaigre_500', 'vinaigre_500'];
@@ -2188,8 +2192,8 @@
 
   // ── Sélecteur Vinaigre Vrac ──
   const VRAC_DESC = {
-    vinaigre_vrac_1_5l: 'Sagar Ozpina en poche de 1,5 L avec robinet.',
-    vinaigre_vrac_3l:   'Sagar Ozpina en cubi de 3 L.',
+    vinaigre_vrac_1_5l: '1,5 L de Sagar Ozpina en poche avec robinet. 12 € de moins que trois bouteilles de 50 cl, hors livraison.',
+    vinaigre_vrac_3l:   '3 L de Sagar Ozpina en cubi. 33 € de moins que six bouteilles de 50 cl, hors livraison.',
   };
   let vracKey = 'vinaigre_vrac_3l';
   function selectVrac(btn, key, price, vol, unit, img) {
@@ -2288,8 +2292,9 @@
         : p.price.toFixed(2).replace('.', ',') + ' €';
       const total = (p.price * item.qty).toFixed(2).replace('.', ',') + ' €';
       return `<div class="cart-item" data-cart-key="${item.key}">
+        <img class="cart-photo" alt="" width="58" height="76" src="/images/${item.key === 'vinaigre_500' && Number(item.qty) === 2 ? 'sagar-paire-440.webp' : cartPhotos[item.key]}">
         <div class="cart-item-info">
-          <span class="cart-item-name">${p.name}</span>
+          <span class="cart-item-name">${item.key === 'vinaigre_500' ? 'Sagar Ozpina · 50 cl' : p.name}</span>
           <span class="cart-item-unit">${unitPrice} / unité</span>
         </div>
         <div class="qty-ctrl">
@@ -2876,6 +2881,17 @@
     };
     window.matchMedia('(min-width: 900px)').addEventListener('change', window.closeNav);
     document.addEventListener('keydown', event => {
+      if (event.key === 'Tab' && !mobileNav.inert) {
+        const links = mobileNav.querySelectorAll('button, a[href]');
+        const first = links[0], last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
       if (event.key !== 'Escape') return;
       if (!checkoutStep.hidden) closeDeliveryStep();
       else if (cartDrawer.classList.contains('open')) closeCart();
