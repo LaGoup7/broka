@@ -1337,32 +1337,40 @@
         <p class="hero-sub">Des pommes du verger de Garindein, fermentées lentement par Maïté et Olivier.</p>
       </div>
       <div class="hero-offers">
-        <div class="hero-offer">
+        <div class="hero-offer hero-offer--bottle">
           <div>
             <a href="#sagar-ozpina-50cl">La bouteille · 50 cl</a>
-            <p>26,50 € livrée</p>
+            <p class="hero-bottle-price"><strong>17 €</strong><span>26,50 € livrée par Colissimo</span></p>
           </div>
-          <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Commander · 17 €</button>
+          <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
-        <div class="hero-offer">
-          <div>
+        <div class="hero-offer hero-offer--duo">
+          <img src="images/sagar-xipister-duo.webp" alt="" width="600" height="750" decoding="async">
+          <div class="hero-duo-copy">
             <a href="#duo-decouverte">Sagar Ozpina + Xipister</a>
-            <p><strong data-duo-price="total">49 €</strong> livré</p>
+            <p>Vinaigre du verger et sauce pour les grillades.</p>
           </div>
+          <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> livré</p>
           <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
         </div>
         <p class="hero-shipping">Prix livrés pour chaque offre commandée seule. Colissimo en France métropolitaine.</p>
       </div>
     </div>
-    <figure class="hero-photo">
-      <picture>
-        <source media="(max-width: 759px)" srcset="images/broka_bouteille_pommes_transparent.png" width="700" height="874">
-        <img src="images/sagar-ozpina-hero.webp" alt="Bouteille de vinaigre de cidre Sagar Ozpina" width="900" height="1188" fetchpriority="high">
-      </picture>
-      <figcaption>Les pommes du verger de Garindein</figcaption>
-    </figure>
+    <div class="hero-photo sagar-photo-set">
+      <img src="images/broka_bouteille_pommes_transparent.png" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="700" height="874" fetchpriority="high">
+    </div>
   </div>
 </section>
+<div class="container hero-recipe">
+  <a class="hero-recipe-link" href="#recette-vinaigrette">
+    <img src="images/vinaigrette-du-verger.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
+    <span class="hero-recipe-copy">
+      <strong>La vinaigrette du verger</strong>
+      <span>Sur des pommes de terre tièdes · 5 min</span>
+    </span>
+    <span class="hero-recipe-arrow" aria-hidden="true">→</span>
+  </a>
+</div>
 <nav class="shop-nav" aria-label="Accès rapide à la boutique">
   <div class="container">
     <a href="#sagar-ozpina-50cl">La bouteille <span>50 cl</span></a>
@@ -1395,19 +1403,6 @@
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl au panier</button>
         </div>
 
-        <aside class="duo-offre" id="duo-decouverte" aria-labelledby="titre-duo">
-          <div class="duo-photo">
-            <img src="images/sagar-xipister-duo.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="600" height="750" loading="lazy" decoding="async">
-          </div>
-          <div class="duo-offre-body">
-            <h4 id="titre-duo">Sagar Ozpina + Xipister</h4>
-            <p>Le vinaigre du verger et la sauce plancha basque. Deux bouteilles de 50 cl.</p>
-            <p class="duo-prix"><strong data-duo-price="total">49 €</strong> livré par Colissimo</p>
-            <p class="duo-precisions"><span data-duo-price="subtotal">36 €</span> de produits + <span data-duo-price="shipping">13 €</span> de port pour le duo seul, en France métropolitaine.</p>
-            <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo au panier</button>
-          </div>
-        </aside>
-
         <p class="sagar-product-story">Maïté et Olivier élaborent ce vinaigre avec les pommes de leur verger à Garindein, en Soule. La fermentation lente lui donne une acidité franche et des notes de pomme.</p>
         <dl class="sagar-product-details">
           <div><dt>Verger</dt><dd>Ferme Goyhenetxea, Garindein, Pays Basque</dd></div>
@@ -1415,6 +1410,20 @@
           <div><dt>En cuisine</dt><dd>En vinaigrette, en marinade ou sur des légumes rôtis</dd></div>
         </dl>
         <a class="sagar-product-recipe" href="#recette-vinaigrette">Voir la vinaigrette du verger</a>
+
+        <aside class="duo-offre" id="duo-decouverte" aria-labelledby="titre-duo">
+          <div class="duo-photo">
+            <img src="images/sagar-xipister-duo.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="600" height="750" loading="lazy" decoding="async">
+          </div>
+          <div class="duo-offre-body">
+            <h4 id="titre-duo">Sagar Ozpina + Xipister</h4>
+            <p>Le vinaigre du verger pour vos vinaigrettes, le Xipister pour les grillades et les légumes à la plancha. Deux bouteilles de 50 cl.</p>
+            <p class="duo-prix"><strong data-duo-price="total">49 €</strong> livré par Colissimo</p>
+            <p class="duo-precisions"><span data-duo-price="subtotal">36 €</span> de produits + <span data-duo-price="shipping">13 €</span> de port pour le duo seul, en France métropolitaine.</p>
+            <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo au panier</button>
+          </div>
+        </aside>
+
       </div>
     </article>
 
@@ -1625,6 +1634,7 @@
                 </ol>
               </div>
             </div>
+            <a class="sagar-product-recipe" href="#sagar-ozpina-50cl">Voir le vinaigre utilisé · 17 €</a>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-carottes">
@@ -1853,6 +1863,10 @@
           <a href="#vinaigre-vivant">De la pomme au vinaigre</a>
           <a href="#marches">Nous retrouver au marché</a>
         </div>
+        <figure class="verger-closeup">
+          <img src="images/sagar-ozpina-hero.webp" alt="Détail de l’étiquette Sagar Ozpina sur les pommes du verger" width="900" height="1188" loading="lazy" decoding="async">
+          <figcaption>Les pommes du verger de Garindein</figcaption>
+        </figure>
       </div>
       <div class="verger-images">
         <figure class="histoire-photo">
