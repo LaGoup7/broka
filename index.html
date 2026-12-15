@@ -1802,13 +1802,15 @@
         </details>
       </div>
       <div class="carnet-aside">
-        <aside class="carnet-product" aria-labelledby="titre-carnet-produit">
-          <img src="images/broka_bouteille_pommes_transparent.png" width="700" height="874" alt="" loading="lazy" decoding="async">
+        <aside class="carnet-product" id="vinaigre-du-carnet" aria-labelledby="titre-carnet-produit">
+          <div class="carnet-product-photo">
+            <img src="images/broka_bouteille_pommes_transparent.png" width="700" height="874" alt="" loading="lazy" decoding="async">
+          </div>
           <div>
             <p class="sec-label">Vinaigre de cidre bio</p>
             <h3 id="titre-carnet-produit">Sagar Ozpina</h3>
             <p class="carnet-product-price">50 cl · 17 €</p>
-            <a href="#sagar-ozpina-50cl">Découvrir la bouteille</a>
+            <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter au panier</button>
           </div>
         </aside>
         <div class="carnet-email">
