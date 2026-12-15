@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { isMainlandPostalCode, PARCEL_WEIGHTS_GRAMS, colissimoShippingCents } from '../shipping.js';
 
 // ── Produits individuels + Packs ──
 // Les packs sont des sélections pratiques. Prix = somme des produits arrondie. Aucune remise affichée.
@@ -17,61 +18,50 @@ const PRODUCTS = {
   pack_prestige:        { name: 'Le Coffret BroKa',                                description: 'Vinaigre de cidre BIO 500 ml + Xipister 500 ml + Poudre de Guindillas 40 g + Noisettes BIO 500 g · Certifiés FR-BIO-10', amount: 5880 },
 };
 
-// Poids emballé (kg) — pesés réels + marge ~10%
-// TODO : peser chaque article réellement emballé avant de modifier ces valeurs
-const WEIGHTS = {
-  // Produits individuels
-  vinaigre_500:        0.90,  // 800 g réel
-  vinaigre_vrac_1_5l:  1.60,  // 1 500 g réel
-  vinaigre_vrac_3l:    3.65,  // 3 300 g réel
-  xipister:             0.95,  // 870 g réel
-  poudre_guindillas:    0.10,  // 40 g + pot + emballage
-  noisettes_250g:       0.30,  // 250 g + emballage
-  noisettes_500g:       0.65,  // 500 g + emballage (estimé — à peser)
-  // Packs
-  duo_recharge_1_5l:    2.50,  // vinaigre(0.90) + vrac 1,5L(1.60)
-  // ATTENTION : pack_famille à peser réellement emballé — si > 4 kg → tranche lourde (participation livraison obligatoire)
-  pack_famille:         4.65,  // vinaigre(0.90) + vrac 3L(3.65) — déjà > 4 kg emballé
-  pack_prestige:        2.70,  // vinaigre(0.90) + xipister(0.95) + guindillas(0.10) + noisettes 500g(0.65) + emballage cadeau
-};
-
 // ── Règles produits complémentaires ──
 const COMPLEMENT_KEYS = ['poudre_guindillas', 'noisettes_250g', 'noisettes_500g'];
 const COMPLEMENT_MIN_CENTS = 3900;  // 39 €
 const GUINDILLAS_MAX_QTY   = 3;
 
-// ── Grille Point Relais / Locker — par tranche de poids (centimes) ──
-// Livraison offerte à partir de 170 € d'achat, uniquement en Mondial Relay
-function relayRate(subtotalCents, weightKg) {
-  if (subtotalCents >= 17000) return 0;
-  if (weightKg <= 1)  return  450;
-  if (weightKg <= 2)  return  830;
-  if (weightKg <= 3)  return 1050;
-  if (weightKg <= 4)  return 1170;
-  return 1850; // 5–10 kg
+const PRODUCTION_URL = 'https://ferme-broka.fr';
+
+function checkoutEnvironment() {
+  const environment = process.env.VERCEL_ENV;
+  const production = environment === 'production' || (!environment && !process.env.BROKA_DEV_URL);
+  const key = process.env.STRIPE_SECRET_KEY ?? '';
+  const keyMode = production ? /^(?:sk|rk)_live_/ : /^(?:sk|rk)_test_/;
+  if (!keyMode.test(key)) throw new Error('Stripe misconfigured for this environment');
+
+  const base = production ? PRODUCTION_URL : new URL(
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : process.env.BROKA_DEV_URL,
+  ).origin;
+  return { key, base };
 }
 
-// ── Grille Domicile — par tranche de poids (centimes) ──
-// Jamais de livraison offerte à domicile
-function homeRate(subtotalCents, weightKg) {
-  if (weightKg <= 1)  return  950;
-  if (weightKg <= 2)  return 1300;
-  if (weightKg <= 3)  return 1900;
-  if (weightKg <= 4)  return 2100;
-  if (weightKg <= 5)  return 2130;
-  if (weightKg <= 6)  return 2500;
-  if (weightKg <= 7)  return 2990;
-  return 3000; // 8–10 kg
-}
+async function verifyCheckout(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  const id = req.query?.session_id;
+  if (typeof id !== 'string' || !/^cs_(?:test|live)_[A-Za-z0-9]{10,180}$/.test(id)) {
+    return res.status(400).json({ error: 'Référence de paiement invalide.' });
+  }
 
-// ── Coût réel Mondial Relay (usage interne — calcul de marge, jamais affiché au client) ──
-// Source : grille tarifaire Mondial Relay communiquée — 5 kg et plus : tarif unique 18,50 €
-function getMondialRelayEstimatedCost(weightKg) {
-  if (weightKg <= 1)  return  4.50;
-  if (weightKg <= 2)  return  8.30;
-  if (weightKg <= 3)  return 10.50;
-  if (weightKg <= 4)  return 11.70;
-  return 18.50; // 5 kg et plus
+  try {
+    const { key } = checkoutEnvironment();
+    const stripe = new Stripe(key);
+    const session = await stripe.checkout.sessions.retrieve(id);
+    if (session.status !== 'complete' || session.payment_status !== 'paid' || session.mode !== 'payment') {
+      return res.status(200).json({ paid: false });
+    }
+    return res.status(200).json({
+      paid: true,
+      reference: session.id.slice(-8).toUpperCase(),
+      test: !session.livemode,
+    });
+  } catch (error) {
+    if (error.code === 'resource_missing') return res.status(404).json({ paid: false });
+    console.error('Stripe checkout verification failed:', error.code ?? error.name);
+    return res.status(503).json({ error: 'Vérification du paiement temporairement indisponible.' });
+  }
 }
 
 export default async function handler(req, res) {
@@ -81,22 +71,38 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method === 'GET') return verifyCheckout(req, res);
   if (req.method !== 'POST') return res.status(405).end();
 
-  const { items, deliveryMethod, relayPoint, homeAddress, email, phone } = req.body ?? {};
+  const { items, deliveryMethod, homeAddress, email, phone } = req.body ?? {};
   if (!Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Panier vide' });
   }
-  if (!['relay', 'home'].includes(deliveryMethod)) {
-    return res.status(400).json({ error: 'Mode de livraison manquant' });
+  if (deliveryMethod !== 'home') {
+    return res.status(400).json({ error: 'La livraison est proposée à domicile avec Colissimo.' });
   }
+
+  const customerEmail = typeof email === 'string' ? email.trim() : '';
+  const customerPhone = typeof phone === 'string' ? phone.trim() : '';
+  if (customerEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(customerEmail) || !/^\d{9,15}$/.test(customerPhone.replace(/\D/g, ''))) {
+    return res.status(400).json({ error: 'Vérifiez votre e-mail et votre numéro de téléphone.' });
+  }
+
+  const name = typeof homeAddress?.name === 'string' ? homeAddress.name.trim().slice(0, 100) : '';
+  const street = typeof homeAddress?.street === 'string' ? homeAddress.street.trim().slice(0, 150) : '';
+  const postal = typeof homeAddress?.postal === 'string' ? homeAddress.postal.trim() : '';
+  const city = typeof homeAddress?.city === 'string' ? homeAddress.city.trim().slice(0, 100) : '';
+  if (name.length < 2 || street.length < 3 || city.length < 2 || !isMainlandPostalCode(postal)) {
+    return res.status(400).json({ error: 'Vérifiez votre nom et votre adresse de livraison en France métropolitaine.' });
+  }
+  const home = `${name}, ${street}, ${postal} ${city}`;
 
   const lineItems = [];
   let subtotalCents = 0;
-  let totalWeight   = 0;
+  let weightGrams = 0;
 
   for (const { key, qty } of items) {
     const p       = PRODUCTS[key];
@@ -113,10 +119,10 @@ export default async function handler(req, res) {
       quantity: safeQty,
     });
     subtotalCents += p.amount * safeQty;
-    totalWeight   += (WEIGHTS[key] ?? 0.5) * safeQty;
+    weightGrams += PARCEL_WEIGHTS_GRAMS[key] * safeQty;
   }
 
-  const oversized = totalWeight > 4;
+  const oversized = weightGrams > 4000;
 
   // ── Validation règles produits complémentaires (côté serveur) ──
   // Limite Guindillas : max 3 pots par commande
@@ -135,26 +141,11 @@ export default async function handler(req, res) {
     });
   }
 
-  // ── Calcul frais de port ──
-  let shippingCents;
-  let shippingName;
-  if (deliveryMethod === 'relay') {
-    shippingCents = relayRate(subtotalCents, totalWeight);  // grille progressive
-    shippingName  = 'Point Relais® / Locker — Mondial Relay';
-  } else {
-    shippingCents = homeRate(subtotalCents, totalWeight);  // grille progressive
-    shippingName  = 'Livraison à domicile — Colissimo';
-  }
-
-  // Coût transport estimé (interne) — pour analyse de marge dans le dashboard Stripe
-  const shippingCostEstimate = deliveryMethod === 'relay'
-    ? getMondialRelayEstimatedCost(totalWeight)
-    : null; // Colissimo : tarifs variables, pas estimé automatiquement
-
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  const base   = 'https://ferme-broka.fr';
+  const shipping = colissimoShippingCents(weightGrams);
 
   try {
+    const { key, base } = checkoutEnvironment();
+    const stripe = new Stripe(key);
     const sessionParams = {
       payment_method_types: ['card'],
       line_items: lineItems,
@@ -165,8 +156,8 @@ export default async function handler(req, res) {
         {
           shipping_rate_data: {
             type: 'fixed_amount',
-            fixed_amount: { amount: shippingCents, currency: 'eur' },
-            display_name: shippingName,
+            fixed_amount: { amount: shipping, currency: 'eur' },
+            display_name: 'Livraison à domicile — Colissimo',
             delivery_estimate: {
               minimum: { unit: 'business_day', value: 3 },
               maximum: { unit: 'business_day', value: 5 },
@@ -175,29 +166,23 @@ export default async function handler(req, res) {
         },
       ],
       metadata: {
-        total_weight_kg:       totalWeight.toFixed(2),
+        total_weight_kg:       (weightGrams / 1000).toFixed(2),
         oversized:             oversized ? 'true' : 'false',
         delivery_method:       deliveryMethod,
-        relay_point:           relayPoint || '',
-        home_address:          homeAddress
-          ? [homeAddress.name, homeAddress.street, homeAddress.postal + ' ' + homeAddress.city].filter(Boolean).join(', ')
-          : '',
-        customer_phone:        String(phone ?? '').trim(),
-        customer_email:        String(email ?? '').trim(),
-        // Données internes — analyse de marge (jamais affichées au client)
-        shipping_charged_cts:  String(shippingCents),
-        shipping_cost_est_cts: shippingCostEstimate !== null ? String(Math.round(shippingCostEstimate * 100)) : 'n/a',
-        margin_shipping_cts:   shippingCostEstimate !== null ? String(shippingCents - Math.round(shippingCostEstimate * 100)) : 'n/a',
+        home_address:          home,
+        customer_phone:        customerPhone,
+        customer_email:        customerEmail,
+        shipping_charged_cts:  String(shipping),
       },
-      success_url: `${base}/?paiement=ok`,
+      success_url: `${base}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${base}/`,
       locale: 'fr',
+      customer_email: customerEmail,
     };
-    if (email) sessionParams.customer_email = String(email).trim();
     const session = await stripe.checkout.sessions.create(sessionParams);
-    return res.status(200).json({ url: session.url });
+    return res.status(200).json({ url: session.url, sessionId: session.id });
   } catch (err) {
     console.error('Stripe error:', err.message);
-    return res.status(500).json({ error: err.message });
+    return res.status(503).json({ error: 'Le paiement est temporairement indisponible. Réessayez.' });
   }
 }

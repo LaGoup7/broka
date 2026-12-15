@@ -1,0 +1,75 @@
+:root { --ff-body: Lato, system-ui, sans-serif; --ff-disp: 'Playfair Display', Georgia, serif; }
+.product-page, .product-page *, .product-page *::before { box-sizing: border-box; }
+.product-page { margin: 0; color: var(--txt-dk); font: 1rem/1.55 var(--ff-body); }
+.product-page :is(h1, h2, p, figure, dl, dd) { margin: 0; }
+.product-page :is(a, summary) { color: var(--green-deep); text-underline-offset: .2em; }
+.product-page img { display: block; max-width: 100%; height: auto; }
+.product-page .container { max-width: 1070px; margin-inline: auto; }
+.product-page main { padding-top: 0; }
+.product-header { border-bottom: 1px solid var(--cream-bd); }
+.product-header .container, .product-footer .container { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 12px; }
+.product-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+.product-brand strong { display: block; font: 600 1.5rem/1.02 var(--ff-disp); }
+.product-brand small { display: block; margin-top: 2px; color: var(--brown); letter-spacing: .08em; font-size: .59rem; text-transform: uppercase; }
+.product-header .product-cart { padding: 9px 13px; border: 1px solid var(--cream-bd); border-radius: var(--r-sm); text-decoration: none; }
+.product-cart:hover { background: var(--cream-dark); }
+.product-hero { background: radial-gradient(ellipse at 87% 10%, #e8dcc3 0%, var(--cream) 63%); padding-block: clamp(14px, 2.5vw, 32px) clamp(24px, 5vw, 70px); }
+.product-back-row { margin-bottom: clamp(16px, 2.4vw, 25px); }
+.product-back {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--cream-bd); border-radius: var(--r-sm); background: var(--cream);
+  font-size: .86rem; font-weight: 700; text-decoration: none;
+}
+.product-back:hover { background: var(--cream-dark); }
+.product-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(23px, 7vw, 95px); }
+.product-copy .sec-label, .product-recipe .sec-label { color: var(--brown); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+.product-copy h1 { margin-top: 7px; color: var(--green-deep); font: 600 clamp(2.8rem, 7vw, 6rem)/.98 var(--ff-disp); letter-spacing: -.055em; }
+.product-copy h1 em { font-weight: 400; }
+.product-copy .product-taste { margin-top: 15px; max-width: 36ch; color: var(--txt-md); }
+.product-bottle { overflow: hidden; max-width: 412px; width: 100%; justify-self: center; border-radius: 45% 45% 6px 6px / 13% 13% 6px 6px; background: #e7d4b8; }
+.product-bottle img { width: 100%; }
+.product-order { margin-top: clamp(14px, 3vw, 26px); }
+.product-order strong { margin-right: 7px; font: 600 2.15rem/1.15 var(--ff-disp); }
+.product-order .product-unit, .product-order .product-shipping { color: var(--txt-lt); font-size: .85rem; }
+.product-order .product-add { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 9px 0 6px; padding: 10px 24px; border-radius: var(--r-sm); background: var(--green-deep); color: var(--white); font-weight: 700; text-decoration: none; }
+.product-order .product-add:hover { background: var(--green-mid); }
+.product-story { display: grid; grid-template-columns: 1fr minmax(0, .73fr); align-items: start; gap: clamp(22px, 6vw, 72px); padding-block: clamp(26px, 5vw, 68px); }
+.product-page h2 { color: var(--green-deep); font: 600 clamp(1.7rem, 3.4vw, 2.6rem)/1.1 var(--ff-disp); letter-spacing: -.03em; }
+.product-story section { padding: 0; }
+.product-story h2 + p { margin: 12px 0 20px; color: var(--txt-md); }
+.product-facts div { display: grid; grid-template-columns: minmax(90px, .39fr) minmax(0, 1fr); gap: 12px; padding-block: 9px; border-top: 1px solid var(--cream-bd); font-size: .92rem; }
+.product-facts dt { font-weight: 700; }
+.product-facts dd { color: var(--txt-md); }
+.product-recipe { overflow: hidden; background: var(--white); border: 1px solid var(--cream-bd); border-radius: var(--r-md); }
+.product-recipe img { width: 100%; aspect-ratio: 1.8; object-fit: cover; }
+.product-recipe figcaption { display: grid; gap: 6px; padding: 16px 18px 20px; }
+.product-recipe h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.product-recipe figcaption p:not(.sec-label) { color: var(--txt-md); }
+.product-recipe figcaption a { width: fit-content; font-weight: 700; }
+.product-footer { background: var(--cream); border-top: 1px solid var(--cream-bd); font-size: .85rem; }
+.duo-page .product-copy h1 { font-size: clamp(2.6rem, 5.5vw, 5.3rem); }
+.duo-page .product-copy h1 em { display: block; }
+.duo-page .product-bottle { max-width: 425px; background: #dac3a5; }
+.duo-page .product-order .product-unit { display: inline; }
+.duo-contents { padding-block: clamp(29px, 5vw, 68px); }
+.duo-contents dl {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(18px, 5vw, 60px);
+  margin: 20px 0 0;
+}
+.duo-contents dl div { padding: 14px 0; border-top: 1px solid var(--cream-bd); }
+.duo-contents dt { margin-bottom: 5px; font: 600 1.24rem/1.26 var(--ff-disp); }
+.duo-contents dt span { color: var(--txt-lt); font: .83rem/1.35 var(--ff-body); white-space: nowrap; }
+.duo-contents dd { color: var(--txt-md); }
+.duo-contents dd a { display: inline-block; margin-top: 8px; }
+@media (max-width: 670px) {
+  .product-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px; }
+  .product-copy h1 { font-size: clamp(1.9rem, 8.5vw, 3.2rem); }
+  .product-copy .sec-label { font-size: .64rem; letter-spacing: .08em; }
+  .product-copy .product-taste { margin-top: 10px; font-size: .88rem; line-height: 1.45; }
+  .product-order .product-add { padding-inline: 10px; font-size: .85rem; }
+  .product-order strong { font-size: 1.75rem; }
+  .product-order .product-unit { display: block; }
+  .product-story { grid-template-columns: minmax(0, 1fr); }
+  .duo-page .product-copy h1 { font-size: clamp(1.75rem, 6.7vw, 3.1rem); }
+  .duo-contents dl { grid-template-columns: minmax(0, 1fr); }
+}

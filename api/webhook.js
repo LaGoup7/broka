@@ -1,4 +1,6 @@
 import Stripe from 'stripe';
+import { Redis } from '@upstash/redis';
+import { acquireOrderLock } from '../order-lock.js';
 import nodemailer from 'nodemailer';
 
 // Vercel : désactive le body parser pour lire le raw body (requis pour la signature Stripe)
@@ -17,6 +19,10 @@ function fmt(cents) {
   return (cents / 100).toFixed(2).replace('.', ',') + ' €';
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function formatDate(ts) {
   return new Date(ts * 1000).toLocaleString('fr-FR', {
     timeZone: 'Europe/Paris',
@@ -33,7 +39,7 @@ function makeTransporter() {
 }
 
 // ── Email fermier ──────────────────────────────────────────────────────────────
-async function sendFarmerEmail(session, lineItems) {
+async function sendFarmerEmail(session, lineItems, testRecipient) {
   const ref            = session.id.slice(-8).toUpperCase();
   const meta           = session.metadata ?? {};
   const customer       = session.customer_details ?? {};
@@ -42,7 +48,7 @@ async function sendFarmerEmail(session, lineItems) {
   const deliveryMethod = meta.delivery_method === 'relay' ? 'Point Relais® Mondial Relay' : 'Domicile — Colissimo';
   const relayPoint     = meta.relay_point || null;
   const homeAddress    = meta.home_address || null;
-  const addressDisplay = homeAddress || [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim(), addr.country].filter(Boolean).join('<br>') || '—';
+  const addressDisplay = homeAddress ? escapeHtml(homeAddress) : [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim(), addr.country].filter(Boolean).map(escapeHtml).join('<br>') || '—';
   const isOversized    = meta.oversized === 'true';
   const weightKg       = meta.total_weight_kg ?? '—';
   const shippingTotal  = session.shipping_cost?.amount_total ?? 0;
@@ -59,7 +65,7 @@ async function sendFarmerEmail(session, lineItems) {
   const relayRow = relayPoint ? `
     <tr>
       <td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">Point relais</td>
-      <td style="color:#c05000;font-weight:700;font-size:13px;">${relayPoint}</td>
+      <td style="color:#c05000;font-weight:700;font-size:13px;">${escapeHtml(relayPoint)}</td>
     </tr>` : '';
 
   const oversizedBanner = isOversized ? `
@@ -99,7 +105,7 @@ async function sendFarmerEmail(session, lineItems) {
     <table style="border-collapse:collapse;margin-bottom:24px;">
       <tr><td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">Nom</td><td style="color:#112015;font-weight:700;font-size:13px;">${customer.name ?? '—'}</td></tr>
       <tr><td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">E-mail</td><td style="font-size:13px;"><a href="mailto:${customer.email}" style="color:#1C3D22;">${customer.email ?? '—'}</a></td></tr>
-      <tr><td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">Téléphone</td><td style="color:#333;font-size:13px;">${customer.phone ?? '—'}</td></tr>
+      <tr><td style="padding:4px 16px 4px 0;color:#666;font-size:13px;">Téléphone</td><td style="color:#333;font-size:13px;">${customer.phone || meta.customer_phone || '—'}</td></tr>
     </table>
     <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A67C30;">Livraison</p>
     <table style="border-collapse:collapse;margin-bottom:24px;">
@@ -128,25 +134,26 @@ async function sendFarmerEmail(session, lineItems) {
     </table>
   </td></tr>
   <tr><td style="background:#112015;padding:20px 40px;text-align:center;">
-    <a href="https://dashboard.stripe.com/payments" style="color:rgba(255,255,255,.6);font-size:11px;letter-spacing:1px;">Voir dans le Dashboard Stripe →</a>
+    <a href="https://dashboard.stripe.com/${testRecipient ? 'test/' : ''}payments" style="color:rgba(255,255,255,.6);font-size:11px;letter-spacing:1px;">Voir dans le Dashboard Stripe →</a>
   </td></tr>
 </table>
 </td></tr></table>
 </body></html>`;
 
-  await makeTransporter().sendMail({
+  const sent = await makeTransporter().sendMail({
     from:    `"BroKa Commandes" <${process.env.GMAIL_USER}>`,
-    to:      'contact@ferme-broka.fr',
+    to:      testRecipient || 'contact@ferme-broka.fr',
     replyTo: customer.email ?? 'contact@ferme-broka.fr',
-    subject: `🛒 Commande #${ref} — ${customer.name ?? 'Client'} — ${fmt(orderTotal)}`,
+    subject: `${testRecipient ? '[Test ferme] ' : ''}Commande #${ref} · ${customer.name ?? 'Client'} · ${fmt(orderTotal)}`,
     html,
   });
+  if (!sent.accepted?.length) throw new Error('Adresse e-mail refusée');
 }
 
 // ── Email client ───────────────────────────────────────────────────────────────
-async function sendCustomerEmail(session, lineItems) {
+async function sendCustomerEmail(session, lineItems, testRecipient) {
   const customer = session.customer_details ?? {};
-  if (!customer.email) return;
+  if (!customer.email && !testRecipient) return;
 
   const ref           = session.id.slice(-8).toUpperCase();
   const meta          = session.metadata ?? {};
@@ -171,10 +178,10 @@ async function sendCustomerEmail(session, lineItems) {
     </tr>`).join('');
 
   const homeAddress = meta.home_address || null;
-  const addrFallback = [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim()].filter(Boolean).join('<br>') || '—';
+  const addrFallback = [shipping.name, addr.line1, addr.line2, ((addr.postal_code || '') + ' ' + (addr.city || '')).trim()].filter(Boolean).map(escapeHtml).join('<br>') || '—';
   const addrBlock = isRelay && relayPoint
-    ? '<strong>Point Relais® Mondial Relay</strong><br>' + relayPoint
-    : (homeAddress || addrFallback);
+    ? '<strong>Point Relais® Mondial Relay</strong><br>' + escapeHtml(relayPoint)
+    : (homeAddress ? escapeHtml(homeAddress) : addrFallback);
 
   const invoiceBtn = invoiceUrl ? `
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;"><tr><td align="center">
@@ -294,13 +301,14 @@ async function sendCustomerEmail(session, lineItems) {
 </td></tr></table>
 </body></html>`;
 
-  await makeTransporter().sendMail({
+  const sent = await makeTransporter().sendMail({
     from:    `"BroKa" <${process.env.GMAIL_USER}>`,
-    to:      customer.email,
+    to:      testRecipient || customer.email,
     replyTo: 'contact@ferme-broka.fr',
-    subject: `✅ Votre commande BroKa #${ref} est confirmée — ${fmt(orderTotal)}`,
+    subject: `${testRecipient ? '[Test] ' : ''}Votre commande BroKa #${ref} est confirmée · ${fmt(orderTotal)}`,
     html,
   });
+  if (!sent.accepted?.length) throw new Error('Adresse e-mail refusée');
 }
 
 // ── Google Sheets ─────────────────────────────────────────────────────────────
@@ -317,7 +325,7 @@ async function appendToGoogleSheets(session, lineItems) {
   const products = lineItems.map(i => i.description + ' x' + i.quantity).join(' | ');
   const address  = isRelay ? (meta.relay_point || '—') : (meta.home_address || '—');
 
-  await fetch(url, {
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -325,7 +333,7 @@ async function appendToGoogleSheets(session, lineItems) {
       ref:      '#' + session.id.slice(-8).toUpperCase(),
       customer: customer.name ?? '—',
       email:    customer.email ?? '—',
-      phone:    customer.phone ?? '—',
+      phone:    customer.phone || meta.customer_phone || '—',
       delivery: isRelay ? 'Point Relais' : 'Domicile',
       address,
       products,
@@ -335,46 +343,73 @@ async function appendToGoogleSheets(session, lineItems) {
       weight:   meta.total_weight_kg ?? '—',
     }),
   });
+  if (!response.ok) throw new Error('Export Google Sheets indisponible');
 }
 
 // ── Handler principal ──────────────────────────────────────────────────────────
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
-  const rawBody = await getRawBody(req);
-  const sig     = req.headers['stripe-signature'];
-
-  let event;
-  try {
-    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-    event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET);
-  } catch (err) {
-    console.error('Webhook signature invalide:', err.message);
-    return res.status(400).json({ error: `Signature invalide: ${err.message}` });
+  const { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, KV_REST_API_URL, KV_REST_API_TOKEN } = process.env;
+  const preview = process.env.VERCEL_ENV === 'preview';
+  const testRecipient = preview ? process.env.BROKA_TEST_EMAIL?.trim() : undefined;
+  if (!STRIPE_SECRET_KEY || !STRIPE_WEBHOOK_SECRET || (preview && !testRecipient)) {
+    return res.status(503).json({ error: 'Notifications indisponibles dans cet environnement.' });
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const stripe  = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const stripe = new Stripe(STRIPE_SECRET_KEY);
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(await getRawBody(req), req.headers['stripe-signature'], STRIPE_WEBHOOK_SECRET);
+  } catch {
+    return res.status(400).json({ error: 'Signature Stripe invalide.' });
+  }
+
+  if (event.livemode === preview) return res.status(400).json({ error: 'Mode Stripe inattendu.' });
+  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
+    return res.status(200).json({ received: true });
+  }
+  if (!KV_REST_API_URL || !KV_REST_API_TOKEN) {
+    return res.status(503).json({ error: 'Suivi des notifications indisponible.' });
+  }
+
+  const kv = new Redis({ url: KV_REST_API_URL, token: KV_REST_API_TOKEN });
+  const orderKey = `broka:order-notifications:${event.data.object.id}`;
+  const lockKey = `${orderKey}:lock`;
+  let releaseLock;
+  try {
+    releaseLock = await acquireOrderLock(kv, lockKey);
+    if (!releaseLock) return res.status(503).json({ error: 'Commande en cours de traitement.' });
+
     const session = await stripe.checkout.sessions.retrieve(event.data.object.id, {
       expand: ['line_items', 'invoice'],
     });
-    const lineItems = session.line_items?.data ?? [];
-
-    // Email fermier — critique : si échec, on renvoie 500 pour que Stripe retente
-    await sendFarmerEmail(session, lineItems);
-
-    // Email client — attendu ; erreur logguée sans renvoyer 500 (évite double email fermier)
-    try {
-      await sendCustomerEmail(session, lineItems);
-    } catch (err) {
-      console.error('Email client non envoyé:', err.message);
+    if (session.status !== 'complete' || session.payment_status !== 'paid' || session.mode !== 'payment') {
+      return res.status(200).json({ received: true });
     }
 
-    // Google Sheets — non bloquant
-    appendToGoogleSheets(session, lineItems).catch(err =>
-      console.error('GSheets non écrit:', err.message)
-    );
-  }
+    const items = session.line_items?.data ?? [];
+    const tasks = {
+      client: () => sendCustomerEmail(session, items, testRecipient),
+      ferme: () => sendFarmerEmail(session, items, testRecipient),
+    };
+    if (!preview && process.env.APPS_SCRIPT_URL) tasks.export = () => appendToGoogleSheets(session, items);
 
-  return res.status(200).json({ received: true });
+    const completed = await kv.hgetall(orderKey) ?? {};
+    const outcomes = await Promise.allSettled(Object.entries(tasks).map(async ([name, send]) => {
+      if (completed[name]) return;
+      await send();
+      await kv.hset(orderKey, { [name]: new Date().toISOString() });
+    }));
+    if (outcomes.some(outcome => outcome.status === 'rejected')) {
+      console.error('Échec de notification pour la commande', session.id.slice(-8));
+      return res.status(503).json({ error: 'Notifications à réessayer.' });
+    }
+    return res.status(200).json({ received: true });
+  } catch (error) {
+    console.error('Traitement Stripe indisponible:', error.code ?? error.name);
+    return res.status(503).json({ error: 'Commande à réessayer.' });
+  } finally {
+    if (releaseLock) await releaseLock();
+  }
 }

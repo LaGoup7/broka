@@ -3,6 +3,7 @@ import { Redis } from '@upstash/redis';
 import nodemailer from 'nodemailer';
 
 function verifySessionCookie(req, secret) {
+  if (!secret) return null;
   try {
     const raw   = req.headers.cookie ?? '';
     const match = raw.split(';').find(c => c.trim().startsWith('bk_session='));

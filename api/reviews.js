@@ -2,10 +2,8 @@ import { Redis }     from '@upstash/redis';
 import nodemailer   from 'nodemailer';
 import { randomUUID } from 'crypto';
 
-const redis = new Redis({
-  url:   process.env.KV_REST_API_URL,
-  token: process.env.KV_REST_API_TOKEN,
-});
+const { KV_REST_API_URL: url, KV_REST_API_TOKEN: token } = process.env;
+const redis = url && token ? new Redis({ url, token }) : null;
 
 const CORS_ALLOWED = ['https://ferme-broka.fr', 'https://www.ferme-broka.fr'];
 
@@ -49,7 +47,7 @@ async function handlePost(req, res) {
   const safeProd   = String(product ?? '').trim().slice(0, 100) || null;
 
   if (!safeName)                        return res.status(400).json({ error: 'Prénom requis.' });
-  if (safeRating < 1 || safeRating > 5) return res.status(400).json({ error: 'Note invalide.' });
+  if (!Number.isInteger(safeRating) || safeRating < 1 || safeRating > 5) return res.status(400).json({ error: 'Note invalide.' });
   if (safeText.length < 20)             return res.status(400).json({ error: 'Avis trop court (20 caractères minimum).' });
 
   const review = {
@@ -67,9 +65,11 @@ async function handlePost(req, res) {
   }
 
   // Email de modération à Rémi
-  await sendModerationEmail(review).catch(e =>
-    console.error('Email modération non envoyé:', e.message)
-  );
+  if (process.env.VERCEL_ENV !== 'preview') {
+    await sendModerationEmail(review).catch(e =>
+      console.error('Email modération non envoyé:', e.message)
+    );
+  }
 
   return res.status(201).json({ ok: true });
 }
@@ -136,6 +136,8 @@ async function sendModerationEmail(review) {
 export default async function handler(req, res) {
   setCors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
+  if (!redis && req.method === 'GET') return res.status(200).json({ reviews: [] });
+  if (!redis && req.method === 'POST') return res.status(503).json({ error: 'Le formulaire est temporairement indisponible.' });
   if (req.method === 'GET')     return handleGet(res);
   if (req.method === 'POST')    return handlePost(req, res);
   return res.status(405).end();

@@ -2,6 +2,10 @@
   "crons": [
     { "path": "/api/cron", "schedule": "0 7 * * *" }
   ],
+  "rewrites": [
+    { "source": "/vinaigre-de-cidre-bio-50-cl", "destination": "/vinaigre-de-cidre-bio-50-cl.html" },
+    { "source": "/duo-sagar-ozpina-xipister", "destination": "/duo-sagar-ozpina-xipister.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -12,8 +16,5 @@
         { "key": "X-XSS-Protection",         "value": "1; mode=block" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/((?!api/|mr-widget\\.html).*)", "destination": "/index.html" }
   ]
 }

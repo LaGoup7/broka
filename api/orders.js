@@ -1,8 +1,11 @@
 import Stripe from 'stripe';
+import { Redis } from '@upstash/redis';
+import { acquireOrderLock } from '../order-lock.js';
 import nodemailer from 'nodemailer';
 import { createHmac, timingSafeEqual } from 'crypto';
 
 function verifySessionCookie(req, secret) {
+  if (!secret) return null;
   try {
     const raw  = req.headers.cookie ?? '';
     const match = raw.split(';').find(c => c.trim().startsWith('bk_session='));
@@ -23,6 +26,10 @@ function verifySessionCookie(req, secret) {
   } catch { return null; }
 }
 
+function esc(value) {
+  return String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
 function makeTransporter() {
   return nodemailer.createTransport({
     service: 'gmail',
@@ -30,9 +37,10 @@ function makeTransporter() {
   });
 }
 
-async function sendShippingEmail(session, trackingNumber) {
+async function sendShippingEmail(session, trackingNumber, testRecipient) {
   const customer = session.customer_details ?? {};
-  if (!customer.email) return;
+  const to = testRecipient || customer.email;
+  if (!to) throw new Error('Adresse client manquante');
 
   const meta      = session.metadata ?? {};
   const ref       = '#' + session.id.slice(-8).toUpperCase();
@@ -40,8 +48,8 @@ async function sendShippingEmail(session, trackingNumber) {
   const relayPoint = meta.relay_point || null;
   const homeAddress = meta.home_address || null;
   const addrBlock = isRelay && relayPoint
-    ? '<strong>Point Relais® Mondial Relay</strong><br>' + relayPoint
-    : (homeAddress || '—');
+    ? '<strong>Point Relais® Mondial Relay</strong><br>' + esc(relayPoint)
+    : esc(homeAddress || '—');
   const delivMode = isRelay ? 'Point Relais® Mondial Relay' : 'Domicile — Colissimo';
   const base      = 'https://ferme-broka.fr';
 
@@ -131,13 +139,14 @@ async function sendShippingEmail(session, trackingNumber) {
 </td></tr></table>
 </body></html>`;
 
-  await makeTransporter().sendMail({
+  const sent = await makeTransporter().sendMail({
     from:    `"BroKa" <${process.env.GMAIL_USER}>`,
-    to:      customer.email,
+    to,
     replyTo: 'contact@ferme-broka.fr',
-    subject: `📦 Votre commande BroKa ${ref} est en route !`,
+    subject: `${testRecipient ? '[Test] ' : ''}📦 Votre commande BroKa ${ref} est en route !`,
     html,
   });
+  if (!sent.accepted?.length) throw new Error('Adresse e-mail refusée');
 }
 
 export default async function handler(req, res) {
@@ -145,29 +154,59 @@ export default async function handler(req, res) {
   const cookieUser = verifySessionCookie(req, adminKey);
   if (!cookieUser) return res.redirect(302, '/api/login');
 
-  const stripe      = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const preview = process.env.VERCEL_ENV === 'preview';
+  const key = process.env.STRIPE_SECRET_KEY ?? '';
+  const keyMode = preview ? /^(?:sk|rk)_test_/ : /^(?:sk|rk)_live_/;
+  if (!keyMode.test(key)) return res.status(503).send('La gestion des commandes est indisponible.');
+  res.setHeader('Cache-Control', 'no-store');
+  const stripe = new Stripe(key);
   const currentUser = cookieUser;
+  const isPaidOrder = session => session.status === 'complete' && session.payment_status === 'paid' && session.mode === 'payment' && session.livemode !== preview;
 
   // ── POST : confirmer expédition ────────────────────────────────────────────
   if (req.method === 'POST') {
     const { mark, tracking } = req.body ?? {};
-    if (mark) {
-      const trackingNum = String(tracking ?? '').trim();
-      await stripe.checkout.sessions.update(mark, {
-        metadata: {
-          processed:       'true',
-          processed_at:    new Date().toISOString(),
-          tracking_number: trackingNum,
-        },
-      });
-      const session = await stripe.checkout.sessions.retrieve(mark, { expand: ['line_items'] });
-      try {
-        await sendShippingEmail(session, trackingNum || null);
-      } catch (err) {
-        console.error('Email expédition non envoyé:', err.message);
-      }
+    if (!mark) return res.redirect(302, '/api/orders');
+    const input = typeof tracking === 'string' ? tracking.trim().replace(/\s+/g, '').toUpperCase() : '';
+    if (input && !/^[A-Z0-9-]{5,64}$/.test(input)) {
+      return res.status(400).send('Vérifiez le numéro de suivi du colis.');
     }
-    return res.redirect(302, '/api/orders');
+    const { KV_REST_API_URL, KV_REST_API_TOKEN, BROKA_TEST_EMAIL } = process.env;
+    const testRecipient = preview ? BROKA_TEST_EMAIL?.trim() : undefined;
+    if (!KV_REST_API_URL || !KV_REST_API_TOKEN || (preview && !testRecipient)) {
+      return res.status(503).send('Les notifications d’expédition sont indisponibles.');
+    }
+
+    const kv = new Redis({ url: KV_REST_API_URL, token: KV_REST_API_TOKEN });
+    let releaseLock;
+    try {
+      releaseLock = await acquireOrderLock(kv, `broka:shipping:${mark}:lock`);
+      if (!releaseLock) return res.status(409).send('Expédition en cours de traitement.');
+      const session = await stripe.checkout.sessions.retrieve(mark);
+      if (!isPaidOrder(session)) return res.status(400).send('Cette commande ne peut pas être expédiée.');
+
+      const meta = session.metadata ?? {};
+      if (meta.processed === 'true' && meta.shipping_email_status !== 'pending') {
+        return res.redirect(302, '/api/orders');
+      }
+
+      const trackingNum = input || meta.tracking_number || '';
+      const state = {
+        processed: 'true',
+        processed_at: meta.processed_at || new Date().toISOString(),
+        tracking_number: trackingNum,
+        shipping_email_status: 'pending',
+      };
+      await stripe.checkout.sessions.update(mark, { metadata: state });
+      await sendShippingEmail(session, trackingNum || null, testRecipient);
+      await stripe.checkout.sessions.update(mark, { metadata: { shipping_email_status: 'sent' } });
+      return res.redirect(302, '/api/orders');
+    } catch (error) {
+      console.error('Notification d’expédition à vérifier:', error.code ?? error.name);
+      return res.redirect(302, '/api/orders?notification=error');
+    } finally {
+      if (releaseLock) await releaseLock();
+    }
   }
 
   // ── Page de confirmation d'expédition ──────────────────────────────────────
@@ -175,6 +214,7 @@ export default async function handler(req, res) {
     const session = await stripe.checkout.sessions.retrieve(req.query.confirm, {
       expand: ['line_items'],
     });
+    if (!isPaidOrder(session)) return res.status(400).send('Cette commande ne peut pas être expédiée.');
     const c       = session.customer_details ?? {};
     const meta    = session.metadata ?? {};
     const isRelay = meta.delivery_method === 'relay';
@@ -225,7 +265,9 @@ export default async function handler(req, res) {
     </div>
   </div>
   <div class="wrap">
-    <p style="margin-bottom:16px;font-size:.85rem;color:#666;">Vérifiez les informations puis confirmez l'expédition. Un email sera envoyé au client.</p>
+    <p style="margin-bottom:16px;font-size:.85rem;color:#666;">${preview
+      ? 'Commande Stripe de test. L’e-mail sera envoyé uniquement à l’adresse de test configurée.'
+      : 'Vérifiez les informations avant d’envoyer la notification d’expédition.'}</p>
     <div class="card" style="margin-bottom:16px;">
       <div class="card-title">Commande ${ref}</div>
       <div class="card-body">
@@ -244,12 +286,12 @@ export default async function handler(req, res) {
       <input type="hidden" name="mark" value="${session.id}">
       <div class="tracking-wrap">
         <label>Numéro de suivi <span style="font-weight:400;color:#bbb;">(optionnel)</span></label>
-        <input type="text" name="tracking" placeholder="${isRelay ? 'Ex: 12345678 (Mondial Relay)' : 'Ex: 2C12345678901 (Colissimo)'}" autocomplete="off">
+        <input type="text" name="tracking" value="${esc(meta.tracking_number)}" maxlength="64" placeholder="${isRelay ? 'Ex: 12345678 (Mondial Relay)' : 'Ex: 2C12345678901 (Colissimo)'}" autocomplete="off">
         <p class="hint">Laissez vide si vous ne l'avez pas encore. L'email partira quand même.</p>
       </div>
       <div class="actions">
         <a href="/api/orders" class="btn-cancel">← Annuler</a>
-        <button type="submit" class="btn-confirm">✉️ Expédier et notifier le client</button>
+        <button type="submit" class="btn-confirm">${meta.processed === 'true' ? 'Renvoyer la notification' : 'Confirmer l’expédition et notifier'}</button>
       </div>
     </form>
   </div>
@@ -291,14 +333,14 @@ export default async function handler(req, res) {
         return [
           new Date(s.created*1000).toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),
           '#'+s.id.slice(-8).toUpperCase(),
-          c.name??'', c.email??'', c.phone??'',
+          c.name??'', c.email??'', c.phone || m.customer_phone || '',
           m.delivery_method==='relay'?'Point Relais':m.delivery_method==='home'?'Domicile':'—',
           addr, products,
           ((tot-ship)/100).toFixed(2), (ship/100).toFixed(2), (tot/100).toFixed(2),
-          m.processed==='true'?'Traité':'En attente',
+          m.processed==='true'?'Traité':'En attente', m.tracking_number || '',
         ].map(esc).join(',');
       });
-    const header = '"Date","Référence","Nom","Email","Téléphone","Mode livraison","Adresse","Produits","Sous-total","Port","Total","Statut"';
+    const header = '"Date","Référence","Nom","Email","Téléphone","Mode livraison","Adresse","Produits","Sous-total","Port","Total","Statut","Numéro de suivi"';
     const csv = '﻿' + header + '\r\n' + csvRows.join('\r\n');
     const date = new Date().toISOString().slice(0,10);
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -326,9 +368,6 @@ export default async function handler(req, res) {
     .filter(s => s.payment_status === 'paid' && !isRefunded(s))
     .sort((a, b) => b.created - a.created);
 
-  function esc(s) {
-    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  }
   function fmt(cents) { return (cents / 100).toFixed(2).replace('.', ',') + ' €'; }
   function fmtDate(ts) {
     return new Date(ts * 1000).toLocaleString('fr-FR', {
@@ -402,10 +441,18 @@ export default async function handler(req, res) {
         })
       : null;
 
+    const tracking = meta.tracking_number
+      ? `<span style="font-size:.82em">Suivi ${esc(meta.tracking_number)}</span>`
+      : '';
+    const retry = meta.shipping_email_status === 'pending'
+      ? `<a href="/api/orders?confirm=${s.id}">Renvoyer la notification</a>`
+      : '';
     const statusCell = isProcessed
       ? `<span style="display:inline-flex;flex-direction:column;align-items:center;background:#e8f5e9;color:#2e7d32;
                       padding:5px 12px;border-radius:20px;font-size:.82em;font-weight:700;gap:2px;">
-           <span>✓ Traité</span>
+           <span>✓ Expédié</span>
+           ${tracking}
+           ${retry}
            ${processedAt ? `<span style="font-size:.75em;font-weight:400;color:#4caf50;white-space:nowrap;">${processedAt}</span>` : ''}
          </span>`
       : `<a href="/api/orders?confirm=${s.id}"
@@ -425,7 +472,7 @@ export default async function handler(req, res) {
       <td>
         <strong>${esc(customer.name)}</strong><br>
         <a href="mailto:${esc(customer.email)}" style="color:#1C3D22;font-size:.85em">${esc(customer.email)}</a><br>
-        <span style="color:#777;font-size:.85em">${esc(customer.phone)}</span>
+        <span style="color:#777;font-size:.85em">${esc(customer.phone || meta.customer_phone)}</span>
       </td>
       <td>${delivBadge}<br><span style="font-size:.85em;color:#333;line-height:1.5;">${esc(address)}</span></td>
       <td style="font-size:.85em;color:#444;line-height:1.7">${products}</td>
@@ -453,7 +500,7 @@ export default async function handler(req, res) {
           <span>
             <strong>${esc(customer.name)}</strong><br>
             <a href="mailto:${esc(customer.email)}" style="color:#1C3D22;">${esc(customer.email)}</a><br>
-            <span style="color:#888;">${esc(customer.phone)}</span>
+            <span style="color:#888;">${esc(customer.phone || meta.customer_phone)}</span>
           </span>
         </div>
         <div class="card-row">
@@ -605,6 +652,8 @@ export default async function handler(req, res) {
     </div>
   </div>
   <div class="container">
+    ${preview ? '<p role="status">Mode test Stripe</p>' : ''}
+    ${req.query.notification === 'error' ? '<p role="alert">La notification d’expédition n’a pas été confirmée. Vérifiez le statut de la commande avant de réessayer.</p>' : ''}
     <div class="toolbar">
       <input type="text" id="search" placeholder="Rechercher…" oninput="filterAll(this.value)">
       <a href="/api/orders" class="btn-refresh">↻ Actualiser</a>

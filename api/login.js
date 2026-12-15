@@ -43,8 +43,8 @@ async function clearLoginBlock(ip) {
   } catch {}
 }
 
-function loginPage(error = false, blocked = false) {
-  const msg = blocked
+function loginPage(error = false, blocked = false, unavailable = false) {
+  const msg = unavailable ? 'L’accès à la gestion n’est pas configuré dans cet environnement.' : blocked
     ? 'Trop de tentatives. Réessayez dans 15 minutes.'
     : 'Identifiant ou mot de passe incorrect';
   return `<!DOCTYPE html>
@@ -81,16 +81,16 @@ function loginPage(error = false, blocked = false) {
       <h1>BroKa</h1>
     </div>
     <form class="form" method="POST" action="/api/login">
-      ${(error || blocked) ? `<div class="error">${msg}</div>` : ''}
+      ${(error || blocked || unavailable) ? `<div class="error">${msg}</div>` : ''}
       <div class="field">
         <label>Identifiant</label>
-        <input type="text" name="username" autocomplete="username" autofocus required ${blocked ? 'disabled' : ''}>
+        <input type="text" name="username" autocomplete="username" autofocus required ${(blocked || unavailable) ? 'disabled' : ''}>
       </div>
       <div class="field">
         <label>Mot de passe</label>
-        <input type="password" name="password" autocomplete="current-password" required ${blocked ? 'disabled' : ''}>
+        <input type="password" name="password" autocomplete="current-password" required ${(blocked || unavailable) ? 'disabled' : ''}>
       </div>
-      <button class="btn" type="submit" ${blocked ? 'disabled' : ''}>Se connecter →</button>
+      <button class="btn" type="submit" ${(blocked || unavailable) ? 'disabled' : ''}>Se connecter →</button>
     </form>
     <div class="footer">Admin · Ferme Goyhenetxea</div>
   </div>
@@ -104,6 +104,11 @@ export default async function handler(req, res) {
   if (req.method === 'GET' && req.query.logout === '1') {
     res.setHeader('Set-Cookie', 'bk_session=; HttpOnly; Secure; SameSite=Lax; Path=/api; Max-Age=0');
     return res.redirect(302, '/api/login');
+  }
+
+  if (!adminKey || !(process.env.ADMIN_PASS_REMI?.trim() || process.env.ADMIN_PASS_OLIVIER?.trim())) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    return res.status(503).send(loginPage(false, false, true));
   }
 
   if (req.method === 'POST') {
