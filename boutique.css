@@ -137,28 +137,10 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
   box-shadow: 0 13px 34px rgba(80,61,23,.17);
 }
 .hero-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 45% center; }
-.hero-editorial {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px);
-  padding-bottom: clamp(22px, 3vw, 34px);
+.shop-nav {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(18px, 3vw, 34px); padding: 4px; background: var(--green-deep); border-radius: var(--r-md);
 }
-.hero-editorial-link {
-  display: grid; grid-template-columns: clamp(88px, 12vw, 152px) minmax(0, 1fr);
-  align-items: center; gap: clamp(12px, 2vw, 24px); padding-right: clamp(10px, 2vw, 20px);
-  overflow: hidden; color: var(--green-deep); background: var(--white);
-  border: 1px solid var(--cream-bd); border-radius: var(--r-md);
-  text-decoration: none;
-}
-.hero-editorial-link:hover strong { color: var(--basque); text-decoration: underline; text-underline-offset: .22em; }
-.hero-editorial-link img { display: block; width: 100%; height: 100%; min-height: 88px; object-fit: cover; }
-.hero-editorial-link:first-child img { object-position: center 63%; }
-.hero-editorial-copy { display: grid; gap: 5px; padding-block: 10px; }
-.hero-editorial-copy strong { font: 600 clamp(1.02rem, 2vw, 1.45rem)/1.14 var(--ff-disp); }
-.hero-editorial-copy span { color: var(--txt-lt); font-size: .84rem; line-height: 1.4; }
-@media (max-width: 650px) {
-  .hero-editorial { grid-template-columns: minmax(0, 1fr); }
-}
-.shop-nav { background: var(--green-deep); }
-.shop-nav .container { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: 4px; }
 .shop-nav a {
   display: grid; justify-content: center; align-content: center; gap: 2px;
   text-align: center; min-height: 54px; color: var(--white);
@@ -168,7 +150,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .shop-nav a + a { border-left: 1px solid rgba(255,255,255,.17); }
 .shop-nav a:hover { color: var(--brown-lt); background: rgba(255,255,255,.055); }
 .shop-nav a span { font-family: var(--ff-body); font-size: .78rem; color: #eaddc2; font-weight: 400; }
-@media (min-width: 520px) { .shop-nav .container { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (min-width: 520px) { .shop-nav { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (max-width: 519px) {
   .shop-nav a:nth-child(3) { border-left: none; }
   .shop-nav a:nth-child(n + 3) { border-top: 1px solid rgba(255,255,255,.17); }
@@ -213,7 +195,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 }
 
 /* Bouteille et catalogue */
-#produits { background: var(--cream); }
+#produits { padding-top: clamp(24px, 3.5vw, 48px); background: var(--cream); border-top: 1px solid var(--cream-bd); }
 .shop-heading { margin-bottom: clamp(20px, 3vw, 38px); }
 .shop-subheading {
   margin: clamp(42px, 6vw, 72px) 0 19px; padding-bottom: 13px;
