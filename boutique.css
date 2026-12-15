@@ -460,6 +460,15 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .cart-close:hover { background: var(--cream-dark); }
 .cart-foot { background: var(--cream); }
 .cart-row.total { border-top: 1px solid var(--cream-bd); margin-top: 12px; padding-top: 12px; }
+.cart-bottle-offer {
+  margin: 14px 0; padding: 14px; scroll-margin-block: 8px;
+  color: var(--green-deep); background: var(--cream); border: 1px solid var(--cream-bd); border-radius: var(--r-md);
+}
+.cart-bottle-offer h4 { margin: 0; font: 600 1.15rem/1.2 var(--ff-disp); }
+.cart-bottle-offer p { margin: 5px 0 9px; color: var(--txt-md); font-size: .83rem; }
+.cart-bottle-offer .btn { padding: 8px 13px; }
+.cart-bottle-offer .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.duo-offre h4 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 footer { background: #08281f; }
 .footer-logo { display: flex; align-items: center; gap: 12px; }
 .footer-motto, .footer-txt, .footer-links a, .footer-badge { color: #d9dece; }

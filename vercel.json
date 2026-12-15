@@ -3,7 +3,8 @@
     { "path": "/api/cron", "schedule": "0 7 * * *" }
   ],
   "rewrites": [
-    { "source": "/vinaigre-de-cidre-bio-50-cl", "destination": "/vinaigre-de-cidre-bio-50-cl.html" }
+    { "source": "/vinaigre-de-cidre-bio-50-cl", "destination": "/vinaigre-de-cidre-bio-50-cl.html" },
+    { "source": "/duo-sagar-ozpina-xipister", "destination": "/duo-sagar-ozpina-xipister.html" }
   ],
   "headers": [
     {

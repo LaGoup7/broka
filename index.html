@@ -1289,6 +1289,11 @@
   <div class="cart-body" id="cart-body">
     <div class="cart-empty" id="cart-empty">Votre panier est vide</div>
     <div id="cart-items"></div>
+    <section class="cart-bottle-offer" id="cart-bottle-offer" aria-labelledby="cart-bottle-offer-title" hidden>
+      <h4 id="cart-bottle-offer-title">Deux bouteilles de Sagar Ozpina</h4>
+      <p><strong id="cart-bottle-offer-price"></strong> livrées en France métropolitaine</p>
+      <button class="btn btn-duo" id="cart-bottle-offer-button" type="button">Passer à 2 bouteilles</button>
+    </section>
   </div>
   <div class="cart-foot" id="cart-foot" style="display:none">
     <div class="cart-row"><span>Sous-total</span><span id="cart-subtotal">0 €</span></div>
@@ -1331,7 +1336,7 @@
         <div class="hero-offer hero-offer--duo">
           <img src="images/duo-sagar-xipister-studio.webp" alt="" width="760" height="570" decoding="async">
           <div class="hero-duo-copy">
-            <a href="#duo-decouverte">Sagar Ozpina + Xipister</a>
+            <a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a>
             <p>Vinaigre du verger et sauce pour les grillades.</p>
           </div>
           <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> livré</p>
@@ -1404,7 +1409,7 @@
             <img src="images/duo-sagar-xipister-studio.webp" alt="Les deux bouteilles BroKa de 50 cl, Xipister et Sagar Ozpina" width="760" height="570" loading="lazy" decoding="async">
           </a>
           <div class="duo-offre-body">
-            <h4 id="titre-duo">Sagar Ozpina + Xipister</h4>
+            <h4 id="titre-duo"><a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a></h4>
             <p>Le vinaigre du verger pour vos vinaigrettes, le Xipister pour les grillades et les légumes à la plancha. Deux bouteilles de 50 cl.</p>
             <p class="duo-prix"><strong data-duo-price="total">49 €</strong> livré par Colissimo</p>
             <p class="duo-precisions"><span data-duo-price="subtotal">36 €</span> de produits + <span data-duo-price="shipping">13 €</span> de port pour le duo seul, en France métropolitaine.</p>
@@ -2181,6 +2186,7 @@
     pack_prestige:         { name: 'Le Coffret BroKa',                      price: 58.80 },
   };
   const DISCOVERY_DUO_KEYS = ['vinaigre_500', 'xipister'];
+  const BOTTLE_PAIR_KEYS = ['vinaigre_500', 'vinaigre_500'];
 
   // ── Règles produits complémentaires ──
   // Guindillas et Noisettes : panier minimum 39 € (total panier produits hors port)
@@ -2207,6 +2213,7 @@
   const cartCloseButton = cartDrawer.querySelector('.cart-close');
   const cartBackground = document.querySelectorAll('.skip-link, #site-header, #contenu, footer, .wa-fab');
   const cartBody = document.getElementById('cart-body');
+  const bottlePairOffer = document.getElementById('cart-bottle-offer');
   const checkoutError = document.getElementById('checkout-error');
   const payButton = document.getElementById('dlv-confirm-btn');
 
@@ -2256,6 +2263,16 @@
     DISCOVERY_DUO_KEYS.forEach(incrementCartItem);
     refreshCartAfterAdd('✓ Duo Sagar Ozpina + Xipister ajouté', true);
   }
+
+  function canAddSecondBottle() {
+    return cart.length === 1 && cart[0].key === 'vinaigre_500' && Number(cart[0].qty) === 1;
+  }
+
+  document.getElementById('cart-bottle-offer-button').addEventListener('click', () => {
+    if (!canAddSecondBottle()) return;
+    changeQty('vinaigre_500', 1);
+    document.getElementById('cart-checkout-btn').focus();
+  });
 
   // (fonctions slider noisettes supprimées — remplacées par sélecteur 250 g / 500 g)
 
@@ -2348,6 +2365,7 @@
     const activeControl = items.contains(document.activeElement) ? document.activeElement : null;
     empty.style.display = cart.length === 0 ? 'block' : 'none';
     foot.style.display  = cart.length > 0   ? 'block' : 'none';
+    bottlePairOffer.hidden = !canAddSecondBottle();
 
     items.innerHTML = cart.map(item => {
       const p         = CATALOG[item.key];
@@ -2842,14 +2860,19 @@
   });
 
   // Init
-  const duoSubtotal = DISCOVERY_DUO_KEYS.reduce((sum, key) => sum + Math.round(CATALOG[key].price * 100), 0);
-  const duoWeight = DISCOVERY_DUO_KEYS.reduce((sum, key) => sum + PARCEL_WEIGHTS_GRAMS[key], 0);
-  const duoShipping = colissimoShippingCents(duoWeight);
-  const duoPrices = { subtotal: duoSubtotal, shipping: duoShipping, total: duoSubtotal + duoShipping };
+  function getOfferPrices(keys) {
+    const subtotal = keys.reduce((sum, key) => sum + Math.round(CATALOG[key].price * 100), 0);
+    const weight = keys.reduce((sum, key) => sum + PARCEL_WEIGHTS_GRAMS[key], 0);
+    const shipping = colissimoShippingCents(weight);
+    return { subtotal, shipping, total: subtotal + shipping };
+  }
+
+  const duoPrices = getOfferPrices(DISCOVERY_DUO_KEYS);
   const formatOfferPrice = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
   document.querySelectorAll('[data-duo-price]').forEach(element => {
     element.textContent = formatOfferPrice.format(duoPrices[element.dataset.duoPrice] / 100);
   });
+  document.getElementById('cart-bottle-offer-price').textContent = formatOfferPrice.format(getOfferPrices(BOTTLE_PAIR_KEYS).total / 100);
   renderCart();
   updateCartBtn();
 
@@ -2862,6 +2885,7 @@
     // La boutique reste accessible si le navigateur bloque le stockage de session.
   }
   if (requestedCartAction === 'vinaigre_500') addToCart('vinaigre_500', { openDrawer: true });
+  if (requestedCartAction === 'discovery_duo') addDiscoveryDuo();
   if (requestedCartAction === 'open') openCart();
   confirmReturnedPayment();
   loadApprovedReviews();
