@@ -182,3 +182,10 @@
 @media(prefers-reduced-motion:reduce) {
   .mnav,.mnav-link,.mnav-overlay,.cart-drawer,.cart-overlay { transition:none; }
 }
+
+/* Le fond du packshot est à 247/255. Le ramener au blanc avant
+   la fusion avec le fond de la carte, sans couper l’ombre du pot. */
+.prod-img img[src$="/poudre_de_guindillas.webp"],
+.cart-photo[src$="/poudre_de_guindillas.webp"] {
+  filter: brightness(1.034);
+}
