@@ -113,9 +113,8 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 }
 .hero-offer a:hover { color: var(--basque); }
 .hero-offer p, .hero-shipping { color: var(--txt-lt); font-size: .82rem; line-height: 1.45; }
-.hero-bottle-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 9px; margin-top: 2px; }
+.hero-bottle-price { margin-top: 2px; }
 .hero-bottle-price strong { color: var(--green-deep); font: 600 1.5rem/1.1 var(--ff-disp); }
-.hero-bottle-price span { font-weight: 600; }
 .hero-offer .btn { padding: 8px 14px; white-space: nowrap; }
 .hero-offer--duo {
   grid-template-columns: auto minmax(0,1fr) auto; gap: 3px 13px;
@@ -140,7 +139,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .hero-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 45% center; }
 .hero-recipe { padding-block: 0 clamp(22px,3vw,34px); }
 .hero-recipe-link {
-  display: grid; grid-template-columns: clamp(75px,17vw,138px) minmax(0,1fr) auto;
+  display: grid; grid-template-columns: clamp(75px,17vw,138px) minmax(0,1fr);
   align-items: center; gap: clamp(9px,2.4vw,27px); padding-right: clamp(10px,2.4vw,25px);
   overflow: hidden; color: var(--green-deep); background: var(--white);
   border: 1px solid var(--cream-bd); border-radius: var(--r-md);
@@ -150,7 +149,6 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .hero-recipe-copy { display: grid; gap: 3px; padding-block: 7px; }
 .hero-recipe-copy strong { font: 600 clamp(1.02rem,2.6vw,1.58rem)/1.15 var(--ff-disp); }
 .hero-recipe-copy span { color: var(--txt-lt); font-size: clamp(.76rem,1.6vw,.91rem); line-height: 1.35; }
-.hero-recipe-arrow { font-size: 1.22rem; }
 .shop-nav { background: var(--green-deep); }
 .shop-nav .container { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: 4px; }
 .shop-nav a {
@@ -247,6 +245,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
 .sagar-product-price strong { font-size: clamp(2rem,4vw,2.8rem); font-weight: 600; }
 .sagar-product-price span { color: var(--txt-lt); font-size: .84rem; }
 .sagar-product-details > div { grid-template-columns: minmax(76px,.31fr) minmax(0,1fr); }
+.sagar-product-actions { margin-top: 13px; }
 .sagar-product-actions .btn { padding-inline: 19px; background: var(--green-deep); }
 .sagar-product-actions .btn:hover { background: var(--green-mid); }
 .sagar-product-recipe { display: inline-flex; align-items: center; min-height: 44px; }
@@ -278,7 +277,6 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
   .sagar-product-buy .sec-label { font-size: .68rem; }
   .sagar-product-buy h3 { font-size: clamp(1.55rem,4.25vw,2.4rem); line-height: 1.04; }
   .sagar-product-price { margin-top: 6px; flex-wrap: wrap; gap: 1px 5px; }
-  .sagar-product-delivery { font-size: .8rem; line-height: 1.4; }
   .sagar-product-actions .btn { width: 100%; font-size: .83rem; padding-inline: 8px; }
   .sagar-product-photo a { text-align: center; font-size: .74rem; padding-inline: 3px; }
   .sagar-product-story { margin-top: 0; }
@@ -385,7 +383,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.038em; }
   object-fit: cover; object-position: center 57%;
 }
 .verger-closeup > span {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  display: flex; align-items: center;
   min-height: 48px; padding: 9px 16px; font-size: .9rem; font-weight: 700;
 }
 .verger-closeup:hover > span { color: var(--basque); }

@@ -348,7 +348,6 @@
     .sagar-product-details dt { font-weight: 700; color: var(--green-deep); }
     .sagar-product-price { display: flex; align-items: baseline; gap: 9px; color: var(--txt-md); }
     .sagar-product-price strong { font: 700 2rem/1.2 var(--ff-disp); color: var(--green-deep); }
-    .sagar-product-delivery { font-size: .86rem; margin: 5px 0 15px; }
     .sagar-product-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
     .sagar-product-actions .btn { white-space: normal; text-align: center; }
 
@@ -732,9 +731,6 @@
     a:focus-visible, button:focus-visible, summary:focus-visible {
       outline: 2px solid var(--brown-lt); outline-offset: 3px; border-radius: 4px;
     }
-    /* Flèche qui glisse : cibler les CTA dont le libellé se termine par une flèche via .btn-arrow */
-    .btn-arrow .arw { display: inline-block; transition: transform var(--d-fast) var(--ease-out); }
-    .btn-arrow:hover .arw { transform: translateX(4px); }
 
     /* Cartes produit / pack : hover feuilleté plus chaleureux, easing cohérent */
     .product-card { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); box-shadow: var(--sh-warm-sm); }
@@ -877,9 +873,7 @@
       opacity: 0; transform: translateX(16px);
       transition: color var(--d-fast) var(--ease-soft), opacity var(--d-med) var(--ease-out), transform var(--d-med) var(--ease-out);
     }
-    .mnav-link::after { content: '→'; color: var(--brown-lt); font-size: 1rem; opacity: 0; transform: translateX(-6px); transition: opacity var(--d-fast), transform var(--d-fast); }
     .mnav-link:hover { color: #fff; }
-    .mnav-link:hover::after { opacity: 1; transform: translateX(0); }
     body.nav-open .mnav-link { opacity: 1; transform: none; }
     body.nav-open .mnav-link:nth-child(1) { transition-delay: .10s; }
     body.nav-open .mnav-link:nth-child(2) { transition-delay: .15s; }
@@ -1289,7 +1283,7 @@
     <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
     <div class="dlv-actions">
       <button type="button" class="dlv-cancel" onclick="closeDeliveryStep()">Retour au panier</button>
-      <button type="button" class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer →</button>
+      <button type="button" class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer</button>
     </div>
   </section>
   <div class="cart-body" id="cart-body">
@@ -1304,9 +1298,7 @@
     </div>
     <p id="cart-minimum" class="checkout-error" hidden>Les produits complémentaires sont disponibles à partir de 39 € hors livraison. Ajoutez un produit ou retirez le complément pour continuer.</p>
     <div class="cart-row total" aria-live="polite" aria-atomic="true"><span>Total avec livraison</span><span id="cart-total">0 €</span></div>
-    <button class="btn btn-brown btn-full btn-lg btn-arrow" id="cart-checkout-btn" onclick="checkoutCart()">
-      Commander <span class="arw">→</span>
-    </button>
+    <button class="btn btn-brown btn-full btn-lg" id="cart-checkout-btn" onclick="checkoutCart()">Commander</button>
   </div>
 </div>
 
@@ -1331,7 +1323,7 @@
         <div class="hero-offer hero-offer--bottle">
           <div>
             <a href="#sagar-ozpina-50cl">La bouteille · 50 cl</a>
-            <p class="hero-bottle-price"><strong>17 €</strong><span>26,50 € livrée par Colissimo</span></p>
+            <p class="hero-bottle-price"><strong>17 €</strong></p>
           </div>
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
@@ -1344,7 +1336,7 @@
           <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> livré</p>
           <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
         </div>
-        <p class="hero-shipping">Prix livrés pour chaque offre commandée seule. Colissimo en France métropolitaine.</p>
+        <p class="hero-shipping">Prix livré pour le duo commandé seul en France métropolitaine.</p>
       </div>
     </div>
     <div class="hero-photo">
@@ -1359,7 +1351,6 @@
       <strong>La vinaigrette du verger</strong>
       <span>Sur des pommes de terre tièdes · 5 min</span>
     </span>
-    <span class="hero-recipe-arrow" aria-hidden="true">→</span>
   </a>
 </div>
 <nav class="shop-nav" aria-label="Accès rapide à la boutique">
@@ -1389,7 +1380,6 @@
         <h3 id="sagar-product-name">Sagar Ozpina</h3>
 
         <p class="sagar-product-price"><strong>17 €</strong><span>34 €/L hors livraison</span></p>
-        <p class="sagar-product-delivery"><strong>26,50 € livré par Colissimo</strong> pour une bouteille en France métropolitaine.</p>
         <div class="sagar-product-actions">
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl au panier</button>
         </div>
@@ -1574,8 +1564,8 @@
         <h2 id="titre-cuisine">7 recettes<span>au vinaigre de cidre</span></h2>
         <p>Un filet sur des carottes à la sortie du four, un trait pour déglacer les champignons. Retrouvez sept façons de mettre le Sagar Ozpina à table.</p>
         <div class="carnet-actions">
-          <a class="btn btn-honey" href="#recette-vinaigrette">Voir les recettes <span aria-hidden="true">↓</span></a>
-          <a class="carnet-download" href="/guide-gratuit-broka.pdf" target="_blank" rel="noopener">Télécharger le guide PDF <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-honey" href="#recette-vinaigrette">Voir les recettes</a>
+          <a class="carnet-download" href="/guide-gratuit-broka.pdf" target="_blank" rel="noopener">Télécharger le guide PDF</a>
         </div>
       </div>
     </div>
@@ -1818,7 +1808,7 @@
             <p class="sec-label">Vinaigre de cidre bio</p>
             <h3 id="titre-carnet-produit">Sagar Ozpina</h3>
             <p class="carnet-product-price">50 cl · 17 €</p>
-            <a href="#sagar-ozpina-50cl">Découvrir la bouteille <span aria-hidden="true">↗</span></a>
+            <a href="#sagar-ozpina-50cl">Découvrir la bouteille</a>
           </div>
         </aside>
         <div class="carnet-email">
@@ -1877,7 +1867,7 @@
         <div class="verger-closeup-photo">
           <img src="images/sagar-ozpina-hero.webp" alt="" width="900" height="1188" loading="lazy" decoding="async">
         </div>
-        <span>Découvrir le vinaigre du verger <span aria-hidden="true">→</span></span>
+        <span>Découvrir le vinaigre du verger</span>
       </a>
     </div>
   </div>
@@ -2068,7 +2058,7 @@
       <input type="text" id="avis-honeypot" style="display:none" tabindex="-1" autocomplete="off">
       <!-- Boutons -->
       <div class="avis-actions">
-        <button class="btn-avis-submit" id="avis-submit-btn" onclick="submitAvis()">Envoyer mon avis →</button>
+        <button class="btn-avis-submit" id="avis-submit-btn" onclick="submitAvis()">Envoyer mon avis</button>
         <button class="btn-avis-cancel" onclick="closeAvisModal()">Annuler</button>
       </div>
     </div>
@@ -2145,7 +2135,7 @@
         <p class="footer-txt">Chaque samedi, en alternance :</p>
         <p class="footer-txt" style="margin-top:10px;"><strong style="color:rgba(255,255,255,.65)">Marché Bio de Billère</strong><br>Billère · 7h30–13h30</p>
         <p class="footer-txt" style="margin-top:10px;"><strong style="color:rgba(255,255,255,.65)">Marché des Halles</strong><br>Biarritz · Samedi matin</p>
-        <a href="#marches" class="footer-contact-link">Ce samedi →</a>
+        <a href="#marches" class="footer-contact-link">Ce samedi</a>
       </div>
 
       <!-- Contact -->
@@ -2493,7 +2483,7 @@
         ? 'Connexion interrompue. Réessayez.' : error.message;
       checkoutError.hidden = false;
       checkoutPending = false;
-      payButton.textContent = 'Payer →';
+      payButton.textContent = 'Payer';
       updateDeliveryConfirmBtn();
     }
   }
@@ -2501,7 +2491,7 @@
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     checkoutPending = false;
-    payButton.textContent = 'Payer →';
+    payButton.textContent = 'Payer';
     updateDeliveryConfirmBtn();
   });
 
@@ -2672,7 +2662,7 @@
     updateStarDisplay(0);
     const btn = document.getElementById('avis-submit-btn');
     btn.disabled = false;
-    btn.textContent = 'Envoyer mon avis →';
+    btn.textContent = 'Envoyer mon avis';
     document.getElementById('avis-modal-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -2720,7 +2710,7 @@
     } catch (err) {
       document.getElementById('avis-err-text').textContent = err.message || 'Une erreur s\'est produite. Réessayez.';
       btn.disabled = false;
-      btn.textContent = 'Envoyer mon avis →';
+      btn.textContent = 'Envoyer mon avis';
     }
   }
 
