@@ -1784,12 +1784,9 @@
         <h2 id="titre-ferme">À la ferme Goyhenetxea</h2>
         <div class="histoire-txt">
           <p>Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale, à Garindein, en Soule.</p>
-          <p>Aujourd’hui, ils cultivent des variétés anciennes de pommes basques. De leur verger vient le Sagar Ozpina, un vinaigre de cidre bio qu’ils laissent fermenter lentement à l’air libre.</p>
+          <p id="vinaigre-vivant">Dans leur verger, ils cultivent d’anciennes variétés de pommes basques. Le jus fermente d’abord en cidre, puis le cidre se transforme en vinaigre au fil des mois.</p>
+          <p>Maïté et Olivier mettent le Sagar Ozpina en bouteille sans le filtrer ni le pasteuriser.</p>
           <p class="histoire-certification">Certification Agriculture Biologique <strong>FR-BIO-10</strong></p>
-        </div>
-        <div class="farm-links">
-          <a href="#vinaigre-vivant">De la pomme au vinaigre</a>
-          <a href="#marches">Nous retrouver au marché</a>
         </div>
       </div>
       <figure class="histoire-photo">
@@ -1819,45 +1816,22 @@
   </div>
 </section>
 
-<!-- ════ ÉLABORATION ════ -->
-<section id="vinaigre-vivant" aria-labelledby="titre-fermentation">
+<section id="marches" aria-labelledby="titre-marches">
   <div class="container">
-    <div class="fermentation-intro">
-      <h2 id="titre-fermentation">De la pomme au vinaigre</h2>
-      <p>Il faut plusieurs mois pour passer du jus des pommes au Sagar Ozpina. Dans la bouteille, le trouble et le dépôt viennent naturellement de la fermentation.</p>
-    </div>
-    <ol class="fermentation-stages">
-      <li><h3>Les pommes</h3><p>Le vinaigre commence avec les variétés anciennes du verger familial, en Soule.</p></li>
-      <li><h3>Le cidre</h3><p>Le jus des pommes fermente d’abord en cidre.</p></li>
-      <li><h3>Le vinaigre</h3><p>Le cidre devient vinaigre à l’air libre. Maïté et Olivier le mettent en bouteille sans le filtrer ni le pasteuriser.</p></li>
-    </ol>
-    <a class="fermentation-faq" href="#faq">Voir les réponses sur le vinaigre</a>
-  </div>
-</section>
-
-<!-- ════ MARCHÉS ════ -->
-<section id="marches">
-  <div class="container">
-    <p class="sec-label fi">Nous retrouver</p>
-    <h2 class="fi">Sur les marchés</h2>
-    <div class="divider fi"></div>
-    <p class="fi">Retrouvez-nous chaque samedi sur l'un de nos deux marchés.</p>
-    <div class="marches-grid">
-      <div class="marche-card active fi">
-        <div class="marche-week">Ce samedi</div>
-        <h3 id="marche-now-nom">—</h3>
-        <div class="marche-city" id="marche-now-city">—</div>
-        <div class="marche-addr" id="marche-now-addr">—</div>
-        <div class="marche-hours" id="marche-now-hours">—</div>
-        <div class="marche-live"><span class="pulse"></span> Présents ce week-end</div>
-      </div>
-      <div class="marche-card fi">
-        <div class="marche-week">Samedi prochain</div>
-        <h3 id="marche-next-nom">—</h3>
-        <div class="marche-city" id="marche-next-city">—</div>
-        <div class="marche-addr" id="marche-next-addr">—</div>
-        <div class="marche-hours" id="marche-next-hours">—</div>
-      </div>
+    <div class="farm-agenda">
+      <h2 id="titre-marches">Au marché</h2>
+      <article>
+        <time id="marche-now-date">Ce samedi</time>
+        <h3 id="marche-now-city"></h3>
+        <p><span id="marche-now-nom"></span> · <span id="marche-now-hours"></span></p>
+        <p id="marche-now-addr"></p>
+      </article>
+      <article>
+        <time id="marche-next-date">Samedi suivant</time>
+        <h3 id="marche-next-city"></h3>
+        <p><span id="marche-next-nom"></span> · <span id="marche-next-hours"></span></p>
+        <p id="marche-next-addr"></p>
+      </article>
     </div>
   </div>
 </section>
@@ -2081,7 +2055,7 @@
         <p class="footer-txt">Chaque samedi, en alternance :</p>
         <p class="footer-txt" style="margin-top:10px;"><strong style="color:rgba(255,255,255,.65)">Marché Bio de Billère</strong><br>Billère · 7h30–13h30</p>
         <p class="footer-txt" style="margin-top:10px;"><strong style="color:rgba(255,255,255,.65)">Marché des Halles</strong><br>Biarritz · Samedi matin</p>
-        <a href="#marches" class="footer-contact-link">Ce samedi</a>
+        <a href="#marches" class="footer-contact-link">Dates et adresses</a>
       </div>
 
       <!-- Contact -->
@@ -2510,8 +2484,8 @@
   // REF_SAT_INDEX = index de MARCHES pour ce samedi-là.
   // ⚠️ Si le calendrier change, mettre à jour REF_SAT_MS et REF_SAT_INDEX.
   const MARCHES = [
-    { nom: 'Marché Bio de Billère', city: 'Billère · 64140', addr: '31 Route de Bayonne', hours: 'Sam. · 7h30–13h30' },
-    { nom: 'Marché des Halles',     city: 'Biarritz',        addr: 'Place Sobradiel · 3–11 rue des Halles', hours: 'Samedi matin' },
+    { nom: 'Marché Bio de Billère', city: 'Billère', addr: '31 route de Bayonne', hours: '7 h 30 – 13 h 30' },
+    { nom: 'Marché des Halles',     city: 'Biarritz',        addr: 'Place Sobradiel · 3–11 rue des Halles', hours: 'le matin' },
   ];
   const REF_SAT_MS    = Date.UTC(2026, 4, 30); // Samedi 30 mai 2026
   const REF_SAT_INDEX = 0;                      // → Billère ce jour-là
@@ -2524,25 +2498,27 @@
   }
 
   function thisSaturdayUTC() {
-    const now = new Date();
-    const dow = now.getUTCDay(); // 0=Dim, 6=Sam
-    const offset = 6 - dow;
-    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset);
+    const paris = new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(new Date());
+    const {year, month, day} = Object.fromEntries(paris.map(part => [part.type, Number(part.value)]));
+    const today = Date.UTC(year, month - 1, day);
+    return today + (6 - new Date(today).getUTCDay()) * 86400000;
   }
 
   (function() {
     const thisSat = thisSaturdayUTC();
     const nextSat = thisSat + 7 * 24 * 60 * 60 * 1000;
-    const now  = MARCHES[saturdayIndexFor(thisSat)];
-    const next = MARCHES[saturdayIndexFor(nextSat)];
-    document.getElementById('marche-now-nom').textContent   = now.nom;
-    document.getElementById('marche-now-city').textContent  = now.city;
-    document.getElementById('marche-now-addr').textContent  = now.addr;
-    document.getElementById('marche-now-hours').textContent = now.hours;
-    document.getElementById('marche-next-nom').textContent  = next.nom;
-    document.getElementById('marche-next-city').textContent = next.city;
-    document.getElementById('marche-next-addr').textContent = next.addr;
-    document.getElementById('marche-next-hours').textContent = next.hours;
+    const format = new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long'
+    });
+    for (const [slot, saturday] of [['now', thisSat], ['next', nextSat]]) {
+      const market = MARCHES[saturdayIndexFor(saturday)];
+      const field = name => document.getElementById('marche-' + slot + '-' + name);
+      field('date').dateTime = new Date(saturday).toISOString().slice(0, 10);
+      field('date').textContent = format.format(saturday);
+      for (const name of ['nom', 'city', 'addr', 'hours']) field(name).textContent = market[name];
+    }
   })();
 
   // Un lien direct vers une recette ouvre sa fiche, même si elle avait été refermée.
@@ -2887,22 +2863,30 @@
       if (sec) spyMap.set(sec, l);
     });
     if (spyMap.size) {
-      const spy = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            navLinks.forEach(l => l.classList.remove('active'));
-            const link = spyMap.get(e.target);
-            if (link) link.classList.add('active');
-          }
-        });
-      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-      spyMap.forEach((_l, sec) => spy.observe(sec));
+      const headerBar = document.querySelector('.site-header');
+      let currentLink = null;
+      function syncNav() {
+        const marker = (headerBar?.getBoundingClientRect().bottom || 0) + 32;
+        let active = null;
+        for (const [section, link] of spyMap) {
+          if (section.getBoundingClientRect().top <= marker) active = link;
+        }
+        if (active === currentLink) return;
+        currentLink?.classList.remove('active');
+        currentLink?.removeAttribute('aria-current');
+        active?.classList.add('active');
+        active?.setAttribute('aria-current', 'location');
+        currentLink = active;
+      }
+      window.addEventListener('scroll', syncNav, {passive:true});
+      window.addEventListener('resize', syncNav);
+      syncNav();
     }
 
     // ── Reveal au scroll : stagger uniquement sur les vraies grilles de cartes ──
     // (évite d'ajouter du délai à des éléments verticalement éloignés)
     if (!prefersReduced) {
-      const gridSel = '.packs-grid, .products-grid, .marches-grid, .avis-track';
+      const gridSel = '.packs-grid, .products-grid, .avis-track';
       document.querySelectorAll(gridSel).forEach(grid => {
         Array.from(grid.children).forEach((child, i) => {
           if (child.classList.contains('fi') && i > 0) {
