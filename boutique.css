@@ -569,23 +569,18 @@ footer { background: #08281f; }
 .carnet-steps li::marker { color: var(--basque); font-weight: 700; }
 .carnet-aside { display: grid; gap: 13px; }
 .carnet-product {
-  display: grid; align-items: center; grid-template-columns: clamp(62px,29%,92px) minmax(0,1fr); gap: 12px;
-  border: 1px solid #d5bd98; border-radius: var(--r-md); padding: 17px 12px;
-  background: #ead9b9; scroll-margin-top: calc(var(--header-h) + 22px);
+  display: grid; align-items: stretch; grid-template-columns: clamp(100px,43%,175px) minmax(0,1fr);
+  overflow: hidden; border: 1px solid var(--cream-bd); border-radius: var(--r-md);
+  background: var(--white); scroll-margin-top: calc(var(--header-h) + 22px);
 }
 .carnet-product-photo {
-  position: relative; height: 116px; overflow: hidden;
-  border-radius: var(--r-sm); background: #f3ead6;
+  display: block; width: 100%; height: auto; align-self: stretch; object-fit: cover; object-position: 45% center;
 }
-.carnet-product-photo img {
-  position: absolute; top: 0; left: 50%; width: auto; height: 100%; max-width: none;
-  /* L’axe de la bouteille est à 45 % de la photo d’origine. */
-  transform: translateX(-45%); filter: drop-shadow(3px 4px 4px rgba(50,30,6,.21));
-}
-.carnet-product .sec-label { margin-bottom: 5px; }
-.carnet-product h3 { font-size: clamp(1.13rem,2.1vw,1.6rem); letter-spacing: -.025em; }
-.carnet-product-price { font-size: .89rem; }
-.carnet-product .btn { margin-top: 9px; padding: 7px 10px; font-size: .84rem; line-height: 1.25; text-align: center; }
+.carnet-product-copy { align-self: center; min-width: 0; padding: clamp(10px,2.25vw,19px); }
+.carnet-product .sec-label { margin-bottom: 5px; font-size: .7rem; }
+.carnet-product h3 { font-size: clamp(1.27rem,2.3vw,1.84rem); letter-spacing: -.025em; }
+.carnet-product-price { margin-top: 3px; font-size: .9rem; }
+.carnet-product .btn { width: 100%; margin-top: 10px; padding: 7px; font-size: .84rem; line-height: 1.25; text-align: center; }
 .carnet-email { padding: 17px; background: var(--white); border: 1px solid var(--cream-bd); border-radius: var(--r-md); }
 .carnet-email .form-group { margin-bottom: 8px; }
 .carnet-email label { color: var(--txt-dk); font-size: .91rem; }
@@ -606,6 +601,9 @@ footer { background: #08281f; }
   .carnet-cover-photo { order: 2; }
   .carnet-cover-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .carnet-layout { grid-template-columns: minmax(0,2.25fr) minmax(230px,1fr); }
+  .carnet-product { grid-template-columns: minmax(0,1fr); }
+  .carnet-product-photo { aspect-ratio: 4 / 5; }
+}
+@media (min-width: 800px) and (min-height: 840px) {
   .carnet-aside { position: sticky; top: calc(var(--header-h) + 22px); }
-  .carnet-product-photo { height: 150px; }
 }
