@@ -335,7 +335,7 @@
       border-radius: var(--r-lg); background: #fffaf1;
       box-shadow: var(--sh-sm); margin-bottom: 24px;
     }
-    .sagar-product-photo a, .sagar-product-recipe {
+    .sagar-product-recipe {
       color: var(--green-deep); text-decoration: underline; text-underline-offset: .22em; font-size: .88rem;
     }
     .sagar-product-buy h3 { color: var(--green-deep); margin-bottom: 10px; }
@@ -1368,12 +1368,9 @@
     <h2 class="shop-heading">La boutique de la ferme</h2>
 
     <article class="sagar-product" id="sagar-ozpina-50cl" aria-labelledby="sagar-product-name">
-      <figure class="sagar-product-photo">
-        <div class="sagar-photo-set">
-          <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 699px) 38vw, 460px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" loading="lazy" decoding="async">
-        </div>
-        <figcaption><a href="images/sagar_ozpina_verger.jpg" target="_blank" rel="noopener">Voir le recto de l’étiquette</a></figcaption>
-      </figure>
+      <div class="sagar-product-photo">
+        <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 699px) 38vw, 460px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" loading="lazy" decoding="async">
+      </div>
 
       <div class="sagar-product-buy">
         <p class="sec-label">Vinaigre de cidre bio · 50 cl</p>
@@ -1425,7 +1422,7 @@
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="vrac-price">69 €<small>/ 3 L · 23 €/L</small></div>
-            <button class="btn-add" onclick="addVrac()">+ Panier</button>
+            <button class="btn-add" onclick="addVrac()">Ajouter au panier</button>
           </div>
         </div>
       </div>
@@ -1440,7 +1437,7 @@
           <div class="pack-pricing">
             <span class="pack-price">56 €</span>
           </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">+ Ajouter au panier</button>
+          <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">Ajouter au panier</button>
         </div>
       </div>
 
@@ -1455,7 +1452,7 @@
           <div class="pack-pricing">
             <span class="pack-price">86 €</span>
           </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">+ Ajouter au panier</button>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">Ajouter au panier</button>
         </div>
       </div>
 
@@ -1470,7 +1467,7 @@
           <div class="pack-pricing">
             <span class="pack-price">58,80 €</span>
           </div>
-          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">+ Ajouter au panier</button>
+          <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">Ajouter au panier</button>
         </div>
       </div>
     </div>
@@ -1487,7 +1484,7 @@
           <p class="prod-desc">Assaisonnement basque préparé avec notre vinaigre Sagar Ozpina, huile bio, thym, laurier, piment et ail. Assaisonne les grillades, les légumes et le poisson. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="prod-footer">
             <div class="prod-price">19 €</div>
-            <button class="btn-add" onclick="addToCart('xipister')">+ Panier</button>
+            <button class="btn-add" onclick="addToCart('xipister')">Ajouter au panier</button>
           </div>
         </div>
       </div>
@@ -1501,7 +1498,7 @@
           <p class="prod-desc">Le fameux piment d'Ibarra du Pays Basque Sud. Fruité, légèrement piquant · 40 g. Certifié Agriculture Biologique FR-BIO-10.</p>
           <div class="prod-footer">
             <div class="prod-price">13,90 €<small>/ 40 g</small></div>
-            <button class="btn-add" onclick="addToCart('poudre_guindillas')">+ Panier</button>
+            <button class="btn-add" onclick="addToCart('poudre_guindillas')">Ajouter au panier</button>
           </div>
           <p class="prod-note">Disponible en ligne uniquement en complément d'une commande de 39 € minimum, dans la limite de 3 pots par commande.</p>
         </div>
@@ -1520,7 +1517,7 @@
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="noisettes-price">4,90 €<small>/ 250 g</small></div>
-            <button class="btn-add" onclick="addNoisettes()">+ Panier</button>
+            <button class="btn-add" onclick="addNoisettes()">Ajouter au panier</button>
           </div>
           <p class="prod-note">Disponible en ligne uniquement en complément d'une commande de 39 € minimum.</p>
         </div>
