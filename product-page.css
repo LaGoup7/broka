@@ -133,3 +133,8 @@
 .duo-contents dt a { text-decoration-thickness:1px; text-decoration-color:var(--brown-lt); }
 .product-hero .product-bottle img { height:auto; }
 .product-header .product-cart { white-space:nowrap; }
+
+/* Le visuel suit le choix de quantité, y compris au retour navigateur. */
+.product-bottle img.pair-photo { display:none; }
+.product-layout:has(input[name="bottles"][value="2"]:checked) .product-bottle img:first-child { display:none; }
+.product-layout:has(input[name="bottles"][value="2"]:checked) .pair-photo { display:block; }
