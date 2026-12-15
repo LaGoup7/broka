@@ -1335,7 +1335,7 @@
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
         <div id="duo-decouverte" class="hero-offer hero-offer--duo">
-          <img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async">
+          <a class="duo-thumb" href="/duo-sagar-ozpina-xipister" aria-label="Découvrir les deux bouteilles"><img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async"></a>
           <div class="hero-duo-copy">
             <a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a>
             <p>Vinaigre et sauce pour grillades · 2 × 50 cl</p>
@@ -1346,9 +1346,9 @@
         <p class="hero-shipping">Livraison incluse pour le duo seul en France métropolitaine.</p>
       </div>
     </div>
-    <div class="hero-photo">
+    <a class="hero-photo" href="/vinaigre-de-cidre-bio-50-cl" aria-label="Découvrir le Sagar Ozpina 50 cl">
       <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 759px) 52vw, 590px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" fetchpriority="high">
-    </div>
+    </a>
   </div>
 </section>
 
@@ -1358,9 +1358,9 @@
     <h2 class="shop-heading" id="formats">La boutique de la ferme</h2>
 
     <div class="packs-grid format-grid">
-      <div class="product-card fi">
+      <div class="product-card">
         <div class="prod-img pack-photo">
-          <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="lazy" decoding="async">
+          <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="eager" fetchpriority="low" decoding="async">
         </div>
         <div class="prod-body">
           <h4>La recharge</h4>
@@ -1375,7 +1375,7 @@
           </div>
         </div>
       </div>
-      <div class="pack-card fi">
+      <div class="pack-card">
         <a class="pack-img pack-photo" href="images/Duo_Recharge_1_5L_bouteille_500ml.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
           <img src="images/quotidien-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
@@ -1390,7 +1390,7 @@
         </div>
       </div>
 
-      <div class="pack-card fi">
+      <div class="pack-card">
         <a class="pack-img pack-photo" href="images/Pack_famille_vinaigre.png" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
           <img src="images/reserve-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
@@ -1405,7 +1405,7 @@
         </div>
       </div>
 
-      <div class="pack-card fi" id="coffrets">
+      <div class="pack-card" id="coffrets">
         <a class="pack-img pack-photo" href="images/pack_prestige.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Coffret">
           <img src="images/coffret-studio.webp" alt="Bouteilles de Sagar Ozpina et de Xipister, sachet de noisettes et pot de guindilla" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
@@ -2824,6 +2824,10 @@
     // La boutique reste accessible si le navigateur bloque le stockage de session.
   }
   if (requestedCartAction === 'vinaigre_500') addToCart('vinaigre_500', { openDrawer: true });
+  if (requestedCartAction === 'bottle_pair') {
+    BOTTLE_PAIR_KEYS.forEach(incrementCartItem);
+    refreshCartAfterAdd('Deux bouteilles ajoutées', true);
+  }
   if (requestedCartAction === 'discovery_duo') addDiscoveryDuo();
   if (requestedCartAction === 'open') openCart();
   confirmReturnedPayment();

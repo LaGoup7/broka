@@ -73,3 +73,63 @@
   .duo-page .product-copy h1 { font-size: clamp(1.75rem, 6.7vw, 3.1rem); }
   .duo-contents dl { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Atelier — les fiches du verger */
+.product-page .container { max-width:1180px; }
+.product-header .product-back { margin-left:auto; border:0; padding:0; text-decoration:underline; text-underline-offset:4px; }
+.product-header .product-back:hover { background:none; color:var(--brown); }
+.product-hero { padding:0; color:var(--cream); background:radial-gradient(ellipse at 38% 30%,#194836,#082e24 75%); }
+.product-layout { grid-template-columns:1fr 1fr; gap:5%; align-items:center; }
+.product-copy { padding-block:clamp(34px,5vw,68px); }
+.product-copy h1 { color:inherit; font-size:clamp(4rem,8vw,7.3rem); line-height:.94; }
+.product-copy h1 em { display:block; color:#ffc47b; margin-left:.36em; }
+.product-copy .sec-label { color:#ffc47b; }
+.product-copy .product-taste { margin-top:22px; color:#f1eee0; max-width:39ch; text-wrap:pretty; }
+.product-order { max-width:440px; }
+.product-order .product-add { width:100%; margin-top:14px; color:#082e24; background:#ffc47b; }
+.product-order .product-add:hover { background:var(--cream); }
+.product-order .product-add:focus-visible { outline-color:white; }
+.product-order :is(.product-unit,.product-shipping), .bottle-choice legend { color:#dae4d8; font-size:.86rem; text-wrap:pretty; }
+.product-hero .product-bottle { max-width:490px; align-self:end; margin-top:30px; border-radius:50% 50% 0 0 / 23% 23% 0 0; }
+.bottle-choice { padding:0; border:none; margin:0; }
+.bottle-choice legend { padding:0 0 8px; }
+.bottle-choice label { display:flex; align-items:center; gap:10px; min-height:46px; border-top:1px solid #ffffff42; cursor:pointer; }
+.bottle-choice label:last-child { border-bottom:1px solid #ffffff42; }
+.bottle-choice input { accent-color:#ffc47b; margin:0; width:17px; height:17px; }
+.bottle-choice b { margin-left:auto; font:600 1.28rem var(--ff-disp); }
+.bottle-choice label:has(:checked) { color:#ffc47b; }
+.product-recipe { border:0; background:none; border-radius:0; }
+.product-recipe figcaption { padding:18px 0 0; }
+.product-recipe img,.duo-contents dt img { border-radius:5px; }
+.duo-contents dl div { border:0; padding:0; }
+.duo-contents dt img { width:100%; aspect-ratio:2.1; object-fit:cover; margin-bottom:18px; }
+.duo-contents dl div:last-child dt { overflow:hidden; }
+.duo-contents dl div:last-child dt img { width:200%; max-width:none; aspect-ratio:4.2; object-position:50% 64%; transform:translateX(-3%); }
+.duo-contents dt { font-size:clamp(1.5rem,2.4vw,2rem); }
+.duo-contents dd { max-width:52ch; }
+@media(max-width:850px) {
+  .product-layout { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:0 4%; }
+  .product-copy { display:contents; }
+  .product-copy .sec-label { grid-area:1/1; margin-top:22px; align-self:end; }
+  .product-copy h1 { grid-area:2/1; font-size:clamp(2rem,10vw,5rem); }
+  .duo-page .product-copy h1 { font-size:clamp(1.7rem,7.2vw,3.8rem); }
+  .product-copy .product-taste { grid-area:3/1; align-self:start; margin:14px 0 20px; }
+  .product-order { grid-area:4/1/5/3; margin:0; padding:16px 0 24px; max-width:none; border-top:1px solid #ffffff45; }
+  .product-hero .product-bottle { grid-area:1/2/4/3; align-self:center; margin:18px 0; border-radius:45% 45% 4px 4px / 16% 16% 4px 4px; }
+  .product-order .product-add { font-size:.98rem; }
+  .product-header .container { gap:10px; }
+  .product-header .product-back { font-size:.8rem; }
+  .product-brand small { display:none; }
+  .product-header .product-cart { padding:9px; font-size:.85rem; }
+}
+@media(max-width:480px) {
+  .product-brand img { width:31px; height:31px; }
+  .product-brand strong { font-size:1.18rem; }
+  .product-header .container { padding:8px 12px; }
+  .product-copy .product-taste { font-size:.85rem; }
+  .duo-contents dl { gap:30px; }
+}
+@media(max-width:360px) { .product-brand span { display:none; } }
+.duo-contents dt a { text-decoration-thickness:1px; text-decoration-color:var(--brown-lt); }
+.product-hero .product-bottle img { height:auto; }
+.product-header .product-cart { white-space:nowrap; }

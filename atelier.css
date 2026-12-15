@@ -117,3 +117,14 @@
 #avis:has(.avis-track:empty) h2 { font-size:clamp(1.7rem,3vw,2.7rem); margin:0; }
 #avis:has(.avis-track:empty) .divider { display:none; }
 #avis:has(.avis-track:empty) .avis-cta { margin:0; }
+
+#hero .duo-thumb { grid-area:photo; line-height:0; border-radius:5px; }
+#hero .duo-thumb img { display:block; }
+#hero .hero-photo:focus-visible { outline:3px solid #ffc47b; outline-offset:-4px; }
+#hero .hero-photo img { transition:transform .65s ease; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #hero .hero-photo:hover img { transform:scale(1.025); }
+}
+#hero .hero-offer a:not(.duo-thumb) { text-decoration-color:#dbb67d; }
+#hero .hero-offer--duo { row-gap:6px; }
+#hero .hero-shipping { text-wrap:pretty; }
