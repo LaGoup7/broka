@@ -52,3 +52,35 @@
 .carnet-recipe[open] .carnet-recipe-icon::before{content:"Fermer"}
 .carnet-recipe-icon::after{display:none}
 @media(min-width:560px){.carnet-recipe summary{grid-template-columns:minmax(0,1fr) auto 48px}}
+
+/* Un même repère pour les prix et les actions de la boutique. */
+.format-grid .prod-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.format-grid .prod-price, .format-grid .pack-pricing {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  line-height: 1.4;
+}
+.format-grid :is(.prod-price,.pack-pricing) small {
+  color: var(--txt-lt); font: 400 .84rem/1.4 var(--ff-body);
+}
+.format-grid :is(.btn-full,.btn-add) {
+  width: 100%; padding: 10px 8px; min-height: 46px;
+  background: var(--green-deep); color: var(--white);
+}
+.format-grid :is(.btn-full,.btn-add):hover { background: var(--green-mid); }
+.format-grid .vrac-btn { font: 700 .88rem/1.4 var(--ff-body); }
+.format-grid .vrac-btn small { font-size: .79rem; }
+.format-grid .vrac-btn:is(.active,:hover) small { color: var(--cream); }
+.format-grid :is(.btn-full,.btn-add,.vrac-btn):focus-visible { outline-color: var(--brown); }
+#hero .btn:focus-visible { outline-color: var(--white); }
+#hero .hero-duo-price strong { font: 600 1.32rem/1.15 var(--ff-disp); }
+#hero .hero-sub { text-wrap: pretty; }
+#hero .hero-offer a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+@media (min-width:441px) and (max-width:529px) {
+  #hero .hero-offer--duo { grid-template-areas:"photo copy copy" "photo price button"; }
+  #hero .hero-duo-price { align-self:center; }
+}
+@media (min-width:530px) and (max-width:759px) {
+  #hero .hero-photo { min-height:62vw; }
+  #hero h1 { font-size:12vw; }
+  #hero .hero-kind { font-size:4.5vw; }
+}

@@ -1323,27 +1323,27 @@
         <p class="sec-label">Garindein · Pays basque</p>
         <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
         <p class="hero-kind">Vinaigre de cidre bio</p>
-        <p class="hero-sub">Du verger de Maïté et Olivier à votre table. Un trait suffit pour relever une salade tiède.</p>
+        <p class="hero-sub">Maïté et Olivier le préparent avec les pommes de leur verger, en Soule.</p>
       </div>
       <div class="hero-offers">
         <div id="sagar-ozpina-50cl" class="hero-offer hero-offer--bottle">
           <div>
             <a href="/vinaigre-de-cidre-bio-50-cl">La bouteille · 50 cl</a>
             <p class="hero-bottle-price"><strong>17 €</strong></p>
-            <p>34 €/L · Hors livraison</p>
+            <p>34 €/L · hors livraison</p>
           </div>
           <button type="button" class="btn btn-primary" onclick="addToCart('vinaigre_500', { openDrawer: true })">Ajouter le 50 cl</button>
         </div>
         <div id="duo-decouverte" class="hero-offer hero-offer--duo">
-          <img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="760" height="570" decoding="async">
+          <img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async">
           <div class="hero-duo-copy">
             <a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a>
-            <p>Vinaigre et sauce pour grillades · 2 × 50 cl</p>
+            <p>Vinaigre et sauce pour grillades · 2 × 50 cl</p>
           </div>
           <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> livré</p>
           <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
         </div>
-        <p class="hero-shipping">Duo seul livré en France métropolitaine.</p>
+        <p class="hero-shipping">Livraison incluse pour le duo seul en France métropolitaine.</p>
       </div>
     </div>
     <div class="hero-photo">
@@ -1363,14 +1363,14 @@
           <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="lazy" decoding="async">
         </div>
         <div class="prod-body">
-          <h4>Recharge de Sagar Ozpina</h4>
-          <p class="prod-desc" id="vrac-desc">Cubi · Vinaigre de cidre bio non filtré.</p>
+          <h4>La recharge</h4>
+          <p class="prod-desc" id="vrac-desc">Sagar Ozpina en cubi de 3 L.</p>
           <div class="vrac-sizes">
-            <button class="vrac-btn" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
-            <button class="vrac-btn active" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
+            <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
+            <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
           </div>
           <div class="prod-footer">
-            <div class="prod-price" id="vrac-price">69 €<small>/ 3 L · 23 €/L</small></div>
+            <div class="prod-price" id="vrac-price" aria-live="polite">69 €<small>3 L · 23 €/L</small></div>
             <button class="btn-add" onclick="addVrac()">Ajouter au panier</button>
           </div>
         </div>
@@ -1382,9 +1382,9 @@
         </a>
         <div class="pack-body">
           <h4>Le Quotidien</h4>
-          <p class="pack-desc">Une bouteille de 50 cl et sa recharge de 1,5 L avec robinet.</p>
+          <p class="pack-desc">Sagar Ozpina en bouteille de 50 cl avec une recharge de 1,5 L.</p>
           <div class="pack-pricing">
-            <span class="pack-price">56 €</span>
+            <span class="pack-price">56 €</span><small>2 L · 28 €/L</small>
           </div>
           <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">Ajouter au panier</button>
         </div>
@@ -1397,9 +1397,9 @@
         </a>
         <div class="pack-body">
           <h4>La Réserve</h4>
-          <p class="pack-desc">Une bouteille de 50 cl et sa recharge de 3 L.</p>
+          <p class="pack-desc">Sagar Ozpina en bouteille de 50 cl avec une recharge de 3 L.</p>
           <div class="pack-pricing">
-            <span class="pack-price">86 €</span>
+            <span class="pack-price">86 €</span><small>3,5 L · 24,57 €/L</small>
           </div>
           <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">Ajouter au panier</button>
         </div>
@@ -1412,7 +1412,7 @@
         </a>
         <div class="pack-body">
           <h4>Le Coffret</h4>
-          <p class="pack-desc">Vinaigre · Xipister · Poudre de Guindillas · Noisettes BIO. Les quatre saveurs de la ferme, réunies pour offrir. Contient des <strong>noisettes</strong>.</p>
+          <p class="pack-desc">Sagar Ozpina, Xipister, poudre de guindillas et <strong>noisettes</strong> bio.</p>
           <div class="pack-pricing">
             <span class="pack-price">58,80 €</span>
           </div>
@@ -1461,8 +1461,8 @@
           <h4>Noisettes BIO — coques</h4>
           <p class="prod-desc">Récoltées à la main dans notre verger basque · Non décortiquées · Certifiées Agriculture Biologique FR-BIO-10.</p>
           <div class="vrac-sizes">
-            <button class="vrac-btn active" onclick="selectNoisettes(this,'noisettes_250g',4.90,'250 g')">250 g<small>4,90 €</small></button>
-            <button class="vrac-btn" onclick="selectNoisettes(this,'noisettes_500g',8.90,'500 g')">500 g<small>8,90 €</small></button>
+            <button class="vrac-btn active" aria-pressed="true" onclick="selectNoisettes(this,'noisettes_250g',4.90,'250 g')">250 g<small>4,90 €</small></button>
+            <button class="vrac-btn" aria-pressed="false" onclick="selectNoisettes(this,'noisettes_500g',8.90,'500 g')">500 g<small>8,90 €</small></button>
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="noisettes-price">4,90 €<small>/ 250 g</small></div>
@@ -2214,15 +2214,17 @@
 
   // ── Sélecteur Vinaigre Vrac ──
   const VRAC_DESC = {
-    vinaigre_vrac_1_5l: 'Poche avec robinet · Vinaigre de cidre bio non filtré.',
-    vinaigre_vrac_3l:   'Cubi · Vinaigre de cidre bio non filtré.',
+    vinaigre_vrac_1_5l: 'Sagar Ozpina en poche de 1,5 L avec robinet.',
+    vinaigre_vrac_3l:   'Sagar Ozpina en cubi de 3 L.',
   };
   let vracKey = 'vinaigre_vrac_3l';
   function selectVrac(btn, key, price, vol, unit, img) {
-    btn.closest('.vrac-sizes').querySelectorAll('.vrac-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    btn.closest('.vrac-sizes').querySelectorAll('.vrac-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     vracKey = key;
-    document.getElementById('vrac-price').innerHTML = `${price} €<small>/ ${vol} · ${unit}</small>`;
+    document.getElementById('vrac-price').innerHTML = `${price} €<small>${vol.replace('L',' L')} · ${unit.replace('€',' €')}</small>`;
     if (img) {
       const photo = document.getElementById('vrac-img');
       photo.src = img;
@@ -2238,8 +2240,10 @@
   // ── Sélecteur Noisettes (250 g ou 500 g) ──
   let noisettesKey = 'noisettes_250g';
   function selectNoisettes(btn, key, price, label) {
-    btn.closest('.vrac-sizes').querySelectorAll('.vrac-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    btn.closest('.vrac-sizes').querySelectorAll('.vrac-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     noisettesKey = key;
     const priceStr = price.toFixed(2).replace('.', ',');
     document.getElementById('noisettes-price').innerHTML = `${priceStr} €<small>/ ${label}</small>`;
