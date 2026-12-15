@@ -1,0 +1,69 @@
+#hero{background:radial-gradient(ellipse at 38% 30%,#194836,#082e24 75%);color:var(--cream)}
+#hero .hero-layout{padding-block:0;gap:0;grid-template-columns:52% 48%;max-width:1320px}
+.hero-content{padding:42px 8% 38px 0}
+#hero .sec-label,#hero h1 em{color:#f3be75}
+#hero h1{color:inherit;font-size:clamp(74px,8.2vw,119px);letter-spacing:-.06em;line-height:.9}
+#hero h1 em{margin-left:.42em}
+#hero .hero-kind{color:inherit;margin:24px 0 10px}
+#hero .hero-sub{color:#e6e4d7;max-width:45ch;line-height:1.48;font-size:1rem}
+#hero .hero-offers{border-color:#ffffff45;max-width:520px}
+#hero .hero-offer{padding-block:14px;border-color:#ffffff45}
+#hero .hero-offer :is(a,strong){color:var(--cream)}
+#hero .hero-offer a:hover{color:#ffc984}
+#hero .hero-offer p,#hero .hero-shipping{color:#d1dcd1}
+#hero .btn{width:148px;background:#ffc47b;color:#082e24;border:1px solid #ffc47b}
+#hero .btn-duo{background:none;color:var(--cream);border-color:#ffffff88}
+#hero .btn:hover{color:#082e24;background:var(--cream)}
+#hero .hero-photo{height:100%;position:relative;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+#hero .hero-photo img{position:absolute;inset:0;object-position:49% 50%}
+@media(min-width:760px){
+ #hero .hero-layout{min-height:min(67vw,755px)}
+ #hero .hero-photo{max-width:590px;max-height:calc(100% - 64px);border-radius:49% 49% 0 0 / 25% 25% 0 0;align-self:end}
+}
+@media(max-width:759px){
+ #hero .hero-layout{padding:0;grid-template-columns:55% 45%}
+ #hero .hero-intro{padding:26px 8px 26px 18px}
+ #hero h1{font-size:14vw}
+ #hero .sec-label{font-size:clamp(9px,2.4vw,12px);letter-spacing:.11em}
+ #hero .hero-kind{margin:18px 0 9px;font-size:5vw}
+ #hero .hero-sub{font-size:clamp(13px,3.55vw,17px)}
+ #hero .hero-offers{padding:0 18px 18px;max-width:none}
+ #hero .hero-offer{padding:11px 0}
+ #hero .btn{width:clamp(112px,32vw,148px);font-size:.83rem;padding:6px}
+ #hero .hero-photo{min-height:75vw}
+}
+@media(max-width:370px){
+ #hero .hero-intro{padding:17px 6px 17px 12px}
+ #hero .hero-offers{padding-inline:12px}
+ #hero .hero-sub{line-height:1.32}
+ #hero .hero-offer{padding:8px 0}
+ #hero .hero-shipping{font-size:11px}
+}
+body:has(#cuisine[open]){overflow:hidden}
+#cuisine{margin:auto;border:none;background:var(--cream);color:var(--green-deep);padding:0;width:min(94vw,570px);max-height:92dvh;border-radius:8px}
+#cuisine::backdrop{background:#041f19cc}
+#cuisine header,#cuisine footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5%;background:#0c362a;color:var(--cream)}
+#cuisine button,.cook-start{cursor:pointer;font:600 .93rem var(--ff-body);min-height:44px;padding:0 14px;border-radius:4px;border:1px solid currentColor;background:transparent;color:inherit}
+#cuisine footer button:last-child,#cuisine .buy{background:#ffcb87;color:#082e24;border:0}
+#cuisine button[hidden]{display:none}
+#cuisine article{padding:6%;min-height:min(265px,40vh)}
+#cuisine h3{font:500 clamp(26px,5vw,39px)/1.1 var(--ff-disp);margin-bottom:20px}
+#cuisine label{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--cream-bd)}
+#cuisine input{accent-color:var(--green-deep);width:19px;height:19px;flex-shrink:0}
+#cuisine label:has(:checked){text-decoration:line-through;color:var(--txt-lt)}
+#cuisine p{font-size:clamp(19px,4vw,25px);line-height:1.45}
+#cuisine progress{display:block;width:100%;height:6px;accent-color:#c2822e}
+#cuisine .buy{margin-top:20px}
+.cook-start{margin:0 0 16px;color:var(--green-deep)}
+.cook-start:hover{background:var(--green-deep);color:white}
+@media(min-width:760px){
+ #hero .hero-photo{max-width:min(590px,44vw);max-height:none;align-self:stretch;height:auto;margin-top:clamp(28px,3vw,45px)}
+}
+@media(min-width:760px) and (max-width:980px){
+ #hero .hero-offer--duo{grid-template-areas:"photo copy copy" "photo price button"}
+ #hero .hero-duo-price{align-self:center}
+}
+#cuisine footer{position:sticky;bottom:0}
+#cuisine header{position:sticky;top:0;z-index:1}
+#cuisine footer button{padding-inline:10px}
+#cuisine footer button:last-child{margin-left:auto} #cuisine header button{border:0;text-decoration:underline;text-underline-offset:4px}
