@@ -832,6 +832,27 @@ if (location.hash === '#donner-avis') openAvisModal();
 
   const header = document.getElementById('site-header');
 
+  // Le lien direct vers le film reste disponible sans prise en charge de dialog.
+  const trailer = document.querySelector('.chemin .film-verger');
+  const film = document.getElementById('film-bouteille');
+  if (trailer && film?.showModal) {
+    const video = film.querySelector('video');
+    trailer.setAttribute('aria-haspopup', 'dialog');
+    trailer.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.showModal();
+      video.play().catch(() => { /* Les commandes natives restent disponibles. */ });
+    });
+    film.addEventListener('click', event => {
+      if (event.target === film) film.close();
+    });
+    film.addEventListener('close', () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  }
+
   // ── Header : état « scrolled » (transparent → solide) ──
   let ticking = false;
   function onScroll() {
