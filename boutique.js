@@ -94,8 +94,8 @@ document.getElementById('cart-bottle-offer-button').addEventListener('click', ()
 
 // ── Sélecteur Vinaigre Vrac ──
 const VRAC_DESC = {
-  vinaigre_vrac_1_5l: '1,5 L de Sagar Ozpina en poche avec robinet. 12 € de moins que trois bouteilles de 50 cl, hors livraison.',
-  vinaigre_vrac_3l:   '3 L de Sagar Ozpina en cubi. 33 € de moins que six bouteilles de 50 cl, hors livraison.',
+  vinaigre_vrac_1_5l: 'Une poche pour remplir trois fois votre bouteille de 50 cl, à 13 € par remplissage hors port.',
+  vinaigre_vrac_3l:   'Un cubi pour remplir six fois votre bouteille de 50 cl, à 11,50 € par remplissage hors port.',
 };
 let vracKey = 'vinaigre_vrac_3l';
 function selectVrac(btn, key, price, vol, unit, img) {
@@ -133,7 +133,7 @@ function selectNoisettes(btn, key, price, label) {
   document.getElementById('noisettes-price').innerHTML = `${priceStr} €<small>/ ${label}</small>`;
 }
 function addNoisettes() {
-  addToCart(noisettesKey);
+  addToCart(noisettesKey, {openDrawer:true});
 }
 
 function removeFromCart(key) {
@@ -726,6 +726,83 @@ Object.assign(window, {
 });
 
 // Init
+// Les offres de la boutique partagent les mêmes articles que le panier et l’accueil.
+const bottleOffers = {
+  single: ['vinaigre_500'],
+  pair: BOTTLE_PAIR_KEYS,
+  duo: DISCOVERY_DUO_KEYS
+};
+const deliveryLabels = {single:'livrée', pair:'livrées', duo:'livré'};
+const shelfItems = document.querySelectorAll('[data-bottles]');
+for (const item of shelfItems) {
+  const keys = bottleOffers[item.dataset.bottles];
+  item.querySelector('button').addEventListener('click', () => {
+    keys.forEach(incrementCartItem);
+    refreshCartAfterAdd('Ajouté au panier', true);
+  });
+}
+
+function updateShelf() {
+  const currentShipping = quote(cart).shipping;
+  for (const item of shelfItems) {
+    const keys = bottleOffers[item.dataset.bottles];
+    const offer = quote([], keys);
+    const next = quote(cart, keys);
+    item.querySelector('strong').textContent = price(offer.subtotal);
+    const extraShipping = next.shipping - currentShipping;
+    item.querySelector('.shelf-price span').textContent = extraShipping
+      ? '+ ' + price(extraShipping) + (cart.length ? ' de port en plus' : ' de port')
+      : 'Port inchangé';
+    item.querySelector('.shelf-total').textContent = cart.length
+      ? 'Panier livré après ajout · ' + price(next.total)
+      : price(offer.total) + ' ' + deliveryLabels[item.dataset.bottles];
+  }
+}
+
+const comparison = document.querySelector('.comparison tbody');
+for (const [label, keys, units] of [
+  ['Bouteille · 50 cl', bottleOffers.single, 1],
+  ['Bouteilles · 2 × 50 cl', BOTTLE_PAIR_KEYS, 2],
+  ['Poche · 1,5 L', ['vinaigre_vrac_1_5l'], 3],
+  ['Cubi · 3 L', ['vinaigre_vrac_3l'], 6],
+  ['Le Quotidien · 2 L', ['duo_recharge_1_5l'], 4],
+  ['La Réserve · 3,5 L', ['pack_famille'], 7]
+]) {
+  const {subtotal, total} = quote([], keys);
+  const row = comparison.insertRow();
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = label;
+  row.append(heading);
+  for (const cents of [subtotal, Math.round(subtotal / units), total]) {
+    row.insertCell().textContent = price(cents);
+  }
+}
+
+document.querySelector('.shop-compare').hidden = false;
+
+// Conserver les liens directs vers les rayons, même sans JavaScript.
+const shopNav = document.querySelector('.format-nav');
+const shelves = Array.from(shopNav.querySelectorAll('a'), link => ({
+  link, target: document.getElementById(link.hash.slice(1))
+}));
+let currentShelf;
+function markShelf() {
+  const edge = shopNav.getBoundingClientRect().bottom + 38;
+  let active = shelves[0];
+  for (const shelf of shelves) {
+    if (shelf.target.getBoundingClientRect().top > edge) break;
+    active = shelf;
+  }
+  if (active === currentShelf) return;
+  currentShelf?.link.removeAttribute('aria-current');
+  active.link.setAttribute('aria-current', 'location');
+  currentShelf = active;
+}
+window.addEventListener('scroll', markShelf, {passive:true});
+window.addEventListener('resize', markShelf);
+markShelf();
+
 const units = document.querySelector('.bottle-select');
 const heroPhoto = document.querySelector('.hero-photo img');
 function pairChosen() {
@@ -766,15 +843,25 @@ function syncOffers() {
   document.querySelector('.hero-shipping').textContent = cart.length
     ? 'Avec le duo, votre panier atteindra ' + price(duo.total) + ', Colissimo inclus en France métropolitaine.'
     : 'Colissimo en France métropolitaine, pour chaque offre seule.';
+  updateShelf();
   for (const el of document.querySelectorAll('[data-complement]')) {
     const key = el.dataset.complement;
-    const offer = quote(cart,[key]);
-    el.hidden = offer.subtotal < COMPLEMENT_MIN*100 || (key === 'poudre_guindillas' && cart.some(i => i.key===key && i.qty>=GUINDILLAS_MAX));
-    el.textContent = el.hidden ? '' : '+ ' + price(offer.total-current) + ' avec le port · Total ' + price(offer.total);
+    const offer = quote(cart, [key]);
+    const missing = COMPLEMENT_MIN*100 - offer.subtotal;
+    const limit = key === 'poudre_guindillas' && cart.some(i => i.key===key && i.qty>=GUINDILLAS_MAX);
+    const button = el.parentElement.querySelector('.btn-add');
+    button.hidden = missing > 0 && !limit;
+    el.parentElement.querySelector('.shop-more').hidden = !button.hidden;
+    button.disabled = limit;
+    button.textContent = limit ? 'Maximum atteint' : 'Ajouter au panier';
+    el.hidden = false;
+    el.textContent = limit ? 'Déjà ' + GUINDILLAS_MAX + ' pots au panier.'
+      : missing > 0 ? 'Il manque ' + price(missing) + ' hors port pour ajouter cet article.'
+      : 'Panier livré après ajout · ' + price(offer.total);
   }
   for (const el of document.querySelectorAll('[data-quote]')) {
     const total = quote(cart,[el.dataset.quote]).total;
-    el.textContent = (cart.length ? '+ ' + price(total-current) + ' avec le port · Total ' : 'Avec Colissimo ') + price(total);
+    el.textContent = (cart.length ? 'Panier livré après ajout · ' : 'Avec Colissimo · ') + price(total);
   }
 }
 units.addEventListener('change',syncOffers);

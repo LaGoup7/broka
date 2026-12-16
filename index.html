@@ -559,78 +559,130 @@
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
-    <h2 class="shop-heading" id="formats">Les formats du verger</h2>
-    <nav class="format-nav" aria-label="Choisir un produit">
-      <a href="/vinaigre-de-cidre-bio-50-cl">Bouteilles</a><a href="/duo-sagar-ozpina-xipister">Duo</a><a href="#recharges">Recharges</a><a href="#coffrets">Coffret</a><a href="#epicerie">Épicerie</a>
+    <div class="shop-intro">
+      <h2 class="shop-heading" id="formats">La boutique de la ferme</h2>
+      <details class="shop-compare" hidden>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 17v-6h4v6m5 0V4h4v13"/></svg>Comparer les formats de vinaigre</summary>
+        <div class="comparison">
+          <table>
+            <caption>Sagar Ozpina · Prix par format</caption>
+            <thead><tr><th scope="col">Format</th><th scope="col">Prix TTC</th><th scope="col">Pour 50 cl</th><th scope="col">Livré</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p>Le prix pour 50 cl est calculé hors port. Le total livré inclut Colissimo en France métropolitaine pour chaque offre commandée seule.</p>
+        </div>
+      </details>
+    </div>
+    <nav class="format-nav" aria-label="Rayons de la boutique">
+      <a href="#bouteilles">Bouteilles</a><a href="#recharges">Recharges</a><a href="#coffrets">Coffret</a><a href="#epicerie">Épicerie</a>
     </nav>
-
-    <div class="packs-grid format-grid" id="recharges">
-      <div class="product-card">
-        <div class="prod-img pack-photo">
-          <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
-        </div>
-        <div class="prod-body">
-          <h3>La recharge</h3>
-          <p class="prod-desc" id="vrac-desc">3 L de Sagar Ozpina en cubi. 33 € de moins que six bouteilles de 50 cl, hors livraison.</p>
-          <div class="vrac-sizes">
-            <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
-            <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
-          </div>
-          <div class="prod-footer">
-            <div class="prod-price" id="vrac-price" aria-live="polite">69 €<small>3 L · 23 €/L</small></div>
-            <small class="parcel-quote" data-quote="vinaigre_vrac_3l"></small>
-            <button class="btn-add" onclick="addVrac()">Ajouter au panier</button>
-          </div>
-        </div>
-      </div>
-      <div class="pack-card">
-        <a class="pack-img pack-photo" href="images/quotidien-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
-          <img src="images/quotidien-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="800" height="600" loading="lazy" decoding="async">
-          <span class="pack-photo-zoom" aria-hidden="true"></span>
+    <div class="bottle-shelf" id="bouteilles">
+      <article class="shelf-item" data-bottles="single">
+        <a href="/vinaigre-de-cidre-bio-50-cl" class="shelf-link">
+          <img src="/images/sagar-ozpina-studio-440.webp" srcset="/images/sagar-ozpina-studio-440.webp 440w, /images/sagar-ozpina-studio.webp 880w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Une bouteille de vinaigre de cidre" loading="lazy" width="440" height="550">
+          <h3>Sagar Ozpina</h3>
         </a>
-        <div class="pack-body">
-          <h3>Le Quotidien</h3>
-          <p class="pack-desc">Une bouteille de 50 cl pour la table et une poche de 1,5 L pour la remplir trois fois.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">56 €</span><small>2 L · 28 €/L</small>
-          </div>
-          <small class="parcel-quote" data-quote="duo_recharge_1_5l"></small>
-            <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l')">Ajouter au panier</button>
-        </div>
-      </div>
-
-      <div class="pack-card">
-        <a class="pack-img pack-photo" href="images/reserve-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
-          <img src="images/reserve-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="800" height="600" loading="lazy" decoding="async">
-          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        <p>Vinaigre de cidre bio · 50 cl</p>
+        <div class="shelf-price"><strong>17 €</strong><span>+ 9,50 € de port</span></div>
+        <p class="shelf-total">26,50 € livrée</p>
+        <button type="button" class="btn-add" aria-label="Ajouter au panier · Sagar Ozpina">Ajouter au panier</button>
+      </article>
+      <article class="shelf-item" data-bottles="pair">
+        <a href="/vinaigre-de-cidre-bio-50-cl#deux" class="shelf-link">
+          <img src="/images/sagar-paire-440.webp" srcset="/images/sagar-paire-440.webp 440w, /images/sagar-paire-880.webp 880w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Deux bouteilles de vinaigre de cidre" loading="lazy" width="440" height="550">
+          <h3>Deux Sagar Ozpina</h3>
         </a>
-        <div class="pack-body">
-          <h3>La Réserve</h3>
-          <p class="pack-desc">Une bouteille de 50 cl et un cubi de 3 L pour la remplir six fois.</p>
-          <div class="pack-pricing">
-            <span class="pack-price">86 €</span><small>3,5 L · 24,57 €/L</small>
-          </div>
-          <small class="parcel-quote" data-quote="pack_famille"></small>
-            <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille')">Ajouter au panier</button>
-        </div>
-      </div>
-
-      <div class="pack-card" id="coffrets">
-        <a class="pack-img pack-photo" href="images/pack_prestige.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Coffret">
-          <img src="images/coffret-studio.webp" alt="Bouteilles de Sagar Ozpina et de Xipister, sachet de noisettes et pot de guindilla" width="800" height="600" loading="lazy" decoding="async">
-          <span class="pack-photo-zoom" aria-hidden="true"></span>
+        <p>Vinaigre de cidre bio · 2 × 50 cl</p>
+        <div class="shelf-price"><strong>34 €</strong><span>+ 13 € de port</span></div>
+        <p class="shelf-total">47 € livrées</p>
+        <button type="button" class="btn-add" aria-label="Ajouter les deux · Deux Sagar Ozpina">Ajouter les deux</button>
+      </article>
+      <article class="shelf-item" data-bottles="duo">
+        <a href="/duo-sagar-ozpina-xipister" class="shelf-link">
+          <img src="/images/duo-sagar-ozpina-xipister-pierre-440.webp" srcset="/images/duo-sagar-ozpina-xipister-pierre-440.webp 440w, /images/duo-sagar-ozpina-xipister-pierre.webp 840w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Le vinaigre de cidre et la sauce pour grillades" loading="lazy" width="440" height="550">
+          <h3>Le duo plancha</h3>
         </a>
-        <div class="pack-body">
-          <h3>Le Coffret</h3>
-          <p class="pack-desc">À offrir pour une plancha. Sagar Ozpina et Xipister (2 × 50 cl), guindillas (40 g) et <strong>noisettes</strong> en coque (500 g).</p>
-          <div class="pack-pricing">
-            <span class="pack-price">58,80 €</span>
+        <p>Sagar Ozpina et Xipister · 2 × 50 cl</p>
+        <div class="shelf-price"><strong>36 €</strong><span>+ 13 € de port</span></div>
+        <p class="shelf-total">49 € livré</p>
+        <button type="button" class="btn-add" aria-label="Ajouter le duo · Le duo plancha">Ajouter le duo</button>
+      </article>
+    </div>
+    <p class="shop-delivery">Livraison Colissimo en France métropolitaine. Le port s’ajuste au poids du panier.</p>
+
+    <div id="recharges">
+      <h2 class="shop-subheading">Les recharges de Sagar Ozpina</h2>
+      <div class="packs-grid format-grid">
+        <div class="product-card">
+          <div class="prod-img pack-photo">
+            <img id="vrac-img" src="images/recharge-3l-studio.webp" alt="Recharge de vinaigre de cidre bio Sagar Ozpina, 3 L" width="800" height="600" loading="lazy" fetchpriority="low" decoding="async">
           </div>
-          <small class="parcel-quote" data-quote="pack_prestige"></small>
-            <button class="btn btn-brown btn-full" onclick="addToCart('pack_prestige')">Ajouter au panier</button>
+          <div class="prod-body">
+            <h3>La recharge seule</h3>
+            <p class="prod-desc" id="vrac-desc">Un cubi pour remplir six fois votre bouteille de 50 cl, à 11,50 € par remplissage hors port.</p>
+            <div class="vrac-sizes">
+              <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
+              <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
+            </div>
+            <div class="prod-footer">
+              <div class="prod-price" id="vrac-price" aria-live="polite">69 €<small>3 L · 23 €/L</small></div>
+              <small class="parcel-quote" data-quote="vinaigre_vrac_3l"></small>
+              <button class="btn-add" onclick="addVrac()">Ajouter au panier</button>
+            </div>
+          </div>
         </div>
+        <div class="pack-card">
+          <a class="pack-img pack-photo" href="images/quotidien-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
+            <img src="images/quotidien-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="800" height="600" loading="lazy" decoding="async">
+            <span class="pack-photo-zoom" aria-hidden="true"></span>
+          </a>
+          <div class="pack-body">
+            <h3>Le Quotidien</h3>
+            <p class="pack-desc">Une bouteille de 50 cl et une poche de 1,5 L pour la remplir trois fois.</p>
+            <p class="pack-equivalent">Équivalent de 4 × 50 cl</p>
+            <div class="pack-pricing">
+              <span class="pack-price">56 €</span><small>2 L · 28 €/L</small>
+            </div>
+            <small class="parcel-quote" data-quote="duo_recharge_1_5l"></small>
+              <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l',{openDrawer:true})">Ajouter au panier</button>
+          </div>
+        </div>
+
+        <div class="pack-card">
+          <a class="pack-img pack-photo" href="images/reserve-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
+            <img src="images/reserve-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="800" height="600" loading="lazy" decoding="async">
+            <span class="pack-photo-zoom" aria-hidden="true"></span>
+          </a>
+          <div class="pack-body">
+            <h3>La Réserve</h3>
+            <p class="pack-desc">Une bouteille de 50 cl et un cubi de 3 L pour la remplir six fois.</p>
+            <p class="pack-equivalent">Équivalent de 7 × 50 cl</p>
+            <div class="pack-pricing">
+              <span class="pack-price">86 €</span><small>3,5 L · 24,57 €/L</small>
+            </div>
+            <small class="parcel-quote" data-quote="pack_famille"></small>
+              <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille',{openDrawer:true})">Ajouter au panier</button>
+          </div>
+        </div>
+
       </div>
     </div>
+
+    <article id="coffrets" class="gift-shelf">
+      <img src="/images/coffret-studio.webp" alt="Sagar Ozpina, Xipister, noisettes en coque et poudre de guindillas" width="800" height="600" loading="lazy">
+      <div>
+        <p class="sec-label">À offrir</p>
+        <h2>Le coffret de la ferme</h2>
+        <p>Le duo pour la plancha, accompagné de piment en poudre et de noisettes à décortiquer.</p>
+        <ul>
+          <li>Sagar Ozpina et Xipister <span>2 × 50 cl</span></li>
+          <li>Guindillas en poudre <span>40 g</span></li>
+          <li><strong>Noisettes en coque</strong> <span>500 g</span></li>
+        </ul>
+        <p class="gift-price"><strong>58,80 €</strong><small class="parcel-quote" data-quote="pack_prestige"></small></p>
+        <button type="button" class="btn-add" onclick="addToCart('pack_prestige',{openDrawer:true})">Ajouter le coffret</button>
+      </div>
+    </article>
 
     <h2 class="shop-subheading" id="epicerie">L’épicerie de la ferme</h2>
     <div class="products-grid">
@@ -645,7 +697,7 @@
           <div class="prod-footer">
             <div class="prod-price">19 €<small>38 €/L</small></div>
             <small class="parcel-quote" data-quote="xipister"></small>
-            <button class="btn-add" onclick="addToCart('xipister')">Ajouter au panier</button>
+            <button class="btn-add" onclick="addToCart('xipister',{openDrawer:true})">Ajouter au panier</button>
           </div>
         </div>
       </div>
@@ -659,10 +711,11 @@
           <p class="prod-desc">Une pincée de piment fruité sur les œufs ou dans la marinade des légumes.</p>
           <div class="prod-footer">
             <div class="prod-price">13,90 €<small>/ 40 g</small></div>
-            <small class="parcel-quote" data-complement="poudre_guindillas" hidden></small>
-            <button class="btn-add" onclick="addToCart('poudre_guindillas')">Ajouter au panier</button>
+            <small class="parcel-quote" aria-live="polite" data-complement="poudre_guindillas" hidden></small>
+            <a class="shop-more" href="#bouteilles" hidden>Voir les bouteilles</a>
+            <button class="btn-add" onclick="addToCart('poudre_guindillas',{openDrawer:true})">Ajouter au panier</button>
           </div>
-          <p class="prod-note">Dès 39 € de produits, pot compris. 3 pots maximum.</p>
+          <p class="prod-note">Dès 39 € de produits, pot compris. 3 pots maximum.</p>
         </div>
       </div>
 
@@ -679,10 +732,11 @@
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="noisettes-price">4,90 €<small>/ 250 g</small></div>
-            <small class="parcel-quote" data-complement="noisettes_250g" hidden></small>
+            <small class="parcel-quote" aria-live="polite" data-complement="noisettes_250g" hidden></small>
+            <a class="shop-more" href="#bouteilles" hidden>Voir les bouteilles</a>
             <button class="btn-add" onclick="addNoisettes()">Ajouter au panier</button>
           </div>
-          <p class="prod-note">Dès 39 € de produits, sachet compris.</p>
+          <p class="prod-note">Dès 39 € de produits, sachet compris.</p>
         </div>
       </div>
 
@@ -692,15 +746,15 @@
         </div>
         <div class="prod-body">
           <h3>Jus de pomme</h3>
-          <p class="prod-desc">Une bouteille d’un litre à retrouver sur le stand de Maïté et Olivier.</p>
+          <p class="prod-desc">Disponible uniquement sur le stand de Maïté et Olivier.</p>
           <div class="prod-footer">
-            <div class="prod-price">4,50 €<small>/ 1L</small></div>
-            <span class="market-only"><a href="#marches">Au marché uniquement</a></span>
+            <div class="prod-price">4,50 €<small>/ 1 L</small></div>
+            <span class="market-only"><a href="#marches">Voir les marchés</a></span>
           </div>
         </div>
       </div>
     </div>
-    <p class="prod-limite fi">Les prix des produits sont indiqués TTC. Le port est calculé pour la France métropolitaine selon le poids du panier.</p>
+    <p class="prod-limite fi">Prix TTC. Livraison Colissimo en France métropolitaine selon le poids du panier.</p>
 
     <div id="cart-cta" style="display:none;text-align:center;margin-top:32px;">
       <button onclick="openCart()" class="btn btn-primary" style="gap:12px;">
