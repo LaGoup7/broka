@@ -464,6 +464,18 @@ function thisSaturdayUTC() {
   }
 })();
 
+// Les liens profonds restent accessibles quand l’épicerie est repliée.
+const table = document.getElementById('table-ferme');
+function showGrocery(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (target && table.contains(target)) table.open = true;
+}
+showGrocery(location.hash);
+window.addEventListener('hashchange', () => showGrocery(location.hash));
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => showGrocery(link.hash));
+});
+
 // Un lien direct vers une recette ouvre sa fiche, même si elle avait été refermée.
 function openLinkedRecipe(hash) {
   if (!hash.startsWith('#recette-')) return;
@@ -793,33 +805,10 @@ window.addEventListener('scroll', markShelf, {passive:true});
 window.addEventListener('resize', markShelf);
 markShelf();
 
-const units = document.querySelector('.bottle-select');
-const heroPhoto = document.querySelector('.hero-photo img');
-function pairChosen() {
-  return units.querySelector(':checked')?.value === '2';
-}
+// Prix livré pour les deux bouteilles commandées seules.
+document.getElementById('ritual-total').textContent = price(quote([], BOTTLE_PAIR_KEYS).total);
+
 function syncOffers() {
-  const pair = pairChosen();
-  const keys = pair ? BOTTLE_PAIR_KEYS : ['vinaigre_500'];
-  const productUrl = '/vinaigre-de-cidre-bio-50-cl' + (pair ? '#deux' : '');
-  document.querySelector('.bottle-info a').href = productUrl;
-  document.querySelector('.hero-photo').href = productUrl;
-  document.querySelector('.bottle-info a').textContent = pair ? 'Sagar Ozpina · 2 × 50 cl' : 'Sagar Ozpina · 50 cl';
-  const offer = quote([],keys);
-  const image = pair ? 'verger-paire' : 'verger-flacon';
-  if (!heroPhoto.src.endsWith(image+'.webp')) {
-    const small = image + '-420';
-    heroPhoto.srcset = '/images/'+small+'.webp 420w, /images/'+image+'.webp 768w';
-    heroPhoto.src = '/images/'+image+'.webp';
-  }
-  heroPhoto.alt = pair ? 'Deux bouteilles de Sagar Ozpina de 50 cl' : 'Sagar Ozpina en bouteille de 50 cl';
-  document.querySelector('.hero-photo').classList.toggle('is-pair', pair);
-  document.getElementById('bottle-price').textContent = price(pair ? offer.total : offer.subtotal);
-  document.querySelector('.hero-bottle-price span').textContent = pair ? 'livrées' : 'hors livraison';
-  document.getElementById('add-sagar').textContent = pair ? 'Ajouter les deux' : 'Ajouter au panier';
-  document.getElementById('bottle-quote').textContent = pair
-    ? price(offer.total / 2) + ' par bouteille livrée' : '34 €/L';
-  document.querySelector('[data-duo-price]').textContent = price(quote([],DISCOVERY_DUO_KEYS).total);
   for (const el of document.querySelectorAll('[data-complement]')) {
     const key = el.dataset.complement;
     const offer = quote(cart, [key]);
@@ -836,9 +825,7 @@ function syncOffers() {
       : '';
   }
 }
-units.addEventListener('change',syncOffers);
 document.getElementById('add-sagar').addEventListener('click', () => {
-  if (!pairChosen()) return addToCart('vinaigre_500',{openDrawer:true});
   BOTTLE_PAIR_KEYS.forEach(incrementCartItem);
   refreshCartAfterAdd('Deux bouteilles ajoutées',true);
 });

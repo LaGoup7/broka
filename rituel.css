@@ -1,0 +1,148 @@
+/* BroKa Rituel */
+:root {--cream:#fcfaf3;--cream-dark:#f1ede0;--cream-bd:#ded9c8;--green-deep:#173f32;--green-mid:#2d5343;--brown:#895127;--clay:#9c4c22;--sage:#edf0e5}
+body {background:var(--cream)}
+.hd-nav {gap:clamp(16px,2.1vw,32px)}
+.hd-link.active::after {background:var(--clay)}
+#hero {background:#f8f5e9;color:var(--green-deep);padding:0}
+.dawn {display:grid;grid-template-columns:48% 52%;grid-template-rows:1fr 1fr;max-width:1512px;margin:auto}
+.dawn-intro,.dawn-buy {margin-left:max(7%,calc((min(100vw,1512px) - 1140px)/2));margin-right:9%}
+.dawn-intro {padding-top:clamp(35px,4.7vw,72px);align-self:end}
+.ritual-kicker {display:flex;align-items:center;gap:12px;color:var(--brown);text-transform:uppercase;letter-spacing:.15em;font-size:.73rem;font-weight:700;line-height:1.55}
+#hero h1 {font:600 clamp(4.5rem,7.3vw,7.3rem)/.99 var(--ff-disp);letter-spacing:-.061em;color:var(--green-deep);margin:22px 0 25px}
+#hero h1 em,.morning em {color:var(--clay);font-weight:400;font-style:italic;letter-spacing:-.055em}
+#hero h1 em {display:block;margin-left:.23em}
+.dawn-copy {max-width:42ch;line-height:1.57;font-size:clamp(1rem,1.3vw,1.16rem);text-wrap:pretty}
+.dawn-buy {align-self:start;margin-top:clamp(20px,2.1vw,34px);max-width:422px;padding:18px 0 clamp(32px,4vw,70px);border-top:1px solid #ccc6b1}
+.dawn-price {display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:14px}
+.dawn-price a {font:600 1.4rem/1.26 var(--ff-disp);letter-spacing:-.03em;color:var(--green-deep)}
+.dawn-price a:hover {text-decoration:underline}
+.dawn-price a span {font:400 .92rem var(--ff-body);letter-spacing:0;margin-left:6px;color:#565746;white-space:nowrap}
+.dawn-price p {color:var(--green-deep);font-weight:700;font-size:.95rem;white-space:nowrap}
+.dawn-price strong {font:700 1.95rem/1 var(--ff-disp);letter-spacing:-.04em}
+#hero #add-sagar {width:100%;display:flex;justify-content:center;align-items:center;gap:10px;padding:14px 12px;font:700 1rem var(--ff-body);min-height:52px;color:white;background:var(--green-deep);border:none;border-radius:6px;cursor:pointer}
+#hero #add-sagar:hover {background:#2f5b46}
+#hero :is(a,button):focus-visible,.more-at-table summary:focus-visible {outline:3px solid var(--clay);outline-offset:3px}
+.dawn-port {font-size:.82rem;color:#615b4e;line-height:1.4;margin-top:10px}
+.dawn-single {display:inline-block;margin-top:17px;font-size:.92rem;color:var(--green-deep);text-decoration:underline;text-decoration-color:#b78355;text-underline-offset:5px}
+.dawn-single:hover {color:var(--clay)}
+.dawn-image {grid-area:1/2/3/3;min-height:0;align-self:stretch;display:block;position:relative}
+.dawn-image img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dawn {grid-template-rows:auto auto;min-height:min(50vw,760px)}
+#rituel {padding:0 0 clamp(44px,6vw,88px)}
+.provenance {display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto clamp(35px,5vw,68px);padding:38px 0;border-bottom:1px solid var(--cream-bd)}
+.provenance>div {display:flex;gap:15px;align-items:flex-start;padding-right:24px}
+.provenance>div+div {padding-left:clamp(18px,2.3vw,32px);border-left:1px solid var(--cream-bd)}
+.provenance>div:last-child {padding-right:0}
+.provenance svg {width:41px;flex-shrink:0;stroke:var(--clay);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.provenance h2 {font-size:clamp(1.11rem,1.5vw,1.32rem);line-height:1.2;letter-spacing:-.025em}
+.provenance p {font-size:.93rem;line-height:1.47;margin-top:8px;max-width:35ch;text-wrap:pretty}
+.morning {display:grid;grid-template-columns:52% 1fr;gap:6%;align-items:center}
+.morning img {width:100%;height:100%;object-fit:cover;min-height:0;border-radius:6px}
+.morning h2 {font:600 clamp(2.3rem,4vw,3.55rem)/1.08 var(--ff-disp);letter-spacing:-.055em;margin:12px 0 22px}
+.morning p:not(.ritual-kicker) {font-size:1.04rem;line-height:1.62;max-width:47ch;text-wrap:pretty}
+.morning p.dilution {font-size:.95rem;margin:18px 0 21px;border-left:2px solid #b87637;padding-left:17px}
+#produits {background:#f4f3ea}
+#produits .format-nav {background:#f4f3ea}
+#produits .bottle-shelf {grid-template-columns:1fr 1fr;gap:20px}
+#produits .shelf-item {display:grid;grid-template-columns:41% 1fr;grid-template-rows:1fr auto auto 1fr;align-items:center;column-gap:22px;background:#fffcf6;overflow:hidden;border-radius:7px;padding:0 22px 0 0}
+#produits .shelf-link {display:contents}
+#produits .shelf-link img {grid-column:1;grid-row:1/5;align-self:center;border-radius:0}
+#produits .shelf-link:focus-visible h3 {outline:2px solid currentColor;outline-offset:3px}
+#produits .shelf-item h3 {align-self:end;margin:15px 0 7px;line-height:1.2;padding:0}
+#produits .shelf-item .shelf-price {padding:0;min-height:0;align-items:baseline;margin:15px 0 16px}
+#produits .shelf-item button {align-self:start;margin:0 0 16px;width:100%}
+#produits [data-bottles="pair"] {background:var(--green-deep)}
+#produits [data-bottles="pair"] :is(h3,p) {color:var(--cream)}
+#produits [data-bottles="pair"] .shelf-price :is(span,strong) {color:#ffd69c}
+#produits [data-bottles="pair"] button {color:var(--green-deep);background:#ffdfaa}
+#produits [data-bottles="pair"] button:hover {background:var(--cream)}
+#produits [data-bottles="pair"] button:focus-visible {outline-color:white}
+#table-ferme,#duo-decouverte,#questions-rituel {scroll-margin-top:calc(var(--header-h) + 72px)}
+.more-at-table {border-block:1px solid var(--cream-bd);margin:48px 0 0;padding:16px 0}
+.more-at-table>summary {display:flex;align-items:center;gap:22px;cursor:pointer;list-style:none;font:600 clamp(1.33rem,2.4vw,2.1rem)/1.25 var(--ff-disp);letter-spacing:-.035em}
+.more-at-table>summary::-webkit-details-marker {display:none}
+.more-at-table summary small {display:block;font:400 .95rem/1.45 var(--ff-body);letter-spacing:0;margin-top:5px}
+.more-at-table summary img {border-radius:5px}
+.more-at-table summary::after {content:"";margin:0 10px 0 auto;flex-shrink:0;width:12px;height:12px;border:solid var(--green-deep);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.more-at-table[open] summary::after {transform:rotate(225deg)}
+#produits #duo-decouverte {grid-template-columns:160px 1fr;max-width:580px;margin:26px auto 0}
+#produits #duo-decouverte :is(h3,p,.shelf-price span,.shelf-price strong){color:var(--green-deep);padding:0}
+#produits #duo-decouverte button {background:var(--green-deep);color:var(--cream)}
+#histoire {background:var(--sage)}
+#avis {background:#faf6eb}
+#vinaigre {padding-block:52px}
+#vinaigre .carnet-cover {grid-template-columns:32% 1fr;gap:5%}
+#vinaigre .carnet-cover-photo img {aspect-ratio:1.55;min-height:0;height:auto}
+#vinaigre #titre-cuisine {font-size:clamp(2rem,4vw,3.4rem);line-height:1.1}
+#vinaigre #titre-cuisine span {font-size:.59em;display:block;margin-top:8px}
+@media(min-width:741px) and (max-width:1000px){
+ .dawn {grid-template-columns:48% 52%;min-height:0}
+ .dawn-intro,.dawn-buy {margin-inline:7%}
+ .dawn-intro {padding-top:30px}
+ .dawn-buy {margin-top:19px;padding:14px 0 30px}
+ #hero h1 {font-size:7.8vw;margin:14px 0 18px}
+ .dawn-copy {font-size:.97rem}
+ .dawn-price a {font-size:1.25rem}
+ .dawn-price strong {font-size:1.6rem}
+ .provenance>div {display:block;padding-right:18px}
+ .provenance svg {margin-bottom:7px}
+ .morning {grid-template-columns:45% 1fr;gap:4%}
+}
+@media(min-width:900px) and (max-width:1020px){.hd-nav {gap:13px}.hd-nav .hd-link {font-size:.88rem}}
+@media(max-width:959px){
+ #produits .bottle-shelf {grid-template-columns:1fr}
+ #produits .shelf-item,#produits #duo-decouverte {grid-template-columns:min(36%,185px) 1fr;column-gap:15px;padding:10px 15px 10px 10px}
+ #produits .shelf-link img {border-radius:4px}
+ #produits .shelf-item h3 {margin-top:0}
+ #produits .shelf-item button {margin:0}
+ #produits .shelf-item .shelf-price {margin:7px 0 10px}
+}
+@media(max-width:740px){
+ .dawn {display:flex;flex-direction:column}
+ .dawn-intro,.dawn-buy {margin-inline:clamp(18px,5vw,32px);max-width:none}
+ .dawn-intro {padding-top:22px}
+ .ritual-kicker {font-size:.65rem;gap:8px}
+ .ritual-kicker svg {height:21px;width:30px}
+ #hero h1 {font-size:clamp(2rem,10.45vw,4.65rem);margin:10px 0 11px;line-height:1.1}
+ #hero h1 em {display:inline;margin:0}
+ .dawn-copy {font-size:.97rem;margin-bottom:18px;line-height:1.43;max-width:54ch}
+ .dawn-image {aspect-ratio:1.28;overflow:hidden;margin:0 clamp(18px,5vw,32px);border-radius:6px}
+ .dawn-image img {object-position:center 55%}
+ .dawn-buy {border:0;margin-top:0;padding:16px 0 26px}
+ .dawn-price {margin-bottom:12px}
+ .dawn-price strong {font-size:1.6rem}
+ .dawn-price a {font-size:1.22rem}
+ .dawn-port,.dawn-single {font-size:.81rem}
+ .dawn-single {margin-top:12px}
+ .provenance {grid-template-columns:1fr;padding:25px 0;gap:21px}
+ .provenance>div,.provenance>div+div {border:0;padding:0}
+ .provenance p {max-width:none;margin-top:5px}
+ .provenance svg {width:34px}
+ .morning {display:block}
+ .morning img {height:auto;margin-bottom:24px}
+ .morning h2 {margin-bottom:15px}
+ #vinaigre .carnet-cover {grid-template-columns:1fr}
+ #vinaigre .carnet-cover-photo {display:none}
+ .more-at-table>summary {gap:12px}
+ .more-at-table summary small {font-size:.84rem}
+ .more-at-table summary img {width:48px;height:auto}
+ #produits .format-nav a {font-size:clamp(.77rem,3.45vw,.92rem)}
+}
+
+/* Fiche Sagar Ozpina */
+.ritual-product .product-hero {background:#f8f5e9;color:var(--green-deep)}
+.ritual-product .product-copy h1 em {color:var(--clay)}
+.ritual-product .product-copy .sec-label {color:var(--brown)}
+.ritual-product .product-copy .product-taste {color:#423e34}
+.ritual-product .product-order,.ritual-product .bottle-choice label {border-color:#cbc5b2}
+.ritual-product .product-copy .product-delivery,.ritual-product .bottle-choice legend {color:#58594b}
+.ritual-product .product-order .product-shipping {color:var(--green-deep)}
+.ritual-product .bottle-choice input {accent-color:var(--green-deep)}
+.ritual-product .bottle-choice label:has(:checked) {color:var(--brown);font-weight:700}
+.ritual-product .product-order .product-add {background:var(--green-deep);color:var(--cream)}
+.ritual-product .product-order .product-add:hover {background:var(--green-mid)}
+.ritual-product .product-layout :focus-visible {outline-color:var(--brown)}
+.ritual-product .product-recipe img {height:auto}
+@media(max-width:550px){
+ #produits #duo-decouverte {grid-template-columns:36% minmax(0,1fr)}
+}
