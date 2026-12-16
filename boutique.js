@@ -127,6 +127,8 @@ function selectNoisettes(btn, key, price, label) {
     b.setAttribute('aria-pressed', String(b === btn));
   });
   noisettesKey = key;
+  document.querySelector('[data-complement^=noisettes]').dataset.complement = key;
+  syncOffers();
   const priceStr = price.toFixed(2).replace('.', ',');
   document.getElementById('noisettes-price').innerHTML = `${priceStr} €<small>/ ${label}</small>`;
 }
@@ -184,6 +186,14 @@ function renderCart() {
   empty.style.display = cart.length === 0 ? 'block' : 'none';
   foot.style.display  = cart.length > 0   ? 'block' : 'none';
   bottlePairOffer.hidden = !canAddSecondBottle();
+  cartDrawer.classList.toggle('has-items', cart.length > 0);
+  if (!bottlePairOffer.hidden) {
+    for (const [prefix, key] of [['pair','vinaigre_500'],['duo','xipister']]) {
+      const after = quote(cart,[key]).total;
+      document.getElementById(prefix+'-delta').textContent = '+ ' + price(after - subtotalCents - shipping);
+      document.getElementById(prefix+'-total').textContent = 'Total livré ' + price(after);
+    }
+  }
 
   items.innerHTML = cart.map(item => {
     const p         = CATALOG[item.key];
@@ -729,11 +739,19 @@ function syncOffers() {
   document.querySelector('.hero-photo').href = productUrl;
   document.querySelector('.bottle-info a').textContent = pair ? 'Sagar Ozpina · 2 × 50 cl' : 'Sagar Ozpina · 50 cl';
   const quoteSagar = quote(cart, keys);
+  const current = quote(cart).total;
+  const pairNote = document.getElementById('pair-note');
+  const pairPrice = quote([],BOTTLE_PAIR_KEYS).total;
+  const saving = quote([],['vinaigre_500']).total * 2 - pairPrice;
+  pairNote.textContent = cart.length
+    ? 'Ajout au panier, port compris · + ' + price(quoteSagar.total-current)
+    : (pair ? price(pairPrice / 2) + ' par bouteille livrée' : 'Deux bouteilles à ' + price(pairPrice) + ' livrées')
+      + ' · ' + price(saving) + ' de port économisés par rapport à deux commandes séparées.';
   const duo = quote(cart, DISCOVERY_DUO_KEYS);
-  const image = pair ? 'sagar-paire-880' : 'sagar-ozpina-studio';
+  const image = pair ? 'verger-paire' : 'verger-flacon';
   if (!heroPhoto.src.endsWith(image+'.webp')) {
-    const small = pair ? 'sagar-paire-440' : 'sagar-ozpina-studio-440';
-    heroPhoto.srcset = '/images/'+small+'.webp 440w, /images/'+image+'.webp 880w';
+    const small = image + '-420';
+    heroPhoto.srcset = '/images/'+small+'.webp 420w, /images/'+image+'.webp 768w';
     heroPhoto.src = '/images/'+image+'.webp';
   }
   heroPhoto.alt = pair ? 'Deux bouteilles de Sagar Ozpina de 50 cl' : 'Sagar Ozpina en bouteille de 50 cl';
@@ -748,9 +766,15 @@ function syncOffers() {
   document.querySelector('.hero-shipping').textContent = cart.length
     ? 'Avec le duo, votre panier atteindra ' + price(duo.total) + ', Colissimo inclus en France métropolitaine.'
     : 'Colissimo en France métropolitaine, pour chaque offre seule.';
+  for (const el of document.querySelectorAll('[data-complement]')) {
+    const key = el.dataset.complement;
+    const offer = quote(cart,[key]);
+    el.hidden = offer.subtotal < COMPLEMENT_MIN*100 || (key === 'poudre_guindillas' && cart.some(i => i.key===key && i.qty>=GUINDILLAS_MAX));
+    el.textContent = el.hidden ? '' : '+ ' + price(offer.total-current) + ' avec le port · Total ' + price(offer.total);
+  }
   for (const el of document.querySelectorAll('[data-quote]')) {
     const total = quote(cart,[el.dataset.quote]).total;
-    el.textContent = (cart.length ? 'Panier après ajout ' : 'Avec Colissimo ') + price(total);
+    el.textContent = (cart.length ? '+ ' + price(total-current) + ' avec le port · Total ' : 'Avec Colissimo ') + price(total);
   }
 }
 units.addEventListener('change',syncOffers);
@@ -777,7 +801,6 @@ function restoreCart() {
 window.addEventListener('storage', e => {
   if (!e.key || e.key === 'broka_cart') restoreCart();
 });
-document.getElementById('cart-bottle-offer-price').textContent = price(quote([], BOTTLE_PAIR_KEYS).total);
 renderCart();
 updateCartBtn();
 

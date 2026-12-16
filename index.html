@@ -300,43 +300,43 @@
           "@type": "ListItem",
           "position": 1,
           "name": "La vinaigrette du verger",
-          "url": "https://ferme-broka.fr/#recette-vinaigrette"
+          "url": "https://ferme-broka.fr/recettes/vinaigrette-du-verger.html"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Carottes rôties au thym",
-          "url": "https://ferme-broka.fr/#recette-carottes"
+          "url": "https://ferme-broka.fr/recettes/carottes-roties-au-thym.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Légumes marinés à la plancha",
-          "url": "https://ferme-broka.fr/#recette-plancha"
+          "url": "https://ferme-broka.fr/recettes/legumes-marines-plancha.html"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Jus de poêle aux champignons",
-          "url": "https://ferme-broka.fr/#recette-champignons"
+          "url": "https://ferme-broka.fr/recettes/champignons-jus-de-poele.html"
         },
         {
           "@type": "ListItem",
           "position": 5,
           "name": "Lentilles tièdes, pomme et persil",
-          "url": "https://ferme-broka.fr/#recette-lentilles"
+          "url": "https://ferme-broka.fr/recettes/lentilles-pomme-persil.html"
         },
         {
           "@type": "ListItem",
           "position": 6,
           "name": "Oignons rouges marinés minute",
-          "url": "https://ferme-broka.fr/#recette-oignons"
+          "url": "https://ferme-broka.fr/recettes/oignons-rouges-marines.html"
         },
         {
           "@type": "ListItem",
           "position": 7,
           "name": "Velouté de courge aux graines grillées",
-          "url": "https://ferme-broka.fr/#recette-veloute"
+          "url": "https://ferme-broka.fr/recettes/veloute-courge-graines.html"
         }
       ]
     }
@@ -344,6 +344,7 @@
 }
 </script>
   <link rel="stylesheet" href="/atelier.css">
+  <link rel="stylesheet" href="/verger.css">
 </head>
 <body>
 
@@ -462,10 +463,16 @@
     <div class="cart-empty" id="cart-empty">Votre panier est vide.<br><a href="#hero" onclick="closeCart()">Découvrir les bouteilles</a></div>
     <div id="cart-items"></div>
     <section class="cart-bottle-offer" id="cart-bottle-offer" aria-labelledby="cart-bottle-offer-title" hidden>
-      <h4 id="cart-bottle-offer-title">Une deuxième bouteille ?</h4>
-      <p>Deux Sagar Ozpina pour <strong id="cart-bottle-offer-price"></strong>, livraison incluse.</p>
-      <button class="btn btn-duo" id="cart-bottle-offer-button" type="button">Ajouter une seconde bouteille</button>
-      <button type="button" id="cart-xipister">Ajouter plutôt le Xipister · Duo à 49 € livré</button>
+      <h4 id="cart-bottle-offer-title">Compléter ma commande</h4>
+      <p>Les montants incluent la différence de port.</p>
+      <button id="cart-bottle-offer-button" type="button" class="extra">
+        <img src="/images/sagar-paire-440.webp" alt="" width="50" height="62" loading="lazy">
+        <span>Ajouter une 2ᵉ bouteille<small id="pair-total"></small></span><b id="pair-delta"></b>
+      </button>
+      <button id="cart-xipister" type="button" class="extra">
+        <img src="/images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="50" height="62" loading="lazy">
+        <span>Ajouter le Xipister<small id="duo-total"></small></span><b id="duo-delta"></b>
+      </button>
     </section>
   </div>
   <div class="cart-foot" id="cart-foot" style="display:none">
@@ -475,6 +482,7 @@
       <span id="cart-shipping">—</span>
     </div>
     <p class="cart-region">À domicile en France métropolitaine</p>
+    <p class="cart-eta">Comptez 1 à 2 jours ouvrés de préparation, puis 3 à 5 jours ouvrés de livraison.</p>
     <p id="cart-minimum" class="checkout-error" hidden>Les produits complémentaires sont disponibles à partir de 39 € hors livraison. Ajoutez un produit ou retirez le complément pour continuer.</p>
     <div class="cart-row total" aria-live="polite" aria-atomic="true"><span>Total avec livraison</span><span id="cart-total">0 €</span></div>
     <button class="btn btn-brown btn-full btn-lg" id="cart-checkout-btn" onclick="checkoutCart()">Renseigner mon adresse</button>
@@ -494,11 +502,11 @@
   <div class="container hero-layout">
     <div class="hero-content">
       <div class="hero-intro">
-        <p class="sec-label">Soule · Pays basque</p>
+        <p class="sec-label">Ferme Goyhenetxea</p>
         <h1 id="titre-sagar">Sagar <em>Ozpina</em></h1>
-        <p class="hero-kind">Vinaigre de cidre bio</p>
-        <p class="hero-sub">Un trait sur des carottes rôties, pour la fraîcheur de la pomme et une acidité franche.</p>
-        <a class="byline" href="#histoire"><img src="/images/broka-verger-maite-olivier-320.webp" alt="" width="50" height="50"><span>Les pommes de Maïté et Olivier<br> à Garindein</span></a>
+        <p class="hero-kind">Vinaigre de cidre bio du Pays basque</p>
+        <p class="hero-sub">Nous élaborons ce vinaigre avec les pommes de notre verger, à Garindein, au cœur de la Soule.</p>
+        <a class="byline" href="#histoire"><span class="portrait"><img src="/images/broka-verger-maite-olivier-320.webp" alt="" width="68" height="68"></span><span>Maïté &amp; Olivier Latchere<br><small>Producteurs à Garindein</small></span></a>
       </div>
       <div class="hero-offers">
         <div id="sagar-ozpina-50cl" class="hero-offer hero-offer--bottle">
@@ -513,6 +521,7 @@
           </fieldset>
           <button type="button" class="btn btn-primary" id="add-sagar">Ajouter au panier</button>
           <p id="bottle-quote" aria-live="polite">Port 9,50 € · Total 26,50 €</p>
+          <p id="pair-note">Deux bouteilles à 47 € livrées</p>
         </div>
         <div id="duo-decouverte" class="hero-offer hero-offer--duo">
           <a class="duo-thumb" href="/duo-sagar-ozpina-xipister" aria-label="Découvrir les deux bouteilles"><img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async"></a>
@@ -527,11 +536,26 @@
       </div>
     </div>
     <a class="hero-photo" href="/vinaigre-de-cidre-bio-50-cl" aria-label="Découvrir le Sagar Ozpina 50 cl">
-      <img src="images/sagar-ozpina-studio.webp" srcset="images/sagar-ozpina-studio-440.webp 440w, images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 759px) 52vw, 590px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="880" height="1100" fetchpriority="high">
+      <span class="campaign">
+        <img src="/images/verger-flacon.webp" srcset="/images/verger-flacon-420.webp 420w, /images/verger-flacon.webp 768w" sizes="(max-width:759px) 48vw, 550px" alt="Bouteille de vinaigre de cidre Sagar Ozpina de 50 cl" width="768" height="1024" fetchpriority="high">
+        <span class="imprint" aria-hidden="true"></span><span class="imprint back" aria-hidden="true"></span>
+      </span>
     </a>
   </div>
 </section>
 
+<section class="service-verger" aria-labelledby="titre-geste">
+  <div class="container">
+    <a class="geste-image" href="#recette-carottes" aria-label="Lire la recette des carottes rôties au thym"><img src="/images/verger-geste.webp" width="1254" height="624" loading="lazy" alt="Un filet de vinaigre sur les carottes rôties au thym"></a>
+    <div>
+      <p class="sec-label">À la sortie du four</p>
+      <h2 id="titre-geste">La dernière touche</h2>
+      <p>Sur les carottes encore chaudes, une cuillerée de Sagar Ozpina fait ressortir toute la douceur du légume. D’abord la pomme, puis une acidité franche.</p>
+      <p class="dose"><strong>Une bouteille, environ 33 cuillerées.</strong> Soit 0,51 € par cuillère à soupe de 15 ml, hors livraison.</p>
+      <a class="farm-buy" href="#recette-carottes">Les carottes rôties au thym</a>
+    </div>
+  </div>
+</section>
 <!-- ════ PRODUITS ════ -->
 <section id="produits">
   <div class="container">
@@ -560,7 +584,7 @@
         </div>
       </div>
       <div class="pack-card">
-        <a class="pack-img pack-photo" href="images/Duo_Recharge_1_5L_bouteille_500ml.png" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
+        <a class="pack-img pack-photo" href="images/quotidien-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo du Quotidien">
           <img src="images/quotidien-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 1,5 L" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
@@ -576,7 +600,7 @@
       </div>
 
       <div class="pack-card">
-        <a class="pack-img pack-photo" href="images/Pack_famille_vinaigre.png" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
+        <a class="pack-img pack-photo" href="images/reserve-studio.webp" target="_blank" rel="noopener" aria-label="Agrandir la photo de La Réserve">
           <img src="images/reserve-studio.webp" alt="Bouteille Sagar Ozpina 50 cl et recharge 3 L en carton noir" width="800" height="600" loading="lazy" decoding="async">
           <span class="pack-photo-zoom" aria-hidden="true"></span>
         </a>
@@ -635,6 +659,7 @@
           <p class="prod-desc">Une pincée de piment fruité sur les œufs ou dans la marinade des légumes.</p>
           <div class="prod-footer">
             <div class="prod-price">13,90 €<small>/ 40 g</small></div>
+            <small class="parcel-quote" data-complement="poudre_guindillas" hidden></small>
             <button class="btn-add" onclick="addToCart('poudre_guindillas')">Ajouter au panier</button>
           </div>
           <p class="prod-note">Dès 39 € de produits, pot compris. 3 pots maximum.</p>
@@ -654,6 +679,7 @@
           </div>
           <div class="prod-footer">
             <div class="prod-price" id="noisettes-price">4,90 €<small>/ 250 g</small></div>
+            <small class="parcel-quote" data-complement="noisettes_250g" hidden></small>
             <button class="btn-add" onclick="addNoisettes()">Ajouter au panier</button>
           </div>
           <p class="prod-note">Dès 39 € de produits, sachet compris.</p>
@@ -704,34 +730,17 @@
       </div>
     </div>
 
-    <div class="carnet-apercus">
-      <a class="recette-illustree" href="#recette-carottes">
-        <img src="images/carnet-carottes-roties.webp" alt="" width="860" height="573" loading="lazy" decoding="async">
-        <span class="recette-legende">
-          <strong>Carottes rôties au thym</strong>
-          <span>40 min</span>
-        </span>
-      </a>
-      <a class="recette-illustree" href="#recette-lentilles">
-        <img src="images/carnet-lentilles-pomme.webp" alt="" width="860" height="573" loading="lazy" decoding="async">
-        <span class="recette-legende">
-          <strong>Lentilles tièdes, pomme et persil</strong>
-          <span>15 min</span>
-        </span>
-      </a>
-    </div>
-
     <div class="carnet-layout">
       <div class="carnet-recipes">
-        <h3>Les recettes</h3>
-        <details class="carnet-recipe" id="recette-vinaigrette" open>
-          <summary>
+        <h3 id="index-recettes">Les recettes</h3>
+        <details class="carnet-recipe" id="recette-vinaigrette">
+          <summary><img class="plat" src="/images/vinaigrette-du-verger.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">La vinaigrette du verger</span>
             <span class="carnet-recipe-meta">Pour 4 · 5 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">Pour les salades et les pommes de terre tièdes.</p>
+            <img class="plat-large" src="/images/vinaigrette-du-verger.webp" alt="Pommes de terre tièdes à la vinaigrette de cidre" loading="lazy"><p class="carnet-recipe-deck">Pour les salades et les pommes de terre tièdes.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -751,17 +760,18 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/vinaigrette-du-verger.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
 
           </div>
         </details>
         <details class="carnet-recipe" id="recette-carottes">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-carottes-roties.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Carottes rôties au thym</span>
             <span class="carnet-recipe-meta">Pour 4 · 40 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">Un trait de vinaigre à la sortie du four.</p>
+            <img class="plat-large" src="/images/carnet-carottes-roties.webp" alt="Carottes rôties au thym sur la plaque du four" loading="lazy"><p class="carnet-recipe-deck">Un trait de vinaigre à la sortie du four.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -782,16 +792,17 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/carottes-roties-au-thym.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-plancha">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-plancha.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Légumes marinés à la plancha</span>
             <span class="carnet-recipe-meta">Pour 4 · 40 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">Courgettes, poivrons, ail et une pincée de guindilla.</p>
+            <img class="plat-large" src="/images/carnet-plancha.webp" alt="Courgettes et poivrons dorés à la plancha" loading="lazy"><p class="carnet-recipe-deck">Courgettes, poivrons, ail et une pincée de guindilla.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -813,16 +824,17 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/legumes-marines-plancha.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-champignons">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-champignons.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Jus de poêle aux champignons</span>
             <span class="carnet-recipe-meta">Pour 2 · 20 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">Déglacez la poêle pour garder tous les sucs.</p>
+            <img class="plat-large" src="/images/carnet-champignons.webp" alt="Champignons sautés au persil dans leur jus" loading="lazy"><p class="carnet-recipe-deck">Déglacez la poêle pour garder tous les sucs.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -844,16 +856,17 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/champignons-jus-de-poele.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-lentilles">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-lentilles-pomme.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Lentilles tièdes, pomme et persil</span>
             <span class="carnet-recipe-meta">Pour 4 · 15 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">Un accompagnement tiède, avec le croquant de la pomme.</p>
+            <img class="plat-large" src="/images/carnet-lentilles-pomme.webp" alt="Lentilles tièdes et dés de pomme" loading="lazy"><p class="carnet-recipe-deck">Un accompagnement tiède, avec le croquant de la pomme.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -874,16 +887,17 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/lentilles-pomme-persil.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-oignons">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-oignons.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Oignons rouges marinés minute</span>
             <span class="carnet-recipe-meta">Pour 4 · 40 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">À glisser dans un sandwich ou à servir avec une salade.</p>
+            <img class="plat-large" src="/images/carnet-oignons.webp" alt="Fines lamelles d’oignon rouge marinées" loading="lazy"><p class="carnet-recipe-deck">À glisser dans un sandwich ou à servir avec une salade.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -904,16 +918,17 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/oignons-rouges-marines.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
         <details class="carnet-recipe" id="recette-veloute">
-          <summary>
+          <summary><img class="plat" src="/images/carnet-veloute.webp" alt="" width="140" height="96" loading="lazy">
             <span class="carnet-recipe-title">Velouté de courge aux graines grillées</span>
             <span class="carnet-recipe-meta">Pour 4 · 5 min</span>
             <span class="carnet-recipe-icon" aria-hidden="true"></span>
           </summary>
           <div class="carnet-recipe-body">
-            <p class="carnet-recipe-deck">La touche finale d’un velouté déjà prêt.</p>
+            <img class="plat-large" src="/images/carnet-veloute.webp" alt="Velouté de courge avec graines grillées et huile d’olive" loading="lazy"><p class="carnet-recipe-deck">La touche finale d’un velouté déjà prêt.</p>
             <div class="carnet-recipe-columns">
               <div>
                 <h4>Ingrédients</h4>
@@ -932,6 +947,7 @@
                 </ol>
               </div>
             </div>
+            <div class="recipe-actions"><a class="farm-buy" href="/recettes/veloute-courge-graines.html">Fiche à imprimer</a><a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">Le vinaigre de la recette</a></div>
           </div>
         </details>
       </div>
@@ -974,8 +990,8 @@
         <h2 id="titre-ferme">À la ferme Goyhenetxea</h2>
         <div class="histoire-txt">
           <p>Maïté et Olivier Latchere sont la troisième génération à faire vivre la ferme familiale, à Garindein, en Soule.</p>
-          <p id="vinaigre-vivant">C’est avec les pommes de leur verger que Maïté et Olivier élaborent le Sagar Ozpina. Le jus de pomme devient d’abord du cidre. Une seconde fermentation transforme le cidre en vinaigre.</p>
-          <p>À table, commencez par une cuillerée dans la vinaigrette. Sur des légumes rôtis, attendez la sortie du four pour retrouver la note de pomme.</p>
+          <p id="vinaigre-vivant">Les agneaux pâturent entre les pommiers et participent à l’entretien du verger. C’est ici que commence l’histoire du Sagar Ozpina.</p>
+          <p>Vous les avez rencontrés au marché ? Retrouvez ici leur vinaigre de cidre et le Xipister pour les grillades.</p>
           <a class="farm-buy" href="/vinaigre-de-cidre-bio-50-cl">La bouteille de la ferme · 17 €</a>
         </div>
       </div>
@@ -986,23 +1002,17 @@
         <figcaption>Maïté et Olivier au verger de Garindein</figcaption>
       </figure>
     </div>
-    <div class="verger-images">
-      <figure class="verger-film">
-        <video controls preload="none" playsinline poster="images/film-du-verger.webp" aria-label="Remplissage d’une bouteille devant les agneaux du verger" width="576" height="1024">
+    <section class="chemin" aria-labelledby="chemin-titre">
+      <h3 id="chemin-titre">Du verger à la bouteille</h3>
+      <ol>
+        <li><div class="spring"><img src="/images/broka_couples_berger_verger.jpg" width="900" height="1196" alt="Les rangées de pommiers en fleurs à Garindein" loading="lazy"></div><h4>Les pommiers</h4><p>Le Sagar Ozpina prend racine ici, dans le verger familial en Soule.</p></li>
+        <li><img src="/images/verger-pommes.webp" width="1254" height="624" alt="Illustration de pommes à cidre dans une cagette" loading="lazy"><h4>La récolte</h4><p>Les pommes récoltées au verger donnent le jus à l’origine du cidre.</p></li>
+        <li><img src="/images/sagar-ozpina-hero.webp" width="900" height="1188" alt="La robe ambrée du Sagar Ozpina" loading="lazy"><h4><a href="/vinaigre-de-cidre-bio-50-cl" class="farm-buy">Du cidre au vinaigre</a></h4><p>Une première fermentation transforme le jus en cidre. La seconde apporte au vinaigre son acidité.</p></li>
+        <li><video controls preload="none" playsinline poster="images/film-du-verger.webp" aria-label="Remplissage d’une bouteille devant les agneaux du verger" width="576" height="1024">
           <source src="video_ecopaturage_vinaigre.mp4" type="video/mp4">
-        </video>
-        <figcaption>
-          <h3>Le troupeau dans le verger</h3>
-          <p>Les agneaux basques pâturent entre les pommiers et participent à l’entretien du verger.</p>
-        </figcaption>
-      </figure>
-      <a class="verger-closeup" href="/vinaigre-de-cidre-bio-50-cl">
-        <div class="verger-closeup-photo">
-          <img src="images/sagar-ozpina-hero.webp" alt="" width="900" height="1188" loading="lazy" decoding="async">
-        </div>
-        <span>Découvrir le vinaigre du verger</span>
-      </a>
-    </div>
+        </video><h4>La mise en bouteille</h4><p>Au verger, les agneaux pâturent entre les pommiers pendant que la bouteille se remplit.</p></li>
+      </ol>
+    </section>
   </div>
 </section>
 

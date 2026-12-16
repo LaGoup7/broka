@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:auto;max-width:1060px;background:#fffbf3;color:#0b382b;font:17px/1.53 Lato,Arial,sans-serif;padding:0 clamp(16px,5vw,54px)}
+header,footer,nav,aside,.brand{display:flex;align-items:center;gap:15px;justify-content:space-between}
+header,footer{padding:18px 0;border-bottom:1px solid #d6c6ab;font-size:.95rem;flex-wrap:wrap}
+a{color:#124332;text-decoration-color:#aa7435;text-underline-offset:4px;font-weight:700}
+a:hover{color:#84352c}
+a:focus-visible,button:focus-visible{outline:3px solid #8e5722;outline-offset:3px}
+.brand,h1,h2,nav a{font:600 1.65rem/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.03em}
+.brand{gap:9px;margin-right:auto;text-decoration:none}
+button{color:#fffaf0;border:0;border-radius:4px;background:#0a372b;font:700 .93rem Lato,Arial,sans-serif;cursor:pointer;padding:12px 18px}
+h1{font-size:clamp(2.45rem,6.1vw,4.4rem);text-wrap:balance;line-height:1.04;margin:16px 0}
+.intro{font:italic 1.22rem/1.4 Georgia,serif;margin:0}
+.over,nav small{display:block;color:#82531c;letter-spacing:.13em;text-transform:uppercase;font:700 .77rem/1.4 Lato,Arial,sans-serif;margin:42px 0 10px}
+.dish{display:block;width:100%;aspect-ratio:3.1;object-fit:cover;border-radius:5px}
+.recipe{display:grid;grid-template-columns:1fr 1.6fr;gap:6%;padding:12px 0 25px}
+ul{list-style:none;padding:0}ul li{padding:7px 0;border-bottom:1px solid #d6c6ab}
+ol{padding-left:23px}ol li{padding:3px 0 13px 10px}ol li::marker{font-weight:bold;color:#84352c}
+aside{justify-content:flex-start;background:#f3ecde;padding:20px;gap:22px;border-radius:5px}
+aside h2,aside p{margin:0 0 6px}
+aside img{border-radius:4px}
+nav{align-items:flex-start;padding:28px 0 38px;border-bottom:1px solid #d6c6ab}nav small{margin:0 0 7px}nav a{font-size:1.2rem;max-width:47%;text-decoration:none}nav a:last-child{text-align:right}
+footer{padding-bottom:36px}
+@media(max-width:670px){body{font-size:16px}.recipe{display:block}header,footer{font-size:.87rem;gap:10px}header button{padding:10px;font-size:.85rem}.brand{font-size:1.2rem}.dish{aspect-ratio:2.1}aside{padding:15px;gap:14px}aside h2{font-size:1.26rem}nav a{font-size:1.06rem}}
+@media(max-width:365px){.brand img{display:none}}
+@media print{@page{size:A4;margin:16mm}body{background:white;padding:0;font:11pt/1.38 Arial,sans-serif}header>*:not(.brand),button,footer,nav,aside{display:none}header{padding-top:0}.over{margin-top:14px}h1{font-size:29pt}.dish{height:44mm;object-fit:cover}.recipe{display:grid;gap:6%;grid-template-columns:1fr 1.65fr}h2{font-size:17pt}.brand img{display:block}li{break-inside:avoid}}

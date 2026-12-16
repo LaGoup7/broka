@@ -28,6 +28,14 @@ function syncProductOrder() {
   }
   const offer = quote([], keys);
   const combined = quote(cart, keys);
+  if (quantityChoice) {
+    const note = document.querySelector('.savings');
+    const paired = quote([],BOTTLE_PAIR_KEYS).total;
+    const saved = 2*quote([],['vinaigre_500']).total - paired;
+    note.textContent = count
+      ? 'Coût de cet ajout, port compris · + ' + price(combined.total - quote(cart).total)
+      : (pair ? price(paired/2)+' par bouteille livrée. ' : 'Pour deux bouteilles, ') + price(saved)+' de port économisés par rapport à deux commandes séparées.';
+  }
   shippingNote.textContent = count
     ? (quantityChoice ? '' : '36 € hors port. ') + 'Après ajout, votre panier atteindra ' + price(combined.total) + ', dont ' + price(combined.shipping) + ' de port.'
     : price(offer.subtotal) + ' + ' + price(offer.shipping) + ' de port, soit ' + price(offer.total) + ' au total.';

@@ -151,3 +151,5 @@
  .product-footer .container {flex-wrap:wrap;gap:10px}
  .bottle-choice label {min-height:50px}
 }
+
+.savings {font-size:.87rem; line-height:1.45; color:#ffda99; margin:9px 0}
