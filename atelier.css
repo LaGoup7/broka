@@ -99,7 +99,7 @@
 .farm-agenda p:last-child { color:#ccd9d0; }
 @media(max-width:940px){
  .farm-agenda { grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
- .farm-agenda h2 { grid-column:1/-1; }
+ .farm-agenda > div { grid-column:1/-1; }
  .farm-agenda br { display:none; }
  .farm-agenda article { border:0; border-top:1px solid #ffffff40; padding:16px 0 0; }
 }
@@ -189,3 +189,142 @@
 .cart-photo[src$="/poudre_de_guindillas.webp"] {
   filter: brightness(1.034);
 }
+
+/* Motif de la voûte sur la couverture et les fiches */
+#hero .hero-layout {max-width:1260px}
+#hero .hero-content {padding-block:clamp(28px,3vw,48px)}
+#hero .hero-sub {margin-bottom:16px;max-width:41ch}
+#hero .hero-kind {margin-top:20px}
+#hero .hero-intro .byline {display:flex;align-items:center;gap:12px;width:fit-content;color:var(--cream);font-size:.87rem;line-height:1.4;margin-bottom:20px}
+.byline img {border-radius:50%;object-fit:cover;object-position:50% 56%}
+.byline:hover span {text-decoration:underline;text-underline-offset:3px}
+#hero .hero-offer--bottle {grid-template-columns:1fr auto auto;gap:4px 14px}
+#hero .hero-bottle-price span {margin-left:6px}
+#hero .hero-offer a {text-decoration-color:#c79e68}
+#hero .hero-offer p, #hero .hero-shipping {color:#e2e8de}
+#hero #bottle-quote {grid-column:1/-1;font-variant-numeric:tabular-nums}
+.bottle-select {display:flex;border:0;gap:4px;min-width:0}
+.bottle-select legend,.bottle-select input {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bottle-select span {display:grid;place-items:center;min-height:44px;width:40px;border:1px solid #ffffff65;color:#fff;border-radius:4px;cursor:pointer;font-weight:bold}
+.bottle-select input:checked+span {background:var(--cream);color:var(--green-deep)}
+.bottle-select input:focus-visible+span {outline:2px solid #ffc47b;outline-offset:2px}
+@media(min-width:760px){
+ #hero .hero-layout {min-height:0}
+ #hero h1 {font-size:clamp(74px,7vw,98px)}
+ #hero .hero-photo {max-width:100%;margin-top:32px}
+ #hero .hero-photo img {object-position:45% center}
+}
+@media(max-width:759px) {
+ #hero .hero-content {padding:0}
+ #hero .hero-intro {padding-block:24px}
+ #hero .hero-sub {margin:0;line-height:1.4}
+ #hero .hero-kind {margin-top:16px}
+ #hero .hero-intro .byline {font-size:.77rem;line-height:1.35;margin:14px 0 0;gap:7px}
+ #hero .byline img {width:36px;height:36px}
+ #hero .byline br {display:none}
+ #hero .hero-photo {margin:14px 12px 0 0;border-radius:48% 48% 0 0 / 15% 15% 0 0;width:calc(100% - 12px);min-height:0}
+ #hero .hero-photo img {object-position:43% center}
+ #hero .hero-offers {padding-top:0}
+ #hero .btn {width:clamp(124px,34vw,148px)}
+}
+@media(max-width:439px),(min-width:760px) and (max-width:985px){
+ #hero .hero-offer--bottle {grid-template-columns:1fr auto;grid-template-areas:'info qty' 'quote add';gap:6px 10px}
+ #hero .bottle-info {grid-area:info}
+ #hero .bottle-select {grid-area:qty;justify-self:end}
+ #hero #add-sagar {grid-area:add}
+ #hero #bottle-quote {grid-area:quote;max-width:none;text-wrap:pretty}
+}
+@media(max-width:379px){
+ #hero .hero-intro {padding-block:18px}
+ #hero .hero-intro .byline {font-size:.76rem}
+ #hero .byline img {display:none}
+ #hero .hero-shipping {font-size:.77rem}
+}
+#produits .shop-heading {margin-bottom:16px}
+.format-nav {display:flex;flex-wrap:wrap;column-gap:clamp(16px,2.4vw,36px);margin-bottom:24px;border-top:1px solid var(--cream-bd)}
+.format-nav a,.farm-buy,.prod-desc a,.market-only a,.market-check a,.checkout-note a {color:var(--green-deep);font-weight:700;text-decoration:underline;text-decoration-color:#a68853;text-underline-offset:4px}
+.format-nav a {display:flex;align-items:center;min-height:44px;font-size:.95rem}
+.format-nav a:hover,.farm-buy:hover {color:var(--basque)}
+#produits :is(.product-card,.pack-card) {border:0;box-shadow:none;background:none;transform:none;border-radius:0}
+#produits :is(.prod-body,.pack-body) {padding:16px 0 0}
+#produits :is(.prod-img,.pack-img) {border-radius:6px}
+#produits :is(.prod-body,.pack-body) h3 {font-size:clamp(1.35rem,1.9vw,1.65rem);letter-spacing:-.03em;line-height:1.18}
+#produits :is(.prod-desc,.pack-desc) {color:var(--txt-md);font-size:.95rem;line-height:1.47;text-wrap:pretty}
+#produits :is(.prod-note,.parcel-quote,.prod-price small) {font:400 .84rem/1.45 var(--ff-body);color:#534e42}
+.parcel-quote {display:block;margin:0 0 12px}
+#produits .format-grid .pack-pricing {margin:0 0 6px}
+#produits .format-grid .prod-footer {gap:0}
+#produits .prod-price {display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px;line-height:1.4}
+#produits .products-grid .prod-footer {display:grid;gap:0;grid-template-columns:1fr;order:1;margin-top:auto}
+#produits .products-grid .prod-note {border:0;margin:0 0 10px;padding:0;color:var(--brown);min-height:2.9em}
+#produits .products-grid .market-only {display:flex;align-items:center;min-height:46px;font-size:.95rem}
+#produits .btn-add {height:auto;min-height:46px;width:100%;justify-content:center}
+#produits .pack-photo-zoom {display:none}
+#produits :is(.pack-img,.xipister-verger) {cursor:zoom-in}
+#produits .products-grid .prod-img {background:#f1eadc}
+#produits .products-grid .prod-img img {padding:0}
+#produits .products-grid,#produits .format-grid {row-gap:36px}
+#produits :is(#recharges,#coffrets,#xipister,#guindillas),#sagar-ozpina-50cl {scroll-margin-top:calc(var(--header-h) + 22px)}
+@media(max-width:529px){
+ .format-nav {column-gap:16px;margin-bottom:12px}
+ .format-nav a {font-size:.9rem}
+ #produits .products-grid .product-card {display:grid;grid-template-columns:32% 1fr;gap:16px;border-top:1px solid var(--cream-bd);padding-top:20px}
+ #produits .products-grid .prod-body {padding:0}
+ #produits .products-grid .prod-img {aspect-ratio:3/4}
+ #produits .products-grid .prod-desc {font-size:.9rem}
+ #produits .products-grid .prod-price {font-size:1.18rem;gap:0 6px}
+ #produits .products-grid .vrac-btn {padding:4px}
+ #produits .products-grid .vrac-sizes {gap:4px}
+ #produits .shop-subheading {border:none;margin-bottom:0}
+}
+.market-check {font-size:.87rem;margin-top:8px;color:var(--cream)}
+.market-check a {color:inherit;display:block}
+.guide-privacy {display:block;margin-top:9px;line-height:1.4;color:#534e42}
+.cart-region {font-size:.83rem;color:var(--txt-lt)}
+.continue,#cart-xipister {font:700 .88rem var(--ff-body);width:100%;color:var(--green-deep);text-decoration:underline;text-underline-offset:4px;min-height:44px;border:0;cursor:pointer;background:none}
+.cart-foot {padding-bottom:max(4px,env(safe-area-inset-bottom))}
+#cart-xipister {margin-top:4px}
+.field-error {display:block;color:#852022;font-size:.83rem}
+.dlv-cp-input[aria-invalid=true] {border-color:#852022}
+.dlv-cp-input {font-size:16px}
+#cart-drawer :focus-visible {outline:2px solid #865814;outline-offset:2px}
+#cart-drawer .cart-bottle-offer {padding:14px 14px 2px}
+#cart-drawer .cart-body {min-height:0}
+#toast:not(.show) {visibility:hidden}
+.stars-selector button {background:none;border:0;width:40px;height:44px;color:#686354}
+.stars-selector button.active,.stars-selector button:hover {color:#865814}
+.without-js {margin-top:80px;text-align:center}
+@media(max-width:420px) {
+ .avis-modal {padding:20px 14px}
+ .stars-selector {gap:2px}
+ .avis-field :is(input,textarea,select) {font-size:16px}
+ .cart-row.total {font-size:.97rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+#hero .byline img {flex:none}
+#hero .hero-intro .byline {text-wrap:pretty}
+#hero .hero-photo {align-self:center;max-height:740px}
+#hero .hero-photo.is-pair img {object-position:39% center}
+#hero .hero-bottle-price span {white-space:nowrap}
+#produits .products-grid .parcel-quote {margin-bottom:6px}
+.stars,.stars-selector button.active {color:#865814}
+@media(min-width:760px){
+ #hero .hero-photo {max-height:min(67vw,740px);height:calc(100% - 32px);width:min(100%,592px);border-radius:49% 49% 6px 6px / 25% 25% 6px 6px}
+}
+@media(max-width:759px) {
+ #hero .hero-photo {height:auto;min-height:0;aspect-ratio:0.61;width:min(calc(100% - 12px),248px);margin:14px 12px 14px 0;border-radius:49% 49% 5px 5px / 18% 18% 5px 5px}
+ #hero .hero-photo.is-pair img {object-position:36% center}
+ #hero .hero-intro .byline {max-width:23ch}
+ #hero .hero-intro {padding-block:20px}
+}
+@media(max-width:370px) {
+ #hero .hero-offer--bottle {column-gap:5px}
+ #hero .hero-offer--bottle a {font-size:.91rem}
+ #hero .hero-offer--bottle .btn {width:118px}
+ #hero .hero-offer--bottle #bottle-quote {font-size:.76rem}
+}
+
+.guide-fallback {display:inline-block;margin-top:8px;font-weight:bold;text-decoration:underline;color:var(--green-deep)}
+#guide-error[hidden]+.guide-fallback {display:none}

@@ -1,3 +1,5 @@
+import { BOTTLE_PAIR_KEYS, DISCOVERY_DUO_KEYS, loadCart, price, quote } from '/catalogue.js';
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a[data-cart-action]');
   if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -11,29 +13,24 @@ document.addEventListener('click', event => {
 const quantityChoice = document.querySelector('.bottle-choice');
 const productAction = document.querySelector('.product-add');
 const shippingNote = document.querySelector('.product-shipping');
-const defaultNote = shippingNote.textContent;
-const defaultAction = productAction.textContent;
+if (quantityChoice && location.hash === '#deux') quantityChoice.querySelector('[value="2"]').checked = true;
 const cartLink = document.querySelector('.product-cart');
 
 function syncProductOrder() {
-  let count = 0;
-  try {
-    const saved = JSON.parse(localStorage.getItem('broka_cart') || '[]');
-    count = saved.reduce((total, item) => total + Number(item.qty), 0);
-  } catch { /* Le panier reste accessible même si le stockage est bloqué. */ }
-  cartLink.textContent = count > 0 ? 'Panier (' + count + ')' : 'Panier';
+  const cart = loadCart();
+  const count = cart.reduce((total, item) => total + item.qty, 0);
+  cartLink.textContent = count ? 'Panier (' + count + ')' : 'Panier';
   const pair = quantityChoice?.querySelector(':checked')?.value === '2';
+  const keys = !quantityChoice ? DISCOVERY_DUO_KEYS : pair ? BOTTLE_PAIR_KEYS : ['vinaigre_500'];
   if (quantityChoice) {
     productAction.dataset.cartAction = pair ? 'bottle_pair' : 'vinaigre_500';
-    productAction.textContent = pair ? 'Ajouter les 2 bouteilles' : defaultAction;
+    productAction.textContent = pair ? 'Ajouter les 2 bouteilles' : 'Ajouter au panier';
   }
-  if (!quantityChoice) {
-    document.querySelector(".product-order strong").textContent = count > 0 ? "36 €" : "49 €";
-    document.querySelector(".product-unit").textContent = count > 0 ? "hors livraison" : "livré";
-  }
-  shippingNote.textContent = count > 0
-    ? 'Le panier calcule la livraison pour toute la commande.'
-    : pair ? '47 € livrées par Colissimo en France métropolitaine, dont 13 € de port.' : defaultNote;
+  const offer = quote([], keys);
+  const combined = quote(cart, keys);
+  shippingNote.textContent = count
+    ? (quantityChoice ? '' : '36 € hors port. ') + 'Après ajout, votre panier atteindra ' + price(combined.total) + ', dont ' + price(combined.shipping) + ' de port.'
+    : price(offer.subtotal) + ' + ' + price(offer.shipping) + ' de port, soit ' + price(offer.total) + ' au total.';
 }
 quantityChoice?.addEventListener('change', syncProductOrder);
 window.addEventListener('pageshow', syncProductOrder);

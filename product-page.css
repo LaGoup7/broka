@@ -103,8 +103,6 @@
 .product-recipe img,.duo-contents dt img { border-radius:5px; }
 .duo-contents dl div { border:0; padding:0; }
 .duo-contents dt img { width:100%; aspect-ratio:2.1; object-fit:cover; margin-bottom:18px; }
-.duo-contents dl div:last-child dt { overflow:hidden; }
-.duo-contents dl div:last-child dt img { width:200%; max-width:none; aspect-ratio:4.2; object-position:50% 64%; transform:translateX(-3%); }
 .duo-contents dt { font-size:clamp(1.5rem,2.4vw,2rem); }
 .duo-contents dd { max-width:52ch; }
 @media(max-width:850px) {
@@ -141,4 +139,15 @@
 @media(prefers-reduced-motion:no-preference) {
   .product-bottle:has(.pair-photo) img { animation:develop-photo .24s ease-out; }
   @keyframes develop-photo { from { opacity:.62; } to { opacity:1; } }
+}
+
+.product-copy .product-delivery {font-size:.84rem;color:#dae4d8}
+.product-order .product-shipping {color:#fff;font-weight:700}
+.product-links {display:grid;gap:12px;margin-top:22px!important;font-weight:700}
+.duo-contents dt img {height:auto;object-position:50% 50%}
+.product-page .product-footer a {font-size:.93rem}
+.product-layout :focus-visible {outline:2px solid #fff;outline-offset:4px}
+@media(max-width:480px){
+ .product-footer .container {flex-wrap:wrap;gap:10px}
+ .bottle-choice label {min-height:50px}
 }

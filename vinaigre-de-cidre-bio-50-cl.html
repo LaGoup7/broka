@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl">
   <meta property="og:type" content="product">
   <meta property="og:title" content="Sagar Ozpina · Vinaigre de cidre bio 50 cl">
-  <meta property="og:description" content="Les pommes du verger de Maïté et Olivier, fermentées à Garindein, en Soule.">
+  <meta property="og:description" content="Les pommes du verger de Maïté et Olivier, en Soule, à Garindein.">
   <meta property="og:url" content="https://ferme-broka.fr/vinaigre-de-cidre-bio-50-cl">
   <meta property="og:image" content="https://ferme-broka.fr/images/sagar-ozpina-studio.webp">
   <meta property="og:image:alt" content="Sagar Ozpina en bouteille de 50 cl">
@@ -19,6 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/boutique.css">
   <link rel="stylesheet" href="/product-page.css">
+  <link rel="modulepreload" href="/catalogue.js">
+  <meta name="twitter:card" content="summary_large_image">
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
     {
@@ -27,7 +29,7 @@
       "@id": "https://ferme-broka.fr/#product-vinaigre-500",
       "name": "Sagar Ozpina — vinaigre de cidre bio 50 cl",
       "image": "https://ferme-broka.fr/images/sagar-ozpina-studio.webp",
-      "description": "Vinaigre de cidre bio élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein. Fermenté à l’air libre, non filtré et non pasteurisé.",
+      "description": "Vinaigre de cidre bio élaboré par Maïté et Olivier avec les pommes de leur verger à Garindein.",
       "brand": { "@type": "Brand", "name": "BroKa" },
       "offers": {
         "@type": "Offer",
@@ -64,25 +66,27 @@
               <label><input type="radio" name="bottles" value="2">2 bouteilles <b>34 €</b></label>
             </fieldset>
             <a class="product-add" href="/#sagar-ozpina-50cl" data-cart-action="vinaigre_500">Ajouter au panier</a>
-            <p class="product-shipping" aria-live="polite">Livraison au panier. Deux bouteilles seules, 47 € livrées en France métropolitaine.</p>
+            <p class="product-shipping" aria-live="polite">17 € + 9,50 € de port, soit 26,50 € au total.</p>
+            <p class="product-delivery">Colissimo à domicile · France métropolitaine</p>
           </div>
         </div>
         <figure class="product-bottle">
           <img src="/images/sagar-ozpina-studio.webp" srcset="/images/sagar-ozpina-studio-440.webp 440w, /images/sagar-ozpina-studio.webp 880w" sizes="(max-width: 670px) 42vw, 412px" width="880" height="1100" alt="La bouteille entière de Sagar Ozpina, 50 cl" fetchpriority="high">
-          <img class="pair-photo" src="/images/sagar-paire-880.webp" srcset="/images/sagar-paire-440.webp 440w, /images/sagar-paire-880.webp 880w" sizes="(max-width: 850px) 45vw, 490px" width="880" height="1100" alt="Deux bouteilles de Sagar Ozpina de 50 cl chacune" fetchpriority="low">
+          <img loading="lazy" class="pair-photo" src="/images/sagar-paire-880.webp" srcset="/images/sagar-paire-440.webp 440w, /images/sagar-paire-880.webp 880w" sizes="(max-width: 850px) 45vw, 490px" width="880" height="1100" alt="Deux bouteilles de Sagar Ozpina de 50 cl chacune" fetchpriority="low">
         </figure>
       </div>
     </section>
     <div class="container product-story">
       <section aria-labelledby="du-verger">
         <h2 id="du-verger">Des pommes de Garindein</h2>
-        <p>Maïté et Olivier font leur vinaigre à la ferme Goyhenetxea, avec les pommes de leur verger en Soule. Le jus fermente en cidre, puis le cidre devient vinaigre. Ils le mettent en bouteille sans le filtrer ni le pasteuriser.</p>
+        <p>Maïté et Olivier font leur vinaigre à la ferme Goyhenetxea, avec les pommes de leur verger en Soule. Le jus fermente en cidre, puis le cidre devient vinaigre. Pour quatre, mélangez une cuillerée à soupe de vinaigre à trois cuillerées d’huile. Une bouteille permet de préparer environ 33 vinaigrettes à cette dose.</p>
         <dl class="product-facts">
           <div><dt>Contenance</dt><dd>50 cl</dd></div>
           <div><dt>Origine</dt><dd>Garindein, Pays Basque</dd></div>
-          <div><dt>Certification</dt><dd>Agriculture biologique · FR-BIO-10</dd></div>
+          <div><dt>Par vinaigrette</dt><dd>Environ 0,51 € de vinaigre pour 15 ml, hors port</dd></div>
           <div><dt>Livraison</dt><dd>Colissimo en France métropolitaine</dd></div>
         </dl>
+        <p class="product-links"><a href="/#recharges">Déjà une bouteille ? Les recharges dès 23 €/L</a><a href="/duo-sagar-ozpina-xipister">Pour les grillades, le duo avec Xipister</a></p>
       </section>
       <figure class="product-recipe">
         <img src="/images/vinaigrette-du-verger-480.webp" width="480" height="320" loading="lazy" decoding="async" alt="Pommes de terre tièdes à la vinaigrette du verger">
@@ -101,6 +105,6 @@
       <a href="/mentions-legales.html">Mentions légales et CGV</a>
     </div>
   </footer>
-  <script src="/product-cart.js" defer></script>
+  <script src="/product-cart.js" type="module"></script>
 </body>
 </html>
