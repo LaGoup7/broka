@@ -14,7 +14,6 @@
 .imprint.back {display:none}
 .is-pair .imprint {left:28.2%;top:41.9%;width:22.45%;height:21.3%;z-index:1}
 .is-pair .imprint.back {display:block;left:50.6%;top:41.2%;width:21.1%;height:20.55%;z-index:0;background-size:408% 378%;background-position:45% 60.6%}
-#hero #pair-note {color:#f6d79d;grid-column:1/-1;font-size:.84rem;text-wrap:pretty;line-height:1.4;margin-top:3px}
 #hero .hero-offer--duo img {height:95px;width:76px}
 #hero .hero-offer--duo {grid-template-areas:'photo copy copy' 'photo price button';column-gap:15px}
 #hero .hero-duo-price {align-self:center}
@@ -42,7 +41,6 @@
  #hero .hero-offer--duo img {width:68px;height:86px}
  #hero .hero-offer--duo {column-gap:12px}
  #hero .hero-duo-copy a {font-size:1.03rem}
- #hero #pair-note {font-size:.79rem}
 }
 @media(max-width:370px) {
  #hero .hero-intro {padding:14px 6px 14px 12px}
@@ -166,7 +164,6 @@ html:has(#film-bouteille[open]) {overflow:hidden}
 .shelf-price {display:flex;align-items:baseline;gap:4px 10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
 .shelf-price strong,.gift-price strong {color:var(--green-deep);font:700 1.55rem/1.3 var(--ff-disp)}
 .shelf-price span {font-size:.88rem;color:var(--txt-lt)}
-.shelf-item .shelf-total {color:var(--green-deep);font-size:.92rem;font-weight:700;margin:3px 0 12px}
 #produits .btn-add {padding:10px 12px}
 #produits .btn-add:disabled {background:var(--cream-dark);color:#56503d;cursor:default;transform:none;box-shadow:none}
 .shop-delivery {font-size:.88rem;color:var(--txt-lt);margin:17px auto 0;text-align:center;line-height:1.4}
@@ -175,14 +172,13 @@ html:has(#film-bouteille[open]) {overflow:hidden}
 #produits .gift-shelf {display:grid;grid-template-columns:52% 1fr;align-items:center;background:var(--green-deep);border-radius:8px;overflow:hidden;margin-top:clamp(44px,6vw,78px)}
 .gift-shelf img {height:100%;width:100%;object-fit:cover}
 .gift-shelf>div {padding:clamp(25px,3.6vw,54px)}
-.gift-shelf :is(h2,p,li),.gift-shelf .gift-price strong,#produits .gift-shelf .parcel-quote {color:var(--cream)}
+.gift-shelf :is(h2,p,li),.gift-shelf .gift-price strong {color:var(--cream)}
 .gift-shelf .sec-label {color:#edd4a7}
 .gift-shelf h2 {font-size:clamp(1.75rem,3vw,2.65rem);line-height:1.12;margin-bottom:12px}
 .gift-shelf p {line-height:1.5}
 .gift-shelf ul {list-style:none;margin:17px 0}
 .gift-shelf li {display:flex;justify-content:space-between;gap:12px;font-size:.93rem;padding:7px 0;border-bottom:1px solid #fff3}
 .gift-price {display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:16px}
-#produits .gift-price .parcel-quote {margin:0;font-size:.92rem}
 #produits .gift-shelf button {background:var(--cream);color:var(--green-deep)}
 #produits .gift-shelf button:hover {background:#edd4a7}
 #produits .gift-shelf button:focus-visible {outline-color:white}
@@ -212,7 +208,6 @@ html:has(#film-bouteille[open]) {overflow:hidden}
  .shelf-item .shelf-price {padding-top:7px;gap:1px 6px}
  .shelf-price strong {font-size:1.25rem}
  .shelf-price span {font-size:.81rem}
- .shelf-item .shelf-total {font-size:.85rem;margin-bottom:8px}
  #produits .shelf-item .btn-add {font-size:.9rem;min-height:44px;padding:8px 4px}
  .shop-delivery {text-align:left}
  #produits .gift-shelf {grid-template-columns:1fr}
@@ -233,4 +228,72 @@ html:has(#film-bouteille[open]) {overflow:hidden}
 @media(min-width:1000px) and (max-width:1180px){
  #produits .gift-shelf {grid-template-columns:55% 1fr}
  .gift-shelf>div {padding:26px}
+}
+
+/* Duo plancha et prix des offres */
+#hero .hero-offers {border-top:0}
+#hero .hero-offer--duo {background:var(--cream);padding:12px 16px 12px 12px;border:0;border-radius:8px;gap:6px 16px}
+#hero .hero-offer--duo :is(p,a,strong) {color:var(--green-deep)}
+#hero .hero-offer--duo a:hover {color:var(--basque)}
+#hero .hero-offer--duo .hero-duo-copy a {font-size:clamp(1.3rem,2vw,1.55rem);text-decoration:none;letter-spacing:-.02em}
+#hero .hero-offer--duo img {width:90px;height:auto;aspect-ratio:4/5}
+#hero .hero-offer--duo .hero-duo-price strong {font-size:clamp(1.7rem,2.4vw,2rem);font-weight:700}
+#hero .hero-duo-price span {font-weight:700;font-size:1rem}
+#hero .hero-offer--duo .btn {background:var(--green-deep);color:var(--cream);border:0}
+#hero .hero-offer--duo .btn:hover {background:var(--green-mid)}
+#hero .hero-offer--duo :is(a,button):focus-visible {outline:2px solid var(--basque);outline-offset:3px}
+#hero #add-sagar {color:var(--cream);border:1px solid #ffffff99;background:transparent}
+#hero #add-sagar:hover {background:#ffffff18}
+#hero .hero-offer--bottle {border:0;padding:16px 0 0}
+#hero .hero-shipping {margin-top:9px}
+.shop-delivery {text-align:left;margin:-5px 0 18px;font-size:.92rem}
+.comparison td:nth-child(3) {font-weight:400;color:var(--txt-md)}
+.comparison td span {color:var(--txt-lt)}
+.comparison td:last-child {font-weight:700;color:var(--green-deep)}
+.shelf-price {margin-bottom:13px}
+.shelf-price span {font-size:.92rem}
+.shelf-item[data-bottles="duo"] {background:var(--green-deep);color:var(--cream);border-radius:7px;overflow:hidden;padding-bottom:16px}
+[data-bottles="duo"] .shelf-link img {border-radius:0}
+[data-bottles="duo"] :is(h3,p,.shelf-price) {color:var(--cream);padding-inline:18px}
+[data-bottles="duo"] .shelf-price :is(strong,span) {color:#ffd291;font-weight:700}
+[data-bottles="duo"] .shelf-price strong {font-size:1.85rem}
+#produits [data-bottles="duo"] .btn-add {background:#ffcb86;color:var(--green-deep);margin-inline:18px;width:auto}
+#produits [data-bottles="duo"] .btn-add:hover {background:#ffe0b6}
+#produits [data-bottles="duo"] :focus-visible {outline:2px solid white;outline-offset:-3px}
+#produits [data-bottles="duo"] button:focus-visible {outline-offset:3px}
+#produits .gift-price small {color:var(--cream);font:400 .92rem var(--ff-body)}
+#produits .format-grid :is(.pack-pricing,.prod-price) {margin:0 0 13px}
+@media(min-width:720px){
+ .shelf-item {padding-bottom:16px}
+ .shelf-item .shelf-price {min-height:51px;align-items:center}
+}
+@media(max-width:849px){
+ .shop-delivery {font-size:.86rem;margin:0 0 14px}
+ .comparison td span {display:block}
+}
+@media(max-width:719px){
+ .shelf-item {grid-template-rows:auto 1fr auto auto}
+ .shelf-link img {grid-row:1/5}
+ .shelf-item .shelf-price {margin-bottom:9px}
+ .shelf-item[data-bottles="duo"] {padding:10px;column-gap:13px}
+ [data-bottles="duo"] :is(h3,p,.shelf-price) {padding:0}
+ [data-bottles="duo"] .shelf-link img {border-radius:4px;align-self:center}
+ [data-bottles="duo"] .shelf-price strong {font-size:1.56rem}
+ #produits [data-bottles="duo"] .btn-add {margin:0;width:100%}
+ #produits [data-bottles="duo"] .shelf-link:focus-visible img {outline-color:white}
+ .shelf-price span {font-size:.83rem}
+ .shelf-item[data-bottles="duo"]+.shelf-item {border:0;padding-top:0}
+}
+@media(max-width:460px),(min-width:760px) and (max-width:920px){
+ #hero .hero-offer--duo {padding:10px;column-gap:10px}
+ #hero .hero-offer--duo img {width:76px}
+ #hero .hero-offer--duo .hero-duo-price strong {font-size:1.58rem}
+ #hero .hero-duo-price span {font-size:.86rem}
+ #hero .hero-offer--duo .btn {width:auto;padding-inline:12px;font-size:.87rem}
+}
+@media(max-width:359px){
+ #hero .hero-offer--duo {padding:8px;column-gap:7px}
+ #hero .hero-offer--duo .hero-duo-price strong {font-size:1.32rem}
+ #hero .hero-offer--duo img {width:63px}
+ #hero .hero-offer--duo .btn {font-size:.8rem;padding-inline:8px}
 }

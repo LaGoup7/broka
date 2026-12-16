@@ -153,3 +153,7 @@
 }
 
 .savings {font-size:.87rem; line-height:1.45; color:#ffda99; margin:9px 0}
+.bottle-choice b small {font:400 .82rem var(--ff-body);white-space:nowrap}
+.duo-page .product-order strong,.duo-page .product-order .product-unit {color:#ffcf89}
+.duo-page .product-order .product-unit {font-size:1.08rem;font-weight:700}
+@media(max-width:389px){.bottle-choice b {text-align:right}.bottle-choice b small {display:block}}

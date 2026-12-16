@@ -509,10 +509,19 @@
         <a class="byline" href="#histoire"><span class="portrait"><img src="/images/broka-verger-maite-olivier-320.webp" alt="" width="68" height="68"></span><span>Maïté &amp; Olivier Latchere<br><small>Producteurs à Garindein</small></span></a>
       </div>
       <div class="hero-offers">
+        <div id="duo-decouverte" class="hero-offer hero-offer--duo">
+          <a class="duo-thumb" href="/duo-sagar-ozpina-xipister" aria-label="Découvrir le duo plancha"><img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async"></a>
+          <div class="hero-duo-copy">
+            <a href="/duo-sagar-ozpina-xipister">Le duo plancha</a>
+            <p>Vinaigre et sauce Xipister · 2 × 50 cl</p>
+          </div>
+          <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> <span id="duo-basis">livré</span></p>
+          <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
+        </div>
         <div id="sagar-ozpina-50cl" class="hero-offer hero-offer--bottle">
           <div class="bottle-info">
             <a href="/vinaigre-de-cidre-bio-50-cl">Sagar Ozpina · 50 cl</a>
-            <p class="hero-bottle-price"><strong id="bottle-price">17 €</strong> <span>34 €/L</span></p>
+            <p class="hero-bottle-price" aria-live="polite"><strong id="bottle-price">17 €</strong> <span>hors livraison</span></p>
           </div>
           <fieldset class="bottle-select">
             <legend>Quantité</legend>
@@ -520,19 +529,9 @@
             <label><input type="radio" name="units" value="2"><span>2</span></label>
           </fieldset>
           <button type="button" class="btn btn-primary" id="add-sagar">Ajouter au panier</button>
-          <p id="bottle-quote" aria-live="polite">Port 9,50 € · Total 26,50 €</p>
-          <p id="pair-note">Deux bouteilles à 47 € livrées</p>
+          <p id="bottle-quote">34 €/L</p>
         </div>
-        <div id="duo-decouverte" class="hero-offer hero-offer--duo">
-          <a class="duo-thumb" href="/duo-sagar-ozpina-xipister" aria-label="Découvrir les deux bouteilles"><img src="images/duo-sagar-ozpina-xipister-pierre-440.webp" alt="" width="440" height="550" decoding="async"></a>
-          <div class="hero-duo-copy">
-            <a href="/duo-sagar-ozpina-xipister">Sagar Ozpina + Xipister</a>
-            <p>Vinaigre et sauce pour grillades · 2 × 50 cl</p>
-          </div>
-          <p class="hero-duo-price"><strong data-duo-price="total">49 €</strong> <span id="duo-basis">livré</span></p>
-          <button type="button" class="btn btn-duo" onclick="addDiscoveryDuo()">Ajouter le duo</button>
-        </div>
-        <p class="hero-shipping">Colissimo en France métropolitaine, pour chaque offre seule.</p>
+        <p class="hero-shipping">Prix livrés valables en France métropolitaine pour une offre seule.</p>
       </div>
     </div>
     <a class="hero-photo" href="/vinaigre-de-cidre-bio-50-cl" aria-label="Découvrir le Sagar Ozpina 50 cl">
@@ -562,29 +561,38 @@
     <div class="shop-intro">
       <h2 class="shop-heading" id="formats">La boutique de la ferme</h2>
       <details class="shop-compare" hidden>
-        <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 17v-6h4v6m5 0V4h4v13"/></svg>Comparer les formats de vinaigre</summary>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 17v-6h4v6m5 0V4h4v13"/></svg>Comparer les prix et la livraison</summary>
         <div class="comparison">
           <table>
-            <caption>Sagar Ozpina · Prix par format</caption>
-            <thead><tr><th scope="col">Format</th><th scope="col">Prix TTC</th><th scope="col">Pour 50 cl</th><th scope="col">Livré</th></tr></thead>
+            <caption>Bouteilles et recharges</caption>
+            <thead><tr><th scope="col">Format</th><th scope="col">Pour 50 cl</th><th scope="col">Prix + port</th><th scope="col">Livré</th></tr></thead>
             <tbody></tbody>
           </table>
-          <p>Le prix pour 50 cl est calculé hors port. Le total livré inclut Colissimo en France métropolitaine pour chaque offre commandée seule.</p>
+          <p>Le prix pour 50 cl concerne le vinaigre seul, hors port. Chaque total inclut la livraison Colissimo en France métropolitaine pour cette offre seule.</p>
         </div>
       </details>
     </div>
+    <p class="shop-delivery">Colissimo en France métropolitaine. Prix livrés valables pour une offre seule. Port calculé au panier pour les autres commandes.</p>
     <nav class="format-nav" aria-label="Rayons de la boutique">
       <a href="#bouteilles">Bouteilles</a><a href="#recharges">Recharges</a><a href="#coffrets">Coffret</a><a href="#epicerie">Épicerie</a>
     </nav>
     <div class="bottle-shelf" id="bouteilles">
+      <article class="shelf-item" data-bottles="duo">
+        <a href="/duo-sagar-ozpina-xipister" class="shelf-link">
+          <img src="/images/duo-sagar-ozpina-xipister-pierre-440.webp" srcset="/images/duo-sagar-ozpina-xipister-pierre-440.webp 440w, /images/duo-sagar-ozpina-xipister-pierre.webp 840w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Le vinaigre de cidre et la sauce pour grillades" loading="lazy" width="440" height="550">
+          <h3>Le duo plancha</h3>
+        </a>
+        <p>Vinaigre et Xipister · 2 × 50 cl</p>
+        <div class="shelf-price"><strong>49 €</strong><span>livré</span></div>
+        <button type="button" class="btn-add" aria-label="Ajouter le duo · Le duo plancha">Ajouter le duo</button>
+      </article>
       <article class="shelf-item" data-bottles="single">
         <a href="/vinaigre-de-cidre-bio-50-cl" class="shelf-link">
           <img src="/images/sagar-ozpina-studio-440.webp" srcset="/images/sagar-ozpina-studio-440.webp 440w, /images/sagar-ozpina-studio.webp 880w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Une bouteille de vinaigre de cidre" loading="lazy" width="440" height="550">
           <h3>Sagar Ozpina</h3>
         </a>
         <p>Vinaigre de cidre bio · 50 cl</p>
-        <div class="shelf-price"><strong>17 €</strong><span>+ 9,50 € de port</span></div>
-        <p class="shelf-total">26,50 € livrée</p>
+        <div class="shelf-price"><strong>17 €</strong><span>hors livraison</span></div>
         <button type="button" class="btn-add" aria-label="Ajouter au panier · Sagar Ozpina">Ajouter au panier</button>
       </article>
       <article class="shelf-item" data-bottles="pair">
@@ -592,23 +600,11 @@
           <img src="/images/sagar-paire-440.webp" srcset="/images/sagar-paire-440.webp 440w, /images/sagar-paire-880.webp 880w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Deux bouteilles de vinaigre de cidre" loading="lazy" width="440" height="550">
           <h3>Deux Sagar Ozpina</h3>
         </a>
-        <p>Vinaigre de cidre bio · 2 × 50 cl</p>
-        <div class="shelf-price"><strong>34 €</strong><span>+ 13 € de port</span></div>
-        <p class="shelf-total">47 € livrées</p>
+        <p>Vinaigre de cidre bio · 2 × 50 cl</p>
+        <div class="shelf-price"><strong>47 €</strong><span>livrées</span></div>
         <button type="button" class="btn-add" aria-label="Ajouter les deux · Deux Sagar Ozpina">Ajouter les deux</button>
       </article>
-      <article class="shelf-item" data-bottles="duo">
-        <a href="/duo-sagar-ozpina-xipister" class="shelf-link">
-          <img src="/images/duo-sagar-ozpina-xipister-pierre-440.webp" srcset="/images/duo-sagar-ozpina-xipister-pierre-440.webp 440w, /images/duo-sagar-ozpina-xipister-pierre.webp 840w" sizes="(max-width:719px) 36vw, (max-width:1240px) 30vw, 364px" alt="Le vinaigre de cidre et la sauce pour grillades" loading="lazy" width="440" height="550">
-          <h3>Le duo plancha</h3>
-        </a>
-        <p>Sagar Ozpina et Xipister · 2 × 50 cl</p>
-        <div class="shelf-price"><strong>36 €</strong><span>+ 13 € de port</span></div>
-        <p class="shelf-total">49 € livré</p>
-        <button type="button" class="btn-add" aria-label="Ajouter le duo · Le duo plancha">Ajouter le duo</button>
-      </article>
     </div>
-    <p class="shop-delivery">Livraison Colissimo en France métropolitaine. Le port s’ajuste au poids du panier.</p>
 
     <div id="recharges">
       <h2 class="shop-subheading">Les recharges de Sagar Ozpina</h2>
@@ -619,14 +615,13 @@
           </div>
           <div class="prod-body">
             <h3>La recharge seule</h3>
-            <p class="prod-desc" id="vrac-desc">Un cubi pour remplir six fois votre bouteille de 50 cl, à 11,50 € par remplissage hors port.</p>
+            <p class="prod-desc" id="vrac-desc">Un cubi pour remplir six fois votre bouteille de 50 cl.</p>
             <div class="vrac-sizes">
-              <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L<small>39 €</small></button>
-              <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L<small>69 €</small></button>
+              <button class="vrac-btn" aria-pressed="false" onclick="selectVrac(this,'vinaigre_vrac_1_5l',39,'1,5L','26 €/L','images/vinaigre_refill_3L_seul.jpg')">1,5 L</button>
+              <button class="vrac-btn active" aria-pressed="true" onclick="selectVrac(this,'vinaigre_vrac_3l',69,'3L','23 €/L','images/recharge-3l-studio.webp')">3 L</button>
             </div>
             <div class="prod-footer">
               <div class="prod-price" id="vrac-price" aria-live="polite">69 €<small>3 L · 23 €/L</small></div>
-              <small class="parcel-quote" data-quote="vinaigre_vrac_3l"></small>
               <button class="btn-add" onclick="addVrac()">Ajouter au panier</button>
             </div>
           </div>
@@ -643,7 +638,6 @@
             <div class="pack-pricing">
               <span class="pack-price">56 €</span><small>2 L · 28 €/L</small>
             </div>
-            <small class="parcel-quote" data-quote="duo_recharge_1_5l"></small>
               <button class="btn btn-brown btn-full" onclick="addToCart('duo_recharge_1_5l',{openDrawer:true})">Ajouter au panier</button>
           </div>
         </div>
@@ -660,7 +654,6 @@
             <div class="pack-pricing">
               <span class="pack-price">86 €</span><small>3,5 L · 24,57 €/L</small>
             </div>
-            <small class="parcel-quote" data-quote="pack_famille"></small>
               <button class="btn btn-brown btn-full" onclick="addToCart('pack_famille',{openDrawer:true})">Ajouter au panier</button>
           </div>
         </div>
@@ -679,7 +672,7 @@
           <li>Guindillas en poudre <span>40 g</span></li>
           <li><strong>Noisettes en coque</strong> <span>500 g</span></li>
         </ul>
-        <p class="gift-price"><strong>58,80 €</strong><small class="parcel-quote" data-quote="pack_prestige"></small></p>
+        <p class="gift-price"><strong>58,80 €</strong><small>hors livraison</small></p>
         <button type="button" class="btn-add" onclick="addToCart('pack_prestige',{openDrawer:true})">Ajouter le coffret</button>
       </div>
     </article>
@@ -696,7 +689,6 @@
           <p class="prod-desc">Cet assaisonnement basque se verse sur un poisson grillé ou des poivrons à la plancha. <a href="/duo-sagar-ozpina-xipister">Découvrir le duo</a></p>
           <div class="prod-footer">
             <div class="prod-price">19 €<small>38 €/L</small></div>
-            <small class="parcel-quote" data-quote="xipister"></small>
             <button class="btn-add" onclick="addToCart('xipister',{openDrawer:true})">Ajouter au panier</button>
           </div>
         </div>
@@ -754,7 +746,7 @@
         </div>
       </div>
     </div>
-    <p class="prod-limite fi">Prix TTC. Livraison Colissimo en France métropolitaine selon le poids du panier.</p>
+    <p class="prod-limite fi">Prix TTC hors livraison, sauf mention contraire.</p>
 
     <div id="cart-cta" style="display:none;text-align:center;margin-top:32px;">
       <button onclick="openCart()" class="btn btn-primary" style="gap:12px;">
