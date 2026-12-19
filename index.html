@@ -304,7 +304,8 @@
       transform: translate(-50%, -56%);
       width: min(480px, calc(100vw - 32px));
       background: white; border-radius: var(--r-lg); box-shadow: var(--sh-lg);
-      z-index: 980; padding: 32px;
+      z-index: 980; padding: clamp(16px, 4vw, 32px);
+      max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
       opacity: 0; pointer-events: none;
       transition: opacity .3s, transform .3s;
     }
@@ -356,8 +357,19 @@
     /* Modal élargi pour le widget carte */
     .dlv-modal--wide {
       width: min(720px, calc(100vw - 24px));
-      max-height: 92vh;
-      overflow-y: auto;
+    }
+    .dlv-modal input { min-width: 0; }
+    #home-postal, #home-city { width: 100%; }
+    .dlv-opt > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .dlv-opt-price { white-space: nowrap; }
+    .dlv-total { margin-top: 16px; font-weight: 700; color: var(--green-deep); }
+    #cart-checkout-btn:disabled { opacity: .55; cursor: not-allowed; }
+    @media (max-width: 480px) {
+      .dlv-modal .dlv-opt { padding: 12px; }
+      .dlv-modal .dlv-opt-price { margin-left: 8px; }
+      .dlv-modal input.dlv-cp-input { font-size: 16px; padding: 11px 9px; }
+      .dlv-modal .dlv-actions { flex-wrap: wrap; margin-top: 14px; }
+      .dlv-modal #dlv-confirm-btn { min-width: 128px; padding-inline: 12px; }
     }
     /* Champ code postal de recherche relais */
     .dlv-cp-input {
@@ -1594,7 +1606,7 @@
         placeholder="Nom complet / Raison sociale" oninput="updateDeliveryConfirmBtn()">
       <input type="text" id="home-street" class="dlv-cp-input" style="width:100%;max-width:100%;"
         placeholder="Numéro et rue *" oninput="updateDeliveryConfirmBtn()">
-      <div style="display:grid;grid-template-columns:120px 1fr;gap:8px;">
+      <div style="display:grid;grid-template-columns:min(44%,128px) minmax(0,1fr);gap:8px;">
         <input type="text" id="home-postal" class="dlv-cp-input"
           placeholder="Code postal *" maxlength="5" inputmode="numeric" oninput="updateDeliveryConfirmBtn()">
         <input type="text" id="home-city" class="dlv-cp-input"
@@ -1659,6 +1671,7 @@
 
   <p class="dlv-info-heavy">Certains grands formats nécessitent une participation livraison spécifique en raison de leur poids.</p>
 
+  <p id="dlv-total" class="dlv-total" aria-live="polite" hidden></p>
   <div class="dlv-actions">
     <button class="dlv-cancel" onclick="closeDeliveryModal()">Annuler</button>
     <button class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer →</button>
@@ -1712,7 +1725,7 @@
     </div>
     <p class="sec-label" style="color:rgba(255,255,255,.45);margin-bottom:10px">GAEC Goyhenetxea · Pays Basque</p>
     <h1>Sagar Ozpina<br>Vinaigre de cidre BIO</h1>
-    <p class="hero-sub">Vinaigre artisanal, Xipister &amp; Guindillas —<br>produits à la ferme depuis trois générations.</p>
+    <p class="hero-sub">Vinaigre de cidre, Xipister et guindillas<br>de la ferme Goyhenetxea, en Soule.</p>
     <div class="hero-ctas">
       <a href="#produits" class="btn btn-basque btn-lg btn-arrow">Voir nos produits <span class="arw">→</span></a>
       <a href="#guide" class="btn btn-outline btn-lg">Recevoir 7 recettes</a>
@@ -2146,9 +2159,9 @@
         <h2 class="fi">Une ferme familiale,<br>enracinée en Xiberoa</h2>
         <div class="divider fi"></div>
         <div class="histoire-txt">
-          <p class="fi">Maïté et Olivier Latchere sont paysans bio au cœur des montagnes basques, en Soule — Xiberoa, la plus petite et l'une des plus authentiques provinces du Pays Basque.</p>
-          <p class="fi">Troisième génération à faire vivre la ferme Goyhenetxea, ils cultivent un verger de 1 500 pommiers de variétés anciennes basques, sans traitement, dans le respect du vivant, des sols et des saisons.</p>
-          <p class="fi">De ces pommes de caractère naît Sagar Ozpina, leur vinaigre de cidre BIO, élevé lentement à l'air libre, au rythme du vent, du froid et du soleil.</p>
+          <p class="fi">Maïté et Olivier Latchere sont paysans bio à la ferme Goyhenetxea, à Garindein. Leur ferme se trouve en Soule, la plus petite province du Pays basque, que l’on appelle ici Xiberoa.</p>
+          <p class="fi">Ils cultivent 1 500 pommiers de variétés basques anciennes. Entre les rangées d’arbres, les agneaux broutent l’herbe du verger.</p>
+          <p class="fi">De ces pommes naît Sagar Ozpina, leur vinaigre de cidre bio. Il mûrit lentement à l’air libre, au rythme du vent, du froid et du soleil.</p>
           <p class="fi" style="font-size:.82rem;color:var(--txt-lt);display:flex;align-items:flex-start;gap:8px">
             <span style="color:var(--green-mid);font-weight:700;font-size:.95rem;flex-shrink:0;line-height:1.6">✓</span>
             <span>Certifié Agriculture Biologique par l'organisme certificateur <strong style="color:var(--txt-md);white-space:nowrap">FR-BIO-10</strong></span>
@@ -2632,8 +2645,16 @@
   }
 
   // ── Cart state ──
-  let cart = JSON.parse(localStorage.getItem('broka_cart') || '[]')
-    .filter(i => CATALOG[i.key]); // purge les clés obsolètes du localStorage
+  function loadSavedCart() {
+    try {
+      const items = JSON.parse(localStorage.getItem('broka_cart') || '[]');
+      if (!Array.isArray(items)) return [];
+      return items.filter(i => i && Object.hasOwn(CATALOG, i.key) &&
+        Number.isSafeInteger(Number(i.qty)) && Number(i.qty) > 0)
+        .map(i => ({ key: i.key, qty: Number(i.qty) }));
+    } catch { return []; }
+  }
+  let cart = loadSavedCart();
 
   // Frais calculés — partagés entre renderCart() et le modal de livraison
   let _cartRelay = 0;
@@ -2643,8 +2664,9 @@
 
   function onRelayPostalInput(val) {
     _selectedRelayPoint = null;
-    document.getElementById('mr-cp-hint').textContent = val.length >= 4 ? '' : 'Entrez votre code postal';
-    if (val.length >= 4) {
+    const valid = /^\d{5}$/.test(val);
+    document.getElementById('mr-cp-hint').textContent = valid ? '' : 'Entrez les 5 chiffres du code postal';
+    if (valid) {
       document.getElementById('mr-steps').style.display = 'block';
     } else {
       document.getElementById('mr-steps').style.display = 'none';
@@ -2753,7 +2775,8 @@
   }
 
   function saveCart() {
-    localStorage.setItem('broka_cart', JSON.stringify(cart));
+    try { localStorage.setItem('broka_cart', JSON.stringify(cart)); }
+    catch { /* Panier utilisable en mémoire si le navigateur bloque le stockage. */ }
   }
 
   function updateCartBtn() {
@@ -2775,6 +2798,7 @@
     // (cas rare : article ajouté avant la règle ou via localStorage ancien)
     const hasComplement = cart.some(i => COMPLEMENT_KEYS.includes(i.key));
     const complementWarning = hasComplement && subtotal < COMPLEMENT_MIN;
+    document.getElementById('cart-checkout-btn').disabled = !cart.length || complementWarning;
 
     const badge = document.getElementById('cart-badge');
     badge.textContent = totalQty;
@@ -2823,17 +2847,8 @@
       relayEl.textContent = fmt(relay);
     }
 
-    // Note Domicile (option confort)
-    const homeNoteEl = document.getElementById('cart-home-note');
-    if (cart.length === 0) {
-      homeNoteEl.textContent = '';
-    } else if (home === 0) {
-      homeNoteEl.innerHTML = 'Domicile : <span style="color:#4ADE80;font-weight:700">offert également</span>';
-    } else if (subtotal >= 179 && weight > 4) {
-      homeNoteEl.textContent = `Domicile : ${fmt(home)} (colis lourd)`;
-    } else {
-      homeNoteEl.textContent = `Domicile : ${fmt(home)} — offert dès 179 €`;
-    }
+    document.getElementById('cart-home-note').textContent = cart.length
+      ? `Colissimo à domicile · ${fmt(home)}${weight > 4 ? ' (colis lourd)' : ''}` : '';
 
     // ── Note livraison Point Relais (seuil progressif) ──
     const francoEl     = document.getElementById('cart-franco-note');
@@ -2927,7 +2942,7 @@
   }
 
   function checkoutCart() {
-    if (cart.length === 0) return;
+    if (!cart.length || document.getElementById('cart-checkout-btn').disabled) return;
     if (typeof gtag === 'function') {
       const subTotal = Math.round(cart.reduce((s, i) => s + CATALOG[i.key].price * Number(i.qty), 0) * 100) / 100;
       gtag('event', 'begin_checkout', {
@@ -2960,6 +2975,8 @@
     document.getElementById('dlv-email').value = '';
     document.getElementById('dlv-phone').value = '';
     document.getElementById('dlv-confirm-btn').disabled = true;
+    document.getElementById('dlv-total').hidden = true;
+    document.getElementById('dlv-modal').scrollTop = 0;
     document.getElementById('dlv-overlay').classList.add('open');
     document.getElementById('dlv-modal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -2968,11 +2985,16 @@
   function closeDeliveryModal() {
     document.getElementById('dlv-overlay').classList.remove('open');
     document.getElementById('dlv-modal').classList.remove('open');
-    document.body.style.overflow = '';
+    document.body.style.overflow = document.getElementById('cart-drawer').classList.contains('open') ? 'hidden' : '';
   }
 
   function selectDeliveryOption(method) {
     _selectedDelivery = method;
+    const totalEl = document.getElementById('dlv-total');
+    const subtotalCents = cart.reduce((sum, item) => sum + Math.round(CATALOG[item.key].price * 100) * item.qty, 0);
+    const shippingCents = Math.round((method === 'relay' ? _cartRelay : _cartHome) * 100);
+    totalEl.textContent = 'Total avec livraison · ' + ((subtotalCents + shippingCents) / 100).toFixed(2).replace('.', ',') + ' €';
+    totalEl.hidden = false;
     _selectedRelayPoint = null;
     document.getElementById('dlv-opt-relay').classList.toggle('selected', method === 'relay');
     document.getElementById('dlv-opt-home').classList.toggle('selected', method === 'home');
@@ -2993,7 +3015,7 @@
       const street = document.getElementById('home-street')?.value.trim() || '';
       const postal = document.getElementById('home-postal')?.value.trim() || '';
       const city   = document.getElementById('home-city')?.value.trim() || '';
-      addrOk = street.length >= 3 && postal.length >= 4 && city.length >= 2;
+      addrOk = street.length >= 3 && /^\d{5}$/.test(postal) && city.length >= 2;
     }
 
     const email    = document.getElementById('dlv-email')?.value.trim() || '';
@@ -3012,7 +3034,9 @@
     const dlvPhone = document.getElementById('dlv-phone')?.value.trim() || '';
     let relayPoint = '';
     if (_selectedDelivery === 'relay') {
-      relayPoint = document.getElementById('mr-manual-input')?.value.trim() || '';
+      relayPoint = document.getElementById('mr-manual-input').value.trim();
+      const postal = document.getElementById('dlv-cp-input').value.trim();
+      if (!relayPoint.includes(postal)) relayPoint += ' — ' + postal;
     }
     let homeAddress = null;
     if (_selectedDelivery === 'home') {
@@ -3040,7 +3064,7 @@
       showToast('❌ ' + (err.message && err.message.length < 80 ? err.message : 'Erreur, réessayez.'));
       btn.disabled = false;
       btn.textContent = 'Payer →';
-      closeDeliveryModal();
+      updateDeliveryConfirmBtn();
     }
   }
 
