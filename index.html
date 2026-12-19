@@ -346,6 +346,12 @@
       text-decoration: none; white-space: nowrap; display: flex; align-items: center;
     }
     .dlv-relay-note { font-size: .72rem; color: var(--txt-lt); line-height: 1.5; }
+    #dlv-modal [hidden] { display: none !important; }
+    #dlv-status, #farm-contact { font-size: .9rem; line-height: 1.5; color: var(--txt-md); }
+    #dlv-status { margin-bottom: 12px; }
+    #farm-contact p { margin: 12px 0; }
+    #farm-contact .btn { display: flex; padding: 13px 10px; margin: 9px 0; font-size: .8rem; }
+    #farm-basket { white-space: pre-line; font-weight: 700; }
     .dlv-actions { display: flex; gap: 10px; margin-top: 24px; }
     .dlv-cancel {
       flex: 1; background: none; border: 1.5px solid var(--cream-bd);
@@ -1578,7 +1584,9 @@
 
 <!-- Delivery Modal -->
 <div class="dlv-modal" id="dlv-modal">
-  <h3>Mode de livraison</h3>
+  <h3 id="dlv-title">Mode de livraison</h3>
+  <p id="dlv-status" role="status" hidden></p>
+  <div id="dlv-choice">
   <p class="dlv-info">Pour vous proposer les meilleurs tarifs, nous privilégions la livraison en Point Relais / Locker. La livraison à domicile reste disponible en option confort.</p>
 
   <button class="dlv-opt" id="dlv-opt-relay" onclick="selectDeliveryOption('relay')">
@@ -1597,6 +1605,8 @@
     <div class="dlv-opt-price" id="dlv-home-price">—</div>
   </button>
 
+  </div>
+  <div id="dlv-fields" hidden>
   <div id="dlv-home-section" style="display:none;margin-top:14px;">
     <label style="font-size:.82rem;font-weight:700;color:var(--green-deep);display:block;margin-bottom:10px;">
       Adresse de livraison
@@ -1671,7 +1681,15 @@
 
   <p class="dlv-info-heavy">Certains grands formats nécessitent une participation livraison spécifique en raison de leur poids.</p>
 
+  </div>
   <p id="dlv-total" class="dlv-total" aria-live="polite" hidden></p>
+  <div id="farm-contact" hidden>
+    <p id="farm-basket"></p>
+    <p>Envoyez votre sélection à Maïté et Olivier pour convenir de la livraison et du règlement. Aucun paiement n’a été effectué.</p>
+    <a id="farm-email" class="btn btn-primary">Préparer un e-mail</a>
+    <a id="farm-wa" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a>
+    <p>Vérifiez le message avant de l’envoyer. La ferme vous confirmera la commande.</p>
+  </div>
   <div class="dlv-actions">
     <button class="dlv-cancel" onclick="closeDeliveryModal()">Annuler</button>
     <button class="btn btn-brown" id="dlv-confirm-btn" style="flex:2" onclick="confirmDelivery()" disabled>Payer →</button>
@@ -2941,7 +2959,34 @@
     document.body.style.overflow = '';
   }
 
-  function checkoutCart() {
+  let deliverySession = 0;
+  let paymentAvailable = false;
+  function showDeliveryMode(available) {
+    paymentAvailable = available;
+    document.getElementById('dlv-title').textContent = available ? 'Mode de livraison' : 'Commander auprès de la ferme';
+    const status = document.getElementById('dlv-status');
+    status.hidden = available;
+    status.textContent = available ? '' : 'Le paiement en ligne est momentanément indisponible. Choisissez votre mode de livraison pour préparer votre message.';
+    document.getElementById('dlv-choice').hidden = false;
+    document.getElementById('dlv-fields').hidden = !available;
+    document.getElementById('dlv-confirm-btn').hidden = !available;
+    document.querySelector('#dlv-modal .dlv-cancel').textContent = available ? 'Annuler' : 'Retour au panier';
+    if (_selectedDelivery) selectDeliveryOption(_selectedDelivery);
+  }
+
+  function prepareFarmMessage(method, total) {
+    const lines = cart.map(({ key, qty }) => qty + ' × ' + CATALOG[key].name).join('\n');
+    const delivery = method === 'home' ? 'Colissimo à domicile' : 'Point Relais Mondial Relay';
+    const message = encodeURIComponent('Bonjour, je souhaite commander les produits suivants chez BroKa.\n' +
+      lines + '\nLivraison souhaitée · ' + delivery + '\n' + total +
+      '\nPouvez-vous me confirmer la disponibilité, le montant et les modalités de règlement ? Merci.');
+    document.getElementById('farm-basket').textContent = lines;
+    document.getElementById('farm-email').href = 'mailto:contact@ferme-broka.fr?subject=Commande%20BroKa&body=' + message;
+    document.getElementById('farm-wa').href = 'https://wa.me/33770012652?text=' + message;
+    document.getElementById('farm-contact').hidden = false;
+  }
+
+  async function checkoutCart() {
     if (!cart.length || document.getElementById('cart-checkout-btn').disabled) return;
     if (typeof gtag === 'function') {
       const subTotal = Math.round(cart.reduce((s, i) => s + CATALOG[i.key].price * Number(i.qty), 0) * 100) / 100;
@@ -2974,15 +3019,35 @@
     document.getElementById('home-city').value = '';
     document.getElementById('dlv-email').value = '';
     document.getElementById('dlv-phone').value = '';
+    document.getElementById('dlv-confirm-btn').textContent = 'Payer →';
     document.getElementById('dlv-confirm-btn').disabled = true;
     document.getElementById('dlv-total').hidden = true;
-    document.getElementById('dlv-modal').scrollTop = 0;
+    const session = ++deliverySession;
+    paymentAvailable = false;
+    document.getElementById('dlv-title').textContent = 'Mode de livraison';
+    document.getElementById('dlv-status').textContent = 'Vérification du paiement en ligne…';
+    document.getElementById('dlv-status').hidden = false;
+    for (const id of ['dlv-choice', 'dlv-fields', 'dlv-confirm-btn', 'farm-contact']) {
+      document.getElementById(id).hidden = true;
+    }
+    const modal = document.getElementById('dlv-modal');
+    modal.scrollTop = 0;
     document.getElementById('dlv-overlay').classList.add('open');
     document.getElementById('dlv-modal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
+    let available = false;
+    try {
+      const result = await fetch('/api/checkout', { cache: 'no-store', signal: controller.signal });
+      available = result.ok && (await result.json()).available === true;
+    } catch { /* La commande directe reste accessible. */ }
+    finally { clearTimeout(timeout); }
+    if (deliverySession === session) showDeliveryMode(available);
   }
 
   function closeDeliveryModal() {
+    deliverySession++;
     document.getElementById('dlv-overlay').classList.remove('open');
     document.getElementById('dlv-modal').classList.remove('open');
     document.body.style.overflow = document.getElementById('cart-drawer').classList.contains('open') ? 'hidden' : '';
@@ -3000,7 +3065,11 @@
     document.getElementById('dlv-opt-home').classList.toggle('selected', method === 'home');
     document.getElementById('dlv-relay-section').style.display = method === 'relay' ? 'block' : 'none';
     document.getElementById('dlv-home-section').style.display = method === 'home' ? 'block' : 'none';
-    document.getElementById('dlv-modal').classList.toggle('dlv-modal--wide', method === 'relay');
+    document.getElementById('dlv-modal').classList.toggle('dlv-modal--wide', paymentAvailable && method === 'relay');
+    if (!paymentAvailable) {
+      prepareFarmMessage(method, totalEl.textContent);
+      return;
+    }
     updateDeliveryConfirmBtn();
   }
 
@@ -3028,6 +3097,8 @@
 
   async function confirmDelivery() {
     const btn = document.getElementById('dlv-confirm-btn');
+    if (!paymentAvailable || btn.disabled) return;
+    const session = deliverySession;
     btn.disabled = true;
     btn.textContent = 'Redirection…';
     const dlvEmail = document.getElementById('dlv-email')?.value.trim() || '';
@@ -3054,17 +3125,23 @@
         body: JSON.stringify({ items: cart, deliveryMethod: _selectedDelivery, relayPoint, homeAddress, email: dlvEmail, phone: dlvPhone }),
       });
       const data = await res.json();
-      if (data.url) {
+      if (session !== deliverySession) return;
+      if (res.ok && data.url) {
         window.location.href = data.url;
-      } else {
-        throw new Error(data.error || 'Erreur inconnue');
+        return;
       }
-    } catch (err) {
-      console.error('Checkout error:', err);
-      showToast('❌ ' + (err.message && err.message.length < 80 ? err.message : 'Erreur, réessayez.'));
-      btn.disabled = false;
-      btn.textContent = 'Payer →';
-      updateDeliveryConfirmBtn();
+      if (res.status === 400 && data.error) {
+        showToast(data.error, 6000);
+      } else {
+        showDeliveryMode(false);
+      }
+    } catch {
+      if (session === deliverySession) showDeliveryMode(false);
+    } finally {
+      if (session === deliverySession) {
+        btn.textContent = 'Payer →';
+        updateDeliveryConfirmBtn();
+      }
     }
   }
 

@@ -81,10 +81,16 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  res.setHeader('Cache-Control', 'no-store');
+  const secret = process.env.STRIPE_SECRET_KEY?.trim();
+  const available = Boolean(secret && process.env.STRIPE_WEBHOOK_SECRET?.trim()) &&
+    (process.env.VERCEL_ENV !== 'production' || /^(sk|rk)_live_/.test(secret));
+  if (req.method === 'GET') return res.status(200).json({ available });
   if (req.method !== 'POST') return res.status(405).end();
+  if (!available) return res.status(503).json({ error: 'Paiement en ligne indisponible.' });
 
   const { items, deliveryMethod, relayPoint, homeAddress, email, phone } = req.body ?? {};
   if (!Array.isArray(items) || items.length === 0) {
@@ -151,10 +157,10 @@ export default async function handler(req, res) {
     ? getMondialRelayEstimatedCost(totalWeight)
     : null; // Colissimo : tarifs variables, pas estimé automatiquement
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const base   = 'https://ferme-broka.fr';
 
   try {
+    const stripe = new Stripe(secret);
     const sessionParams = {
       payment_method_types: ['card'],
       line_items: lineItems,
@@ -197,7 +203,7 @@ export default async function handler(req, res) {
     const session = await stripe.checkout.sessions.create(sessionParams);
     return res.status(200).json({ url: session.url });
   } catch (err) {
-    console.error('Stripe error:', err.message);
-    return res.status(500).json({ error: err.message });
+    console.error('Stripe checkout failed', err.type, err.code, err.requestId);
+    return res.status(502).json({ error: 'Paiement en ligne indisponible.' });
   }
 }
