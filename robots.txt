@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://ferme-broka.fr/sitemap.xml
+Disallow: /
